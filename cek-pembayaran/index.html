@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cek Pembayaran — SD Negeri 1 Gerduren</title>
+<meta name="description" content="Cek status pembayaran Kelas 1 SD Negeri 1 Gerduren untuk wali siswa — ketik nama siswa, lihat yang sudah dan belum dibayar.">
+<meta property="og:title" content="SD Negeri 1 Gerduren">
+<meta property="og:description" content="Sekolah dasar negeri di Desa Gerduren, Purwojati, Banyumas. NPSN 20302352.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SD Negeri 1 Gerduren">
+<meta property="og:url" content="https://sdn1gerduren.pages.dev/cek-pembayaran/">
+<meta property="og:image" content="https://sdn1gerduren.pages.dev/images/galeri-gedung.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sdn1gerduren.pages.dev/images/galeri-gedung.png">
+<link rel="icon" href="/images/logo-sdn1gerduren.png">
+<script>try{var t=localStorage.getItem('sdn-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.cek-wrap{max-width:780px}
+.cek-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(23,50,79,.10)}
+.cek-card label{display:block;font-weight:700;font-size:15px;margin-bottom:10px}
+.cek-form{display:flex;gap:12px;flex-wrap:wrap}
+.cek-input{flex:1 1 260px;min-width:0;font-size:19px;font-weight:600;padding:15px 18px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-family:inherit}
+.cek-input:focus{outline:3px solid var(--amber);outline-offset:2px;border-color:var(--amber)}
+.cek-hint{color:var(--muted);font-size:14.5px;margin:14px 0 0}
+.cek-priv{color:var(--muted);font-size:13.5px;margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+.cek-pesan{background:var(--amber-soft);border:1px solid var(--amber);border-radius:14px;padding:16px 18px;font-size:16px;margin-top:26px}
+.hasil-kartu{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(23,50,79,.10);margin-top:26px}
+.hasil-head h2{margin:0;font-size:24px}
+.hasil-sub{color:var(--muted);margin:4px 0 0}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 6px}
+.total-box{border-radius:14px;padding:16px 18px}
+.total-box.sudah{background:var(--green-light)}
+.total-box.sisa{background:var(--amber-soft)}
+.total-box .lbl{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.total-box .val{font-size:26px;font-weight:800;margin-top:4px}
+.grup{border-radius:16px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}
+.grup-head{padding:14px 18px;font-weight:800;font-size:18px}
+.grup-sudah .grup-head{background:var(--green-dark);color:#fff}
+.grup-belum .grup-head{background:var(--amber);color:#1E293B}
+.grup-body{padding:6px 18px 12px}
+.grup-body p{color:var(--muted);margin:12px 0}
+.bayar-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.bayar-item:last-child{border-bottom:0}
+.bayar-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.bayar-nama{font-weight:700;font-size:17px}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.badge-lunas{background:var(--green-dark);color:#fff}
+.badge-belum{background:var(--amber);color:#1E293B}
+.bayar-meta{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.75}
+.bayar-meta b{color:var(--ink)}
+.sisa-angka{color:var(--red);font-weight:800}
+.cek-catatan{margin-top:20px;color:var(--muted);font-size:14.5px}
+@media(max-width:560px){.totals{grid-template-columns:1fr}.cek-card,.hasil-kartu{padding:20px}.total-box .val{font-size:23px}}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#konten">Lewati ke konten utama</a>
+<!-- 1. Top Utility Bar -->
+<div class="utilbar"><div class="wrap utilbar-inner"><span class="util-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> NPSN: 20302352 <span class="util-addr">&bull; Desa Gerduren, Kec. Purwojati, Kab. Banyumas</span></span><span class="util-right"><span class="clock" id="clock-widget">Memuat jam&hellip;</span></span></div></div>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+    <a class="brand" href="/" aria-label="Beranda SD Negeri 1 Gerduren">
+      <span class="brand-logos" aria-hidden="true"><img src="/images/logo-sdn1gerduren.png" alt=""><img class="logo-bms" src="/images/logo-banyumas.png" alt=""></span>
+      <span><b>SD Negeri 1 Gerduren</b><span class="brand-sub">Purwojati &bull; Banyumas</span></span>
+    </a>
+    <div class="header-actions">
+      <button class="theme-btn" type="button" id="theme-btn" aria-label="Ubah mode gelap atau terang"><span class="theme-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="theme-label">Mode Gelap</span></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-utama" id="menu-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg> Menu</button>
+    </div>
+    </div>
+    <nav aria-label="Navigasi utama" id="nav-utama">
+      <button class="drawer-close" type="button" id="drawer-close"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Tutup</button>
+      <a href="/" class="nav-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Beranda</a>
+      <div class="nav-drop"><button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Profil <svg class="ico caret" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-sub"><a href="/profil/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg><span><b>Profil &amp; Visi Misi</b><small>Visi, misi &amp; sejarah sekolah</small></span></a><a href="/guru/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><b>Guru &amp; Tendik</b><small>10 pendidik &amp; tenaga kependidikan</small></span></a><a href="/kontak/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><b>Kontak</b><small>Alamat, email &amp; lokasi sekolah</small></span></a></div></div>
+      <div class="nav-drop"><button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Akademik <svg class="ico caret" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-sub"><a href="/akademik/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span><b>Kurikulum Merdeka</b><small>Fase A, B &amp; C Kurikulum Merdeka</small></span></a><a href="/jadwal/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg><span><b>Jadwal Pelajaran</b><small>Jadwal Kelas 1&ndash;6 Senin&ndash;Jumat</small></span></a><a href="/kegiatan/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span><b>Kegiatan &amp; Prestasi</b><small>Galeri, ekstrakurikuler &amp; prestasi</small></span></a><a href="/perpustakaan/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span><b>Perpustakaan Online</b><small>174 buku digital Kurikulum Merdeka</small></span></a></div></div>
+      <div class="nav-drop"><button type="button" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> Zona Digital <svg class="ico caret" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-sub"><a href="/digitalisasi/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg><span><b>Media Pramuka Siaga</b><small>9 Pos latihan Pesta Siaga</small></span></a><a href="/dunia/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span><b>Dunia SDN 1 Gerduren</b><small>Game dunia virtual sekolah</small></span></a><a href="/kompas/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span><b>Pos Kompas Interaktif</b><small>Roda kompas &amp; kuis derajat</small></span></a><a href="#" onclick="return bukaKhususGuru(event)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span><b>Aplikasi Administrasi Guru</b><small>Khusus guru &mdash; kata sandi NPSN</small></span></a></div></div>
+      <div class="nav-drop"><button type="button" class="nav-drop-toggle active" aria-haspopup="true" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8"/></svg> Informasi <svg class="ico caret" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-sub"><a href="/berita/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8"/></svg><span><b>Berita Sekolah</b><small>Kabar &amp; pengumuman terbaru</small></span></a><a href="/unduhan/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span><b>Pusat Unduhan</b><small>Formulir &amp; dokumen resmi</small></span></a><a href="/cek-pembayaran/" class="active"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span><b>Cek Pembayaran</b><small>Cek pembayaran Kelas 1 untuk wali siswa</small></span></a></div></div>
+      <a class="nav-cta" href="/ppdb/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Info PPDB 2026/2027</a>
+    </nav>
+  </div>
+</header>
+<div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+<main id="konten">
+  <div class="page-head"><div class="wrap"><img class="page-corner" src="/images/ilustrasi-pojok.png" alt="" aria-hidden="true"><p class="eyebrow" style="color:#ffe082">Layanan Wali Siswa</p><h1>Cek Pembayaran</h1><p>Ketik nama siswa untuk melihat status pembayaran Kelas 1 Tahun Pelajaran 2026/2027 — yang sudah dibayar dan yang belum.</p></div></div>
+  <section>
+    <div class="wrap cek-wrap">
+      <p class="lede">Halaman ini khusus untuk wali siswa Kelas 1. Ketik nama siswa, lalu tekan <b>Cari</b> — yang tampil hanya data pembayaran siswa tersebut.</p>
+      <div class="cek-card">
+        <form id="formCari">
+          <label for="namaSiswa">Nama siswa</label>
+          <div class="cek-form">
+            <input id="namaSiswa" class="cek-input" type="text" placeholder="Contoh: Arfan" autocomplete="off" autocapitalize="words" enterkeyhint="search">
+            <button class="btn btn-gold" type="submit">Cari</button>
+          </div>
+        </form>
+        <p class="cek-hint">Cukup ketik nama panggilan saja, tidak perlu nama lengkap. Contoh: <b>Arfan</b> atau <b>Aksan</b>.</p>
+        <p class="cek-priv">Privasi: hanya data siswa yang namanya diketik yang ditampilkan. Tidak ada daftar nama siswa di halaman ini.</p>
+      </div>
+      <div id="pesan" aria-live="polite"></div>
+      <div id="hasil" aria-live="polite"></div>
+      <p class="cek-catatan">Data: Kelas 1 — Tahun Pelajaran 2026/2027, diperbarui 23 November 2026. Bila ada yang tidak sesuai, hubungi wali kelas melalui halaman <a href="/kontak/">Kontak</a>.</p>
+    </div>
+  </section>
+
+</main>
+<!-- 9. Footer institusi -->
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-logos"><img src="/images/logo-sdn1gerduren.png" alt="Logo SD Negeri 1 Gerduren"><img src="/images/logo-banyumas.png" alt="Logo Kabupaten Banyumas"></div>
+      <strong class="footer-brand">SD Negeri 1 Gerduren</strong>
+      <p>Desa Gerduren, Kecamatan Purwojati,<br>Kabupaten Banyumas, Jawa Tengah<br>NPSN 20302352</p>
+      <p class="footer-privacy">Portal resmi informasi publik sekolah. Kami menjaga privasi dan tidak mempublikasikan data pribadi siswa.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Profil &amp; Akademik</h3>
+      <ul>
+        <li><a href="/profil/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Profil &amp; Visi Misi</a></li>
+        <li><a href="/guru/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Guru &amp; Tendik</a></li>
+        <li><a href="/akademik/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Akademik</a></li>
+        <li><a href="/jadwal/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Jadwal Pelajaran</a></li>
+        <li><a href="/kegiatan/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Kegiatan &amp; Prestasi</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Layanan Digital &amp; Siswa</h3>
+      <ul>
+        <li><a href="/perpustakaan/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Perpustakaan Online</a></li>
+        <li><a href="/digitalisasi/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Media Pramuka Siaga</a></li>
+        <li><a href="/dunia/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Dunia Virtual</a></li>
+        <li><a href="/unduhan/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Pusat Unduhan</a></li>
+        <li><a href="/ppdb/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Info PPDB</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; 2026 SD Negeri 1 Gerduren &bull; NPSN 20302352</span>
+    <a class="footer-admin" href="/admin"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Kelola Berita (Admin)</a>
+  </div>
+</footer>
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="modal-close" type="button" id="modal-close">Tutup &times;</button>
+    <div class="news-meta" id="modal-meta"></div>
+    <h2 class="news-title" id="modal-title" style="font-size:26px;-webkit-line-clamp:unset"></h2>
+    <div id="modal-media"></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script src="/assets/site.js"></script>
+<script>
+(function(){
+  var DATA=null;
+  var BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, teks){ var e=document.createElement(tag); if(cls) e.className=cls; if(teks!=null) e.textContent=teks; return e; }
+  function rupiah(n){ return 'Rp'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+  function tglIndo(iso){ var p=iso.split('-'); return parseInt(p[2],10)+' '+BULAN[parseInt(p[1],10)-1]+' '+p[0]; }
+  function normal(s){ return String(s||'').toLowerCase().replace(/\s+/g,' ').trim(); }
+  function harga(jenis, gender){ return gender==='Putra'?jenis.hargaPutra:jenis.hargaPutri; }
+  function cariSiswa(q, data){
+    var query=normal(q);
+    if(!query) return {status:'kosong'};
+    var persis=data.siswa.filter(function(s){ return normal(s.nama)===query; });
+    if(persis.length===1) return {status:'ok', siswa:persis[0]};
+    var cocok=data.siswa.filter(function(s){ return normal(s.nama).indexOf(query)!==-1; });
+    if(cocok.length===1) return {status:'ok', siswa:cocok[0]};
+    if(cocok.length===0) return {status:'tidak-ditemukan'};
+    return {status:'ambigu'};
+  }
+  function penerimaTeks(list){
+    if(!list || !list.length) return '—';
+    var ada=list.filter(function(p){ return p.nama; });
+    if(!ada.length) return '—';
+    return ada.map(function(p){ return p.peran ? p.nama+' ('+p.peran+')' : p.nama; }).join(' & ');
+  }
+  function kwitansiTeks(k){ return k ? k : 'menunggu konfirmasi'; }
+  function tampilPesan(teks){
+    var p=$('pesan'); p.innerHTML='';
+    if(!teks) return;
+    p.appendChild(el('div','cek-pesan',teks));
+  }
+  function barisSudah(jenis, b){
+    var item=el('div','bayar-item');
+    var atas=el('div','bayar-top');
+    atas.appendChild(el('span','bayar-nama',jenis.nama));
+    atas.appendChild(el('span','badge badge-lunas','✓ Lunas'));
+    item.appendChild(atas);
+    var meta=el('div','bayar-meta');
+    meta.appendChild(el('div',null,'Dibayar: '+rupiah(b.dibayar)));
+    if(b.tanggal) meta.appendChild(el('div',null,'Tanggal: '+tglIndo(b.tanggal)));
+    meta.appendChild(el('div',null,'Kwitansi: '+kwitansiTeks(b.kwitansi)));
+    meta.appendChild(el('div',null,'Dibayarkan ke: '+penerimaTeks(b.penerima)));
+    item.appendChild(meta);
+    return item;
+  }
+  function barisBelum(jenis, h, b){
+    var dib=b?b.dibayar:0;
+    var sisa=h-dib;
+    var item=el('div','bayar-item');
+    var atas=el('div','bayar-top');
+    atas.appendChild(el('span','bayar-nama',jenis.nama));
+    atas.appendChild(el('span','badge badge-belum','⏳ Belum'));
+    item.appendChild(atas);
+    var meta=el('div','bayar-meta');
+    var s=el('div');
+    s.appendChild(document.createTextNode('Sisa yang belum dibayar: '));
+    s.appendChild(el('b','sisa-angka',rupiah(sisa)));
+    s.appendChild(document.createTextNode(' (dari total '+rupiah(h)+')'));
+    meta.appendChild(s);
+    if(dib>0) meta.appendChild(el('div',null,'Sudah dibayar sebagian: '+rupiah(dib)));
+    item.appendChild(meta);
+    return item;
+  }
+  function grup(judul, kelas, items, kosongTeks){
+    var g=el('div','grup '+kelas);
+    g.appendChild(el('div','grup-head',judul));
+    var body=el('div','grup-body');
+    if(!items.length) body.appendChild(el('p',null,kosongTeks));
+    items.forEach(function(it){ body.appendChild(it); });
+    g.appendChild(body);
+    return g;
+  }
+  function tampilSiswa(s){
+    var hasil=$('hasil'); hasil.innerHTML='';
+    var kartu=el('div','hasil-kartu');
+    var head=el('div','hasil-head');
+    head.appendChild(el('h2',null,s.nama));
+    head.appendChild(el('p','hasil-sub','Kelas 1 • Tahun Pelajaran 2026/2027'));
+    kartu.appendChild(head);
+    var totals=el('div','totals');
+    var t1=el('div','total-box sudah');
+    t1.appendChild(el('div','lbl','Total Sudah Dibayar'));
+    t1.appendChild(el('div','val',rupiah(s.totalDibayar)));
+    var t2=el('div','total-box sisa');
+    t2.appendChild(el('div','lbl','Total Sisa yang Belum Dibayar'));
+    t2.appendChild(el('div','val',rupiah(s.totalSisa)));
+    totals.appendChild(t1); totals.appendChild(t2);
+    kartu.appendChild(totals);
+    var sudah=[], belum=[], tdk=[];
+    DATA.jenis.forEach(function(j){
+      var h=harga(j, s.gender);
+      var b=s.bayar[j.id];
+      if(h===0){ if(!b || !b.dibayar){ tdk.push(j.nama); return; } }
+      var dib=b?b.dibayar:0;
+      if(h>0 && dib>=h) sudah.push(barisSudah(j, b));
+      else if(h>0) belum.push(barisBelum(j, h, b));
+    });
+    if(s.belumDirinci){
+      var bd=s.belumDirinci;
+      var item=el('div','bayar-item');
+      var atas=el('div','bayar-top');
+      atas.appendChild(el('span','bayar-nama','Belum Dirinci'));
+      atas.appendChild(el('span','badge badge-lunas','✓ Lunas'));
+      item.appendChild(atas);
+      var meta=el('div','bayar-meta');
+      meta.appendChild(el('div',null,'Dibayar: '+rupiah(bd.dibayar)));
+      if(bd.tanggal) meta.appendChild(el('div',null,'Tanggal: '+tglIndo(bd.tanggal)));
+      meta.appendChild(el('div',null,'Kwitansi: '+kwitansiTeks(bd.kwitansi)));
+      meta.appendChild(el('div',null,'Dibayarkan ke: '+penerimaTeks(bd.penerima)));
+      meta.appendChild(el('div',null,'Pembayaran yang belum dirinci jenisnya.'));
+      item.appendChild(meta);
+      sudah.push(item);
+    }
+    kartu.appendChild(grup('✅ Sudah Dibayar ('+sudah.length+' jenis)','grup-sudah',sudah,'Belum ada pembayaran yang tercatat.'));
+    kartu.appendChild(grup('⏳ Belum Dibayar ('+belum.length+' jenis)','grup-belum',belum,'Semua pembayaran sudah lunas.'));
+    if(tdk.length){
+      kartu.appendChild(el('p','cek-catatan','Tidak berlaku untuk siswa ini: '+tdk.join(', ')+' (khusus putri).'));
+    }
+    var cat=el('p','cek-catatan');
+    cat.appendChild(document.createTextNode('Bila ada yang tidak sesuai, hubungi wali kelas melalui halaman '));
+    var a=document.createElement('a'); a.href='/kontak/'; a.textContent='Kontak'; cat.appendChild(a);
+    cat.appendChild(document.createTextNode('.'));
+    kartu.appendChild(cat);
+    hasil.appendChild(kartu);
+  }
+  function cari(){
+    var q=$('namaSiswa').value;
+    $('hasil').innerHTML='';
+    if(!DATA){ tampilPesan('Data pembayaran sedang dimuat. Coba lagi sebentar.'); return; }
+    var r=cariSiswa(q, DATA);
+    if(r.status==='kosong'){ tampilPesan('Ketik nama siswa dulu, misal: Arfan.'); return; }
+    if(r.status==='tidak-ditemukan'){ tampilPesan('Nama tidak ditemukan — periksa ejaan atau hubungi wali kelas.'); return; }
+    if(r.status==='ambigu'){ tampilPesan('Ada lebih dari satu siswa dengan nama itu — ketik namanya lebih lengkap (nama depan + nama belakang).'); return; }
+    tampilPesan('');
+    tampilSiswa(r.siswa);
+  }
+  $('formCari').addEventListener('submit', function(ev){ ev.preventDefault(); cari(); });
+  fetch('data-pembayaran.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){ DATA=j; }).catch(function(){ tampilPesan('Data pembayaran tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.'); });
+})();
+</script>
+
+</body>
+</html>

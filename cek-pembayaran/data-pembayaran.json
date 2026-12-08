@@ -1,0 +1,1960 @@
+{
+  "meta": {
+    "sekolah": "SD Negeri 1 Gerduren",
+    "kelas": "Kelas 1",
+    "tahunPelajaran": "2026/2027",
+    "diperbarui": "1 Desember 2026",
+    "sumber": "Backup Keuangan v6.11 (1 Des 2026)",
+    "jumlahSiswa": 20
+  },
+  "jenis": [
+    {
+      "id": "pt-1",
+      "nama": "Batik Identitas",
+      "hargaPutra": 145000,
+      "hargaPutri": 160000
+    },
+    {
+      "id": "pt-2",
+      "nama": "Kaos Olahraga",
+      "hargaPutra": 100000,
+      "hargaPutri": 110000
+    },
+    {
+      "id": "pt-3",
+      "nama": "Kerudung OR + Identitas",
+      "hargaPutra": 0,
+      "hargaPutri": 50000
+    },
+    {
+      "id": "pt-4",
+      "nama": "Atribut",
+      "hargaPutra": 25000,
+      "hargaPutri": 25000
+    },
+    {
+      "id": "pt-5",
+      "nama": "Kaos Kaki Putih + Hitam",
+      "hargaPutra": 30000,
+      "hargaPutri": 30000
+    },
+    {
+      "id": "pt-6",
+      "nama": "Topi + Dasi",
+      "hargaPutra": 35000,
+      "hargaPutri": 35000
+    },
+    {
+      "id": "pt-7",
+      "nama": "Buku LKS Kelas 1 Semester 1",
+      "hargaPutra": 78000,
+      "hargaPutri": 78000
+    },
+    {
+      "id": "pt-8",
+      "nama": "Iuran Pramuka + Dana Abadi",
+      "hargaPutra": 13000,
+      "hargaPutri": 13000
+    },
+    {
+      "id": "pt-1787548520762",
+      "nama": "Buku 7 KIH",
+      "hargaPutra": 10000,
+      "hargaPutri": 10000
+    },
+    {
+      "id": "pt-10",
+      "nama": "Foto Rapor Siswa Kelas 1",
+      "hargaPutra": 30000,
+      "hargaPutri": 30000
+    }
+  ],
+  "siswa": [
+    {
+      "nama": "Aji Pratama Putra",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-007",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 0
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-007",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-007",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 0
+        },
+        "pt-7": {
+          "dibayar": 0
+        },
+        "pt-8": {
+          "dibayar": 0
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 240000,
+      "totalSisa": 226000
+    },
+    {
+      "nama": "Aksan Arjun Allvaro",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-005",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            },
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-001",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-005",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-005",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-005",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-005",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-005",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 466000,
+      "totalSisa": 0
+    },
+    {
+      "nama": "Azmi Saffiq Al'farizzi",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-006",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-006",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-006",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-006",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-006",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-006",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-006",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 0
+        },
+        "pt-10": {
+          "dibayar": 0
+        }
+      },
+      "totalDibayar": 426000,
+      "totalSisa": 40000
+    },
+    {
+      "nama": "Denis Ardiansyah",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-10-20",
+          "kwitansi": "KW-20261020-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-10-20",
+          "kwitansi": "KW-20261020-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-10-20",
+          "kwitansi": "KW-20261020-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-20",
+          "kwitansi": "KW-20261020-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-10-20",
+          "kwitansi": "KW-20261020-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-10-20",
+          "kwitansi": "KW-20261020-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-10-20",
+          "kwitansi": "KW-20261020-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-10-20",
+          "kwitansi": "KW-20261020-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-26",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 466000,
+      "totalSisa": 0
+    },
+    {
+      "nama": "Eza Fathurohman",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-003",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-002",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 466000,
+      "totalSisa": 0
+    },
+    {
+      "nama": "Fadli Hardy Yanto",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 0
+        },
+        "pt-2": {
+          "dibayar": 0
+        },
+        "pt-4": {
+          "dibayar": 0
+        },
+        "pt-5": {
+          "dibayar": 0
+        },
+        "pt-6": {
+          "dibayar": 0
+        },
+        "pt-7": {
+          "dibayar": 0
+        },
+        "pt-8": {
+          "dibayar": 0
+        },
+        "pt-1787548520762": {
+          "dibayar": 0
+        },
+        "pt-10": {
+          "dibayar": 0
+        }
+      },
+      "totalDibayar": 0,
+      "totalSisa": 466000
+    },
+    {
+      "nama": "Farell Adhitama",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-001",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-11-04",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 466000,
+      "totalSisa": 0
+    },
+    {
+      "nama": "Ishaq Abqori",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 105000,
+          "tanggal": "2026-11-27",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-11-27",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        }
+      },
+      "belumDirinci": null,
+      "totalDibayar": 426000,
+      "totalSisa": 40000
+    },
+    {
+      "nama": "Kenzie Azraqi Haidar Akbar",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-008",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-008",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-008",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-008",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-008",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-008",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-008",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 466000,
+      "totalSisa": 0
+    },
+    {
+      "nama": "Mahruri Nur Azziz",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-004",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 34000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-004",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-004",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 400000,
+      "totalSisa": 66000
+    },
+    {
+      "nama": "Muhammad Aksa Adzkiya Geza Kurniawan",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-002",
+          "penerima": [
+            {
+              "nama": null,
+              "peran": null
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-002",
+          "penerima": [
+            {
+              "nama": null,
+              "peran": null
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 466000,
+      "totalSisa": 0
+    },
+    {
+      "nama": "Muhammad Alfan Rafisqi",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 5000,
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 461000,
+      "totalSisa": 5000,
+      "belumDirinci": null
+    },
+    {
+      "nama": "Muhammad Arfan as Shafar",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 29000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 0
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-11-16",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 250000,
+      "totalSisa": 216000
+    },
+    {
+      "nama": "Muhammad Falih Aqmar",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 0
+        }
+      },
+      "totalDibayar": 436000,
+      "totalSisa": 30000
+    },
+    {
+      "nama": "Muhammad Lathif Al Fatih",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-005",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-005",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-005",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-005",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-005",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-005",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-005",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-12-01",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-004",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 466000,
+      "totalSisa": 0
+    },
+    {
+      "nama": "Muhammad Rizki Wahyu Aji",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 145000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 100000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-08-24",
+          "kwitansi": "KW-20260824-003",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-006",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-006",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 466000,
+      "totalSisa": 0
+    },
+    {
+      "nama": "Naura Nurfatihah",
+      "kelas": "1",
+      "gender": "Putri",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 0
+        },
+        "pt-2": {
+          "dibayar": 0
+        },
+        "pt-3": {
+          "dibayar": 0
+        },
+        "pt-4": {
+          "dibayar": 0
+        },
+        "pt-5": {
+          "dibayar": 0
+        },
+        "pt-6": {
+          "dibayar": 0
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-10-25",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-10-25",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-10-25",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-21",
+          "kwitansi": "KW-20261021-003",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        }
+      },
+      "totalDibayar": 131000,
+      "totalSisa": 410000
+    },
+    {
+      "nama": "Nuha Shakila Atmarini",
+      "kelas": "1",
+      "gender": "Putri",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 160000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-2": {
+          "dibayar": 110000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-3": {
+          "dibayar": 50000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-4": {
+          "dibayar": 25000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-5": {
+          "dibayar": 30000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-6": {
+          "dibayar": 35000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-08-26",
+          "kwitansi": "KW-20260826-002",
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 0
+        },
+        "pt-10": {
+          "dibayar": 0
+        }
+      },
+      "totalDibayar": 501000,
+      "totalSisa": 40000
+    },
+    {
+      "nama": "Syarif Seh Hidayat Tulloh",
+      "kelas": "1",
+      "gender": "Putra",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 0
+        },
+        "pt-2": {
+          "dibayar": 0
+        },
+        "pt-4": {
+          "dibayar": 0
+        },
+        "pt-5": {
+          "dibayar": 0
+        },
+        "pt-6": {
+          "dibayar": 0
+        },
+        "pt-7": {
+          "dibayar": 0
+        },
+        "pt-8": {
+          "dibayar": 0
+        },
+        "pt-1787548520762": {
+          "dibayar": 0
+        },
+        "pt-10": {
+          "dibayar": 0
+        }
+      },
+      "totalDibayar": 0,
+      "totalSisa": 466000
+    },
+    {
+      "nama": "Zany Izz Hana",
+      "kelas": "1",
+      "gender": "Putri",
+      "bayar": {
+        "pt-1": {
+          "dibayar": 0
+        },
+        "pt-2": {
+          "dibayar": 0
+        },
+        "pt-3": {
+          "dibayar": 0
+        },
+        "pt-4": {
+          "dibayar": 0
+        },
+        "pt-5": {
+          "dibayar": 0
+        },
+        "pt-6": {
+          "dibayar": 0
+        },
+        "pt-7": {
+          "dibayar": 78000,
+          "tanggal": "2026-09-21",
+          "kwitansi": "KW-20260921-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-8": {
+          "dibayar": 13000,
+          "tanggal": "2026-09-21",
+          "kwitansi": "KW-20260921-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-1787548520762": {
+          "dibayar": 10000,
+          "tanggal": "2026-09-21",
+          "kwitansi": "KW-20260921-001",
+          "penerima": [
+            {
+              "nama": "Zaenul Kirom Anggi Pamukti, S.Pd.SD",
+              "peran": "Guru Kelas 1"
+            }
+          ]
+        },
+        "pt-10": {
+          "dibayar": 30000,
+          "tanggal": "2026-10-28",
+          "kwitansi": null,
+          "penerima": [
+            {
+              "nama": "Bu Aenal",
+              "peran": "Bendahara"
+            }
+          ]
+        }
+      },
+      "belumDirinci": {
+        "dibayar": 70000,
+        "tanggal": "2026-10-28",
+        "kwitansi": null,
+        "penerima": [
+          {
+            "nama": "Bu Aenal",
+            "peran": "Bendahara"
+          }
+        ]
+      },
+      "totalDibayar": 201000,
+      "totalSisa": 410000
+    }
+  ]
+}
