@@ -15,6 +15,11 @@ const ASAL = 'https://anggerukmo01-eng.github.io/cbt-tka-sdn1gerduren';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  // Tanpa garis miring akhir, aset relatif aplikasi (app.js, style.css)
+  // akan salah alamat — paksa ke /cbt-tka/ dulu.
+  if (url.pathname === '/cbt-tka') {
+    return Response.redirect(url.origin + '/cbt-tka/' + url.search, 301);
+  }
   const sisa = url.pathname.replace(/^\/cbt-tka\/?/, '');
   const tujuan = ASAL + '/' + sisa + url.search;
 
