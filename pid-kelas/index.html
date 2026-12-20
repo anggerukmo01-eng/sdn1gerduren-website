@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PID Kelas — SDN 1 Gerduren</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#123a6d;--teal:#0e9594;--sun:#ffc53d;--coral:#ef476f;--ink:#17324f;--bg:#eaf6ff;--card:#fff}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#bfe6ff,#eaf6ff 40%,#fff7e0);color:var(--ink);min-height:100vh}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{width:58px;height:58px;border-radius:16px;background:var(--sun);display:grid;place-items:center;font-size:32px;font-weight:900;color:var(--navy)}
+h1{margin:0;font-size:clamp(26px,4vw,44px);letter-spacing:.5px}
+.sub{opacity:.92;font-size:clamp(14px,2vw,20px)}
+.spacer{flex:1}.pill{background:#ffffff22;border:2px solid #ffffff55;border-radius:999px;padding:10px 18px;font-size:20px;font-weight:700}
+main{max-width:1280px;margin:0 auto;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:4px solid var(--navy);border-radius:24px;padding:20px;cursor:pointer;text-align:left;min-height:190px;box-shadow:0 8px 0 #123a6d33;transition:transform .12s}
+.card:active{transform:translateY(4px);box-shadow:0 3px 0 #123a6d33}
+.card .ic{font-size:56px;line-height:1}.card h2{margin:10px 0 4px;font-size:28px;color:var(--navy)}
+.card p{margin:0;font-size:18px}.tag{display:inline-block;margin-top:10px;background:#e3f2fd;border-radius:999px;padding:4px 12px;font-weight:700}
+.stars{color:#f59e0b;font-size:22px;letter-spacing:2px}
+button{font-family:inherit;cursor:pointer}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:18px;padding:16px 26px;font-size:24px;font-weight:800;min-height:64px;box-shadow:0 6px 0 #0a6e6d}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0a6e6d}
+.btn.alt{background:var(--sun);color:var(--navy);box-shadow:0 6px 0 #d99a00}
+.btn.coral{background:var(--coral);box-shadow:0 6px 0 #b81f4b}
+.topbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.topbar h2{margin:0;font-size:clamp(28px,4vw,42px);color:var(--navy)}
+.panel{background:#fff;border:4px solid var(--navy);border-radius:28px;padding:26px;box-shadow:0 10px 0 #123a6d22}
+.q{font-size:clamp(28px,4.5vw,52px);font-weight:900;text-align:center;margin:10px 0 22px;color:var(--navy)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.opt{min-height:96px;font-size:clamp(24px,3vw,36px);font-weight:800;border-radius:22px;border:4px solid var(--navy);background:#fff8e1;padding:14px}
+.opt.ok{background:#b9f6ca}.opt.no{background:#ffcdd2;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.hud{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:24px;font-weight:800;margin-bottom:14px}
+.hud span{background:#fff;border:3px solid var(--navy);border-radius:999px;padding:8px 18px}
+.msg{text-align:center;font-size:30px;font-weight:900;min-height:44px;margin-top:18px}
+.letters{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.let{width:76px;height:76px;font-size:40px;font-weight:900;border-radius:18px;border:4px solid var(--navy);background:var(--sun);color:var(--navy)}
+.let:disabled{opacity:.25}
+.slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.slot{width:76px;height:76px;border:4px dashed var(--navy);border-radius:18px;display:grid;place-items:center;font-size:40px;font-weight:900;background:#fff}
+.big{font-size:clamp(70px,12vw,140px);text-align:center;line-height:1.1}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.bin{min-height:150px;border-radius:24px;border:5px solid var(--navy);font-size:30px;font-weight:900;color:#fff}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:640px;margin:0 auto}
+.pad button{min-height:84px;font-size:38px;font-weight:900;border-radius:18px;border:4px solid var(--navy);background:#fff}
+.race{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:800px){.race{grid-template-columns:1fr}}
+.lane{border:4px solid var(--navy);border-radius:24px;padding:16px;background:#fff}
+.track{height:54px;background:repeating-linear-gradient(90deg,#37474f 0 46px,#455a64 46px 92px);border-radius:14px;position:relative;margin:10px 0}
+.car{position:absolute;top:2px;font-size:42px;transition:left .5s}
+.lane .opts{grid-template-columns:1fr 1fr}.lane .opt{min-height:76px;font-size:28px}
+footer{text-align:center;padding:24px;font-size:17px;color:#456}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;width:14px;height:20px;top:-30px;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+svg.shape{display:block;margin:0 auto}
+.kelasbar{background:#fff;border:4px solid var(--navy);border-radius:24px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 8px 0 #123a6d22}
+.kelasbar .lbl{font-size:clamp(22px,3vw,32px);font-weight:900;color:var(--navy)}
+.kbtn{min-width:76px;min-height:76px;font-size:36px;font-weight:900;border-radius:20px;border:4px solid var(--navy);background:#fff8e1;color:var(--navy)}
+.kbtn.on{background:var(--coral);color:#fff;transform:scale(1.08)}
+.kelasinfo{font-size:20px;font-weight:700;color:#456}
+.money{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.coin{min-width:110px;min-height:84px;border-radius:16px;border:4px solid var(--navy);display:grid;place-items:center;font-size:28px;font-weight:900;padding:8px}
+.seq{font-size:clamp(38px,6vw,64px);text-align:center;font-weight:900;letter-spacing:6px;margin:16px 0;color:var(--navy)}
+</style></head><body>
+<header><div class="logo">PID</div><div><h1>PID Kelas</h1><div class="sub">Papan Interaktif Digital • SDN 1 Gerduren • Edukreativa Studio</div></div>
+<div class="spacer"></div><div class="pill" id="totalStars">⭐ 0</div>
+<button class="btn alt" id="soundBtn" onclick="toggleSound()">🔊 Suara</button></header>
+<main id="app"></main>
+<footer>Belajar sambil bermain — tanpa login, bisa offline. Ketuk kartu untuk mulai!</footer>
+<script>
+"use strict";
+var app=document.getElementById('app'),sound=true,state={screen:'home',game:null,score:0,round:0};
+var KELAS=1;try{KELAS=Math.min(6,Math.max(1,parseInt(localStorage.getItem('pidKelas')||'1',10)||1))}catch(e){}
+function tier(){return KELAS<=2?1:KELAS<=4?2:3}
+function setKelas(n){KELAS=n;try{localStorage.setItem('pidKelas',String(n))}catch(e){}beep(700);home()}
+function tierName(){return tier()===1?'Dasar (Kelas 1–2)':tier()===2?'Menengah (Kelas 3–4)':'Mahir (Kelas 5–6)'}
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a,n){return shuffle(a).slice(0,n)}
+function stars(){try{return JSON.parse(localStorage.getItem('pidStars')||'{}')}catch(e){return{}}}
+function setStars(g,n){var s=stars();s[g]=Math.max(s[g]||0,n);try{localStorage.setItem('pidStars',JSON.stringify(s))}catch(e){}renderTotal()}
+function renderTotal(){var s=stars(),t=0;for(var k in s)t+=s[k];$('totalStars').textContent='⭐ '+t}
+function toggleSound(){sound=!sound;$('soundBtn').textContent=sound?'🔊 Suara':'🔇 Senyap';if(sound)beep(660)}
+var AC=null;function beep(f,d){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.18));o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.18))}catch(e){}}
+function good(){beep(660);setTimeout(function(){beep(880)},120);setTimeout(function(){beep(1180)},240)}
+function bad(){beep(220,.25)}
+function confetti(){var c=document.createElement('div');c.className='confetti';var cols=['#ef476f','#ffc53d','#0e9594','#118ab2','#06d6a0'];for(var i=0;i<60;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.5)+'s';c.appendChild(p)}document.body.appendChild(c);setTimeout(function(){c.remove()},3000)}
+var GAMES=[
+{id:'kata',ic:'🔤',t:'Susun Kata',d:'Rangkai huruf jadi kata',tag:'Literasi',fn:gameKata},
+{id:'sampah',ic:'♻️',t:'Pilah Sampah',d:'Organik, anorganik, atau B3?',tag:'IPAS',fn:gameSampah},
+{id:'memori',ic:'🧠',t:'Memori Angka',d:'Ingat urutan angkanya',tag:'Numerasi',fn:gameMemori},
+{id:'balap',ic:'🏁',t:'Balap Jawab',d:'Dua pemain, satu papan!',tag:'Kuis 2 Pemain',fn:gameBalap},
+{id:'hewan',ic:'🦁',t:'Tebak Hewan',d:'Siapa aku? Baca petunjuknya',tag:'IPAS',fn:gameHewan},
+{id:'mtk',ic:'➕',t:'Matematika Cepat',d:'Hitung secepat kilat',tag:'Numerasi',fn:gameMtk},
+{id:'ruang',ic:'🧊',t:'Bangun Ruang',d:'Kubus, balok, bola, dan kawan-kawan',tag:'Matematika',fn:gameRuang},
+{id:'english',ic:'🌍',t:'English Words',d:'Kosakata Inggris dasar',tag:'Bahasa Inggris',fn:gameEnglish},
+{id:'rakit',ic:'🧩',t:'Rakit Kalimat',d:'Susun kata jadi kalimat benar',tag:'Bahasa Indonesia',fn:gameRakit},
+{id:'pancasila',ic:'🇮🇩',t:'Pancasila Hebat',d:'Lambang dan bunyi sila',tag:'Pancasila',fn:gamePancasila},
+{id:'jam',ic:'🕐',t:'Jam & Waktu',d:'Baca jam dinding',tag:'Matematika',fn:gameJam},
+{id:'uang',ic:'💰',t:'Uang & Belanja',d:'Hitung uang dan kembalian',tag:'Matematika',fn:gameUang},
+{id:'pola',ic:'🔷',t:'Pola & Logika',d:'Apa berikutnya?',tag:'Logika',fn:gamePola}];
+function starStr(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n)}
+function home(){state={screen:'home',game:null,score:0,round:0,kelas:KELAS};var s=stars();
+var kb='<div class="kelasbar"><span class="lbl">🎓 Pilih Kelas:</span>'+[1,2,3,4,5,6].map(function(n){return '<button class="kbtn'+(n===KELAS?' on':'')+'" onclick="setKelas('+n+')">'+n+'</button>'}).join('')+'<span class="kelasinfo">Soal tingkat <b>'+tierName()+'</b> — ganti kelas, soal ikut berubah!</span></div>';
+app.innerHTML=kb+'<div class="grid">'+GAMES.map(function(g){return '<button class="card" onclick="start(\''+g.id+'\')"><div class="ic">'+g.ic+'</div><h2>'+g.t+'</h2><p>'+g.d+'</p><span class="tag">'+g.tag+' • Kelas '+KELAS+'</span><div class="stars">'+starStr(s[g.id+'_k'+KELAS]||0)+'</div></button>'}).join('')+'</div>';renderTotal()}
+function start(id){var g=GAMES.filter(function(x){return x.id===id})[0];state.game=id;state.screen='game';g.fn()}
+function shell(title,body){app.innerHTML='<div class="topbar"><button class="btn coral" onclick="home()">⬅ Menu</button><h2>'+title+'</h2><span class="tag" style="font-size:20px">Kelas '+KELAS+' • '+tierName()+'</span></div><div class="panel" id="panel">'+body+'</div>'}
+function hud(score,round,total){return '<div class="hud"><span>⭐ Skor '+score+'</span><span>Soal '+round+' / '+total+'</span></div>'}
+function finish(id,score,total){var pct=total?score/total:0;var st=pct>=.9?3:pct>=.65?2:pct>=.4?1:0;setStars(id+'_k'+KELAS,st);confetti();good();
+$('panel').innerHTML='<div class="big">🏆</div><div class="q">Hebat! Skor '+score+' dari '+total+'</div><div class="q" style="color:#f59e0b">'+starStr(st)+'</div><div style="text-align:center;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="start(\''+id+'\')">🔁 Main Lagi</button><button class="btn alt" onclick="home()">⬅ Menu</button></div>';state.screen='finish'}
+function quiz(id,title,items,renderQ){var i=0,score=0;state.score=0;
+function show(){if(i>=items.length)return finish(id,score,items.length);var it=items[i];state.round=i+1;
+shell(title,hud(score,i+1,items.length)+renderQ(it)+'<div class="opts">'+shuffle(it.opts).map(function(o){return '<button class="opt" onclick="ans(this,\''+o.replace(/'/g,"\\'")+'\')">'+o+'</button>'}).join('')+'</div><div class="msg" id="msg"></div>');
+window.ans=function(btn,o){if(o===it.a){btn.classList.add('ok');score++;state.score=score;good();$('msg').textContent='✅ Benar! Hebat!';setTimeout(function(){i++;show()},900)}else{btn.classList.add('no');btn.disabled=true;bad();$('msg').textContent='💪 Coba lagi, kamu bisa!'}}}
+show()}
+/* 1 Susun Kata — bank per tingkat */
+function gameKata(){var banks={
+1:[['BUKU','📚','Teman membaca'],['SAPI','🐄','Hewan ternak penghasil susu'],['AYAM','🐔','Bertelur dan berkokok'],['BOLA','⚽','Ditendang saat bermain'],['SUSU','🥛','Minuman sehat dari sapi'],['KUE','🍰','Makanan manis'],['IKAN','🐟','Hidup di air'],['APEL','🍎','Buah merah yang renyah'],['ROTI','🍞','Makanan dari tepung'],['TOPI','🧢','Dipakai di kepala'],['MEJA','🪑','Tempat meletakkan buku'],['KAKI','🦶','Untuk berjalan'],['MATA','👀','Untuk melihat'],['BUNGA','🌸','Indah dan harum'],['PISANG','🍌','Buah kuning kesukaan monyet'],['JERUK','🍊','Buah oranye kaya vitamin']],
+2:[['SEKOLAH','🏫','Tempat kita belajar'],['PERPUSTAKAAN','📖','Tempat meminjam buku'],['KELINCI','🐰','Melompat dan suka wortel'],['HARIMAU','🐯','Kucing besar loreng'],['PELANGI','🌈','Muncul sesudah hujan'],['SEPEDA','🚲','Dikayuh dengan kaki'],['KUPU-KUPU','🦋','Dulu ulat, kini terbang indah'],['SEMANGKA','🍉','Buah besar merah berair'],['PENGHAPUS','✏️','Menghapus tulisan pensil'],['KELUARGA','👨‍👩‍👧','Ayah, ibu, dan anak'],['GUNUNG','⛰️','Tinggi menjulang ke langit'],['SUNGAI','🏞️','Air mengalir ke laut'],['BINTANG','⭐','Berkelip di langit malam'],['JENDELA','🪟','Membuka untuk udara segar']],
+3:[['LINGKUNGAN','🌏','Sekitar tempat kita hidup'],['KEBERSIHAN','🧹','Sebagian dari iman'],['PERJUANGAN','✊','Usaha meraih kemerdekaan'],['NUSANTARA','🇮🇩','Kepulauan Indonesia'],['GOTONG ROYONG','🤝','Bekerja bersama-sama'],['TANGGUNG JAWAB','🎒','Kewajiban yang harus ditunaikan'],['KEJUJURAN','💎','Berkata apa adanya'],['PERSATUAN','🧲','Bersatu kita teguh'],['KEMERDEKAAN','🕊️','Bebas dari penjajahan'],['KESEHATAN','🏃','Badan bugar dan kuat'],['TEKNOLOGI','💻','Alat bantu modern'],['KEBUDAYAAN','🎭','Hasil karya dan adat bangsa']]};
+var words=banks[tier()],items=pick(words,Math.min(7,words.length)),i=0,score=0;
+function show(){if(i>=items.length)return finish('kata',score,items.length);var w=items[i][0].replace(/ /g,''),built=[];
+shell('🔤 Susun Kata',hud(score,i+1,items.length)+'<div class="big">'+items[i][1]+'</div><div class="q">'+items[i][2]+'</div><div class="slots" id="slots">'+w.split('').map(function(){return '<div class="slot"></div>'}).join('')+'</div><div class="letters">'+shuffle(w.split('')).map(function(ch,idx){return '<button class="let" id="L'+idx+'" onclick="tap(\''+ch+'\','+idx+')">'+ch+'</button>'}).join('')+'</div><div style="text-align:center"><button class="btn alt" onclick="resetK()">↩ Ulangi Kata</button></div><div class="msg" id="msg"></div>');
+window.resetK=function(){show()};
+window.tap=function(ch,idx){built.push(ch);$('L'+idx).disabled=true;var slots=document.querySelectorAll('.slot');slots[built.length-1].textContent=ch;beep(520+built.length*60);
+if(built.length===w.length){if(built.join('')===w){score++;good();$('msg').textContent='✅ '+items[i][0]+' — Benar!';setTimeout(function(){i++;show()},1100)}else{bad();$('msg').textContent='💪 Hampir! Coba susun lagi ya';setTimeout(show,1300)}}}}
+show()}
+
+/* 2 Pilah Sampah */
+function gameSampah(){var banks={
+1:[['🍌 Kulit pisang','Organik'],['🍎 Sisa apel','Organik'],['🍂 Daun kering','Organik'],['🥚 Cangkang telur','Organik'],['🍚 Sisa nasi','Organik'],['🌽 Kulit jagung','Organik'],['🧴 Botol plastik','Anorganik'],['🥫 Kaleng minuman','Anorganik'],['🛍️ Kantong plastik','Anorganik'],['📦 Kardus bekas','Anorganik'],['🍶 Botol kaca','Anorganik'],['📰 Kertas bekas','Anorganik']],
+2:[['🍌 Kulit pisang','Organik'],['🐟 Tulang ikan','Organik'],['🍂 Daun kering','Organik'],['🥜 Kulit kacang','Organik'],['🧴 Botol plastik','Anorganik'],['🥫 Kaleng','Anorganik'],['🛍️ Plastik kresek','Anorganik'],['📦 Kardus','Anorganik'],['🔋 Baterai bekas','B3 Berbahaya'],['💡 Lampu rusak','B3 Berbahaya'],['🧪 Botol obat','B3 Berbahaya'],['🎨 Kaleng cat','B3 Berbahaya'],['🪥 Sikat gigi bekas','Anorganik'],['🍗 Sisa ayam','Organik']],
+3:[['🔋 Baterai bekas','B3 Berbahaya'],['💡 Lampu neon rusak','B3 Berbahaya'],['🧪 Sisa pestisida','B3 Berbahaya'],['🎨 Kaleng cat','B3 Berbahaya'],['💊 Obat kedaluwarsa','B3 Berbahaya'],['🛢️ Oli bekas','B3 Berbahaya'],['🍌 Kulit buah','Organik'],['🍂 Ranting dan daun','Organik'],['🐚 Cangkang kerang','Organik'],['🧴 Botol sampo','Anorganik'],['🥤 Gelas plastik','Anorganik'],['🔩 Besi bekas','Anorganik'],['🪟 Pecahan kaca','Anorganik'],['👕 Baju bekas layak','Anorganik']]};
+var data=banks[tier()],items=pick(data,8).map(function(d){return{q:d[0],a:d[1]}});
+var bins=tier()===1?[['Organik','#2e9e4f','🟢 ORGANIK','sisa makhluk hidup'],['Anorganik','#f2a007','🟡 ANORGANIK','plastik, kaleng, kaca']]:[['Organik','#2e9e4f','🟢 ORGANIK','sisa makhluk hidup'],['Anorganik','#f2a007','🟡 ANORGANIK','plastik, kaleng, kaca'],['B3 Berbahaya','#d32f2f','🔴 B3 BERBAHAYA','baterai, obat, cat']];
+var i=0,score=0;function show(){if(i>=items.length)return finish('sampah',score,items.length);var it=items[i];
+shell('♻️ Pilah Sampah',hud(score,i+1,items.length)+'<div class="q">'+it.q+'</div><p style="text-align:center;font-size:22px">Masuk tong yang mana?</p><div class="bins">'+bins.map(function(b){return '<button class="bin" style="background:'+b[1]+'" onclick="ans(\''+b[0]+'\')">'+b[2]+'<br><small>'+b[3]+'</small></button>'}).join('')+'</div><div class="msg" id="msg"></div>');
+window.ans=function(o){if(o===it.a){score++;good();$('msg').textContent='✅ Tepat! Bumi senang 🌏';setTimeout(function(){i++;show()},1000)}else{bad();$('msg').textContent='💪 Bukan itu, pikir lagi ya'}}}
+show()}
+
+/* 3 Memori Angka */
+function gameMemori(){var level=tier(),score=0,total=6,round=0;
+function show(){if(round>=total)return finish('memori',score,total);var len=2+level,seq=[];for(var k=0;k<len;k++)seq.push(Math.floor(Math.random()*10));
+shell('🧠 Memori Angka',hud(score,round+1,total)+'<div class="q" id="seq">Siap-siap… 👀</div><div class="msg" id="msg">Ingat urutan angkanya!</div>');
+var idx=0;function flash(){if(!$('seq'))return;if(idx<seq.length){$('seq').textContent=seq[idx];beep(440+seq[idx]*50);idx++;setTimeout(flash,tier()===1?1000:tier()===2?800:650)}else{$('seq').textContent='❓';input()}}
+setTimeout(flash,700);
+function input(){if(!$('msg'))return;var got=[];$('msg').textContent='Sekarang ketuk angkanya berurutan!';
+var pad='<div class="pad">'+[1,2,3,4,5,6,7,8,9,0].map(function(n){return '<button onclick="tapN('+n+')">'+n+'</button>'}).join('')+'</div><div class="q" id="got"></div>';
+$('panel').insertAdjacentHTML('beforeend',pad);
+window.tapN=function(n){got.push(n);beep(440+n*50);$('got').textContent=got.join(' ');
+if(got[got.length-1]!==seq[got.length-1]){bad();$('msg').textContent='💪 Urutannya '+seq.join(' ')+' — tetap semangat!';round++;setTimeout(show,1800)}
+else if(got.length===seq.length){score++;level=Math.min(5,level+1);good();$('msg').textContent='✅ Ingatanmu hebat!';round++;setTimeout(show,1200)}}}}
+show()}
+/* 4 Balap Jawab 2 pemain — soal per tingkat kelas */
+function balapQ(){var t=tier(),a,b,op,ans;
+if(t===1){a=2+Math.floor(Math.random()*14);b=1+Math.floor(Math.random()*9);op=Math.random()<.65?'+':'−';if(op==='−'&&b>a){var x=a;a=b;b=x}ans=op==='+'?a+b:a-b}
+else if(t===2){var r=Math.random();if(r<.4){a=15+Math.floor(Math.random()*70);b=12+Math.floor(Math.random()*60);op='+';ans=a+b}else if(r<.7){a=30+Math.floor(Math.random()*70);b=11+Math.floor(Math.random()*40);op='−';if(b>a){var x2=a;a=b;b=x2}ans=a-b}else{a=2+Math.floor(Math.random()*8);b=2+Math.floor(Math.random()*9);op='×';ans=a*b}}
+else{var r2=Math.random();if(r2<.35){a=3+Math.floor(Math.random()*10);b=3+Math.floor(Math.random()*9);op='×';ans=a*b}else if(r2<.6){b=2+Math.floor(Math.random()*11);ans=2+Math.floor(Math.random()*12);a=b*ans;op='÷'}else if(r2<.8){a=125+Math.floor(Math.random()*700);b=110+Math.floor(Math.random()*600);op='+';ans=a+b}else{a=6+Math.floor(Math.random()*9);b=4+Math.floor(Math.random()*8);var c=2+Math.floor(Math.random()*15);return{q:a+' × '+b+' + '+c,a:a*b+c}}}
+return{q:a+' '+op+' '+b,a:ans}}
+function gameBalap(){var pos=[0,0],goal=8,qs=[null,null];
+function newQ(p){var it=balapQ();var opts=[it.a];while(opts.length<4){var v=it.a+Math.floor(Math.random()*13)-6;if(v>=0&&opts.indexOf(v)<0)opts.push(v)}qs[p]={q:it.q,a:it.a,opts:shuffle(opts)}}
+newQ(0);newQ(1);
+function lane(p){var names=['🔴 Pemain Merah','🔵 Pemain Biru'];return '<div class="lane"><h3 style="font-size:28px;margin:4px">'+names[p]+' — '+pos[p]+'/'+goal+'</h3><div class="track"><div class="car" style="left:'+(pos[p]/goal*88)+'%">🏎️</div></div><div class="q" style="font-size:42px">'+qs[p].q+' = ?</div><div class="opts">'+qs[p].opts.map(function(o){return '<button class="opt" onclick="ansR('+p+','+o+',this)">'+o+'</button>'}).join('')+'</div></div>'}
+function show(){shell('🏁 Balap Jawab — 2 Pemain','<p style="text-align:center;font-size:22px;font-weight:700">Jawab benar, mobilmu melaju. Siapa sampai garis finis duluan?</p><div class="race">'+lane(0)+lane(1)+'</div><div class="msg" id="msg"></div>')}
+window.ansR=function(p,o,btn){if(o===qs[p].a){pos[p]++;good();if(pos[p]>=goal){confetti();setStars('balap_k'+KELAS,3);$('panel').innerHTML='<div class="big">🏆</div><div class="q">'+(p===0?'🔴 Pemain Merah':'🔵 Pemain Biru')+' Menang!</div><div style="text-align:center"><button class="btn" onclick="start(\'balap\')">🔁 Balapan Lagi</button> <button class="btn alt" onclick="home()">⬅ Menu</button></div>';return}newQ(p);show()}else{btn.classList.add('no');btn.disabled=true;bad()}};
+show()}
+
+/* 5 Tebak Hewan */
+function gameHewan(){var banks={
+1:[['Aku berkokok di pagi hari dan bertelur. Siapa aku?','Ayam',['Ayam','Bebek','Kucing','Kambing']],
+['Aku hidup di air, bernapas dengan insang.','Ikan',['Ikan','Katak','Ular','Burung']],
+['Aku melompat dan suka wortel.','Kelinci',['Kelinci','Tikus','Kancil','Kucing']],
+['Aku menghasilkan susu untuk manusia.','Sapi',['Sapi','Kambing','Domba','Kuda']],
+['Aku mengeong dan suka ikan.','Kucing',['Kucing','Anjing','Ayam','Bebek']],
+['Aku berenang dan bersuara kwek-kwek.','Bebek',['Bebek','Ayam','Burung','Katak']],
+['Aku bisa terbang dan bersarang di pohon.','Burung',['Burung','Ayam','Bebek','Penguin']],
+['Aku berkaki empat dan menggonggong.','Anjing',['Anjing','Kucing','Kambing','Sapi']],
+['Aku kecil, suka keju, dan berlari cepat.','Tikus',['Tikus','Kelinci','Kucing','Semut']],
+['Aku melompat di sawah, suaraku krok-krok.','Katak',['Katak','Ikan','Ular','Bebek']]],
+2:[['Leherku panjang, aku makan daun pohon tinggi.','Jerapah',['Jerapah','Gajah','Singa','Kuda']],
+['Aku raja hutan, suaraku mengaum.','Singa',['Singa','Harimau','Serigala','Beruang']],
+['Belalaiku panjang, badanku sangat besar.','Gajah',['Gajah','Badak','Kuda Nil','Kerbau']],
+['Aku hewan berkantung dari Papua dan Australia.','Kangguru',['Kangguru','Koala','Platipus','Wombat']],
+['Aku burung terbesar, tidak bisa terbang, berlari cepat.','Burung Unta',['Burung Unta','Elang','Merak','Bangau']],
+['Aku berubah dari ulat menjadi indah bersayap.','Kupu-kupu',['Kupu-kupu','Lebah','Capung','Belalang']],
+['Aku menghasilkan madu dan menyengat bila diganggu.','Lebah',['Lebah','Semut','Nyamuk','Lalat']],
+['Aku hidup di kutub, berbulu putih tebal.','Beruang Kutub',['Beruang Kutub','Panda','Serigala','Rusa']],
+['Aku merayap tanpa kaki dan berganti kulit.','Ular',['Ular','Cacing','Belut','Kadal']],
+['Aku mamalia laut, cerdas dan suka melompat.','Lumba-lumba',['Lumba-lumba','Hiu','Paus','Penyu']]],
+3:[['Aku hewan endemik Sulawesi, mirip kerbau kecil.','Anoa',['Anoa','Banteng','Rusa','Kambing Hutan']],
+['Aku primata berhidung panjang dari Kalimantan.','Bekantan',['Bekantan','Orangutan','Monyet Ekor Panjang','Lutung']],
+['Aku reptil purba dari Nusa Tenggara, kadal terbesar.','Komodo',['Komodo','Buaya','Biawak','Iguana']],
+['Aku burung khas Papua, buluku sangat indah.','Cendrawasih',['Cendrawasih','Merak','Kakatua','Kasuari']],
+['Aku mamalia bertelur dari Papua.','Platipus',['Platipus','Echidna','Kangguru','Koala']],
+['Aku hewan nokturnal bermata besar dari Sulawesi.','Tarsius',['Tarsius','Kukang','Musang','Kelelawar']],
+['Kelompokku disebut herbivora karena makan tumbuhan. Contohku…','Kambing',['Kambing','Singa','Harimau','Elang']],
+['Aku karnivora, pemakan daging. Contohku…','Harimau',['Harimau','Sapi','Kelinci','Jerapah']],
+['Aku omnivora, makan tumbuhan dan daging. Contohku…','Ayam',['Ayam','Sapi','Singa','Kuda']],
+['Aku hewan yang mengalami metamorfosis sempurna.','Kupu-kupu',['Kupu-kupu','Belalang','Kecoa','Jangkrik']]]};
+var data=banks[tier()];
+quiz('hewan','🦁 Tebak Hewan',pick(data,8).map(function(d){return{q:d[0],a:d[1],opts:d[2]}}),function(it){return '<div class="q">'+it.q+'</div>'})}
+
+/* 6 Matematika Cepat — otomatis mengikuti kelas */
+function mtkItem(){var k=KELAS,a,b,op,ans,q;
+function ri(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1))}
+if(k===1){a=ri(1,15);b=ri(1,10);op=Math.random()<.65?'+':'−';if(op==='−'&&b>a){var t=a;a=b;b=t}ans=op==='+'?a+b:a-b;q=a+' '+op+' '+b}
+else if(k===2){a=ri(11,90);b=ri(5,60);op=Math.random()<.5?'+':'−';if(op==='−'&&b>a){var t2=a;a=b;b=t2}ans=op==='+'?a+b:a-b;q=a+' '+op+' '+b}
+else if(k===3){var r=Math.random();if(r<.5){a=ri(2,9);b=ri(2,9);op='×';ans=a*b}else{b=ri(2,9);ans=ri(2,9);a=b*ans;op='÷'}q=a+' '+op+' '+b}
+else if(k===4){var r4=Math.random();if(r4<.4){a=ri(3,12);b=ri(3,9);op='×';ans=a*b}else if(r4<.7){a=ri(150,900);b=ri(120,800);op='+';ans=a+b}else{b=ri(3,12);ans=ri(3,15);a=b*ans;op='÷'}q=a+' '+op+' '+b}
+else if(k===5){var r5=Math.random();if(r5<.4){a=ri(12,35);b=ri(6,15);op='×';ans=a*b}else if(r5<.7){var pct=[10,20,25,50][ri(0,3)];a=ri(2,20)*20;ans=a*pct/100;q=pct+'% dari '+a}else{a=ri(4,15);b=ri(3,12);var c=ri(5,40);ans=a*b+c;q=a+' × '+b+' + '+c}}
+else{var r6=Math.random();if(r6<.35){a=ri(15,60);b=ri(11,30);op='×';ans=a*b}else if(r6<.65){a=ri(-20,30);b=ri(5,25);ans=a+b;q='('+a+') + '+b}else{var d=ri(2,9);ans=d*d;q=d+'² (kuadrat)'}}
+if(!q)q=a+' '+op+' '+b;var opts=[ans];while(opts.length<4){var v=ans+ri(-12,12);if(v!==ans&&opts.indexOf(v)<0)opts.push(v)}
+return{q:q,a:String(ans),opts:opts.map(String)}}
+function gameMtk(){var items=[];for(var i=0;i<10;i++)items.push(mtkItem());
+quiz('mtk','➕ Matematika Cepat',items,function(it){return '<div class="q">'+it.q+' = ?</div>'})}
+
+/* 7 Bangun Ruang */
+function shapeSVG(n){var s={Kubus:'<rect x="55" y="55" width="110" height="110" fill="#4fc3f7" stroke="#123a6d" stroke-width="5"/><path d="M55 55 L95 20 H205 L165 55 M165 55 V165 L205 130 V20" fill="#81d4fa" stroke="#123a6d" stroke-width="5"/>',
+Balok:'<rect x="30" y="75" width="150" height="85" fill="#a5d6a7" stroke="#123a6d" stroke-width="5"/><path d="M30 75 L70 40 H220 L180 75 M180 75 V160 L220 125 V40" fill="#c8e6c9" stroke="#123a6d" stroke-width="5"/>',
+Bola:'<circle cx="125" cy="100" r="80" fill="#ef9a9a" stroke="#123a6d" stroke-width="5"/><ellipse cx="125" cy="100" rx="80" ry="28" fill="none" stroke="#123a6d" stroke-width="3"/>',
+Tabung:'<ellipse cx="125" cy="45" rx="70" ry="24" fill="#ffe082" stroke="#123a6d" stroke-width="5"/><path d="M55 45 V155 a70 24 0 0 0 140 0 V45" fill="#ffecb3" stroke="#123a6d" stroke-width="5"/>',
+Kerucut:'<path d="M125 15 L55 160 a70 24 0 0 0 140 0 Z" fill="#ce93d8" stroke="#123a6d" stroke-width="5"/>',
+Prisma:'<path d="M60 160 L125 40 L190 160 Z" fill="#90caf9" stroke="#123a6d" stroke-width="5"/><path d="M125 40 L165 20 L230 140 L190 160" fill="#bbdefb" stroke="#123a6d" stroke-width="5"/>'};
+return '<svg class="shape" width="260" height="200" viewBox="0 0 260 200">'+(s[n]||s.Bola)+'</svg>'}
+function gameRuang(){var banks={
+1:[['Kubus','Bangun ruang apa ini?',['Kubus','Balok','Prisma','Tabung']],['Balok','Bangun ruang apa ini?',['Balok','Kubus','Kerucut','Bola']],
+['Bola','Bangun ruang apa ini?',['Bola','Tabung','Kerucut','Kubus']],['Tabung','Bangun ruang apa ini?',['Tabung','Kerucut','Prisma','Balok']],
+['Kerucut','Bangun ruang apa ini?',['Kerucut','Tabung','Bola','Prisma']],['Bola','Benda seperti bola sepak adalah…',['Bola','Kubus','Balok','Tabung']],
+['Kubus','Benda seperti dadu adalah…',['Kubus','Bola','Kerucut','Prisma']],['Tabung','Benda seperti kaleng susu adalah…',['Tabung','Kubus','Bola','Balok']]],
+2:[['Kubus','Berapa sisi kubus?',['6','4','8','12']],['Kubus','Berapa rusuk kubus?',['12','6','8','4']],
+['Kubus','Berapa titik sudut kubus?',['8','6','12','4']],['Balok','Berapa sisi balok?',['6','4','8','10']],
+['Bola','Bangun ruang tanpa sudut adalah…',['Bola','Kubus','Balok','Prisma']],['Tabung','Tabung mempunyai alas berbentuk…',['Lingkaran','Segitiga','Persegi','Trapesium']],
+['Kerucut','Kerucut mempunyai titik…',['Puncak','Sudut siku','Rusuk lurus','Sisi datar']],['Prisma','Alas prisma segitiga berbentuk…',['Segitiga','Lingkaran','Persegi','Trapesium']]],
+3:[['Kubus','Volume kubus rusuk 5 cm adalah… cm³',['125','25','75','100']],['Kubus','Volume kubus rusuk 4 cm adalah… cm³',['64','16','48','32']],
+['Balok','Volume balok 6×4×3 cm adalah… cm³',['72','36','54','90']],['Balok','Volume balok 10×5×2 cm adalah… cm³',['100','50','70','120']],
+['Kubus','Luas permukaan kubus rusuk 3 cm adalah… cm²',['54','27','36','9']],['Kubus','Rusuk kubus bervolume 27 cm³ adalah… cm',['3','9','6','27']],
+['Tabung','Sisi lengkung tabung disebut…',['Selimut','Alas','Tutup','Rusuk']],['Prisma','Prisma segitiga mempunyai … sisi',['5','6','4','8']]]};
+var data=banks[tier()];
+quiz('ruang','🧊 Bangun Ruang',pick(data,Math.min(8,data.length)).map(function(d){return{shape:d[0],q:d[1],a:d[2][0],opts:d[2]}}),function(it){return shapeSVG(it.shape)+'<div class="q">'+it.q+'</div>'})}
+
+/* 8 English */
+function gameEnglish(){var banks={
+1:[['🍎','Apple',['Apple','Banana','Orange','Grape']],['🐶','Dog',['Dog','Cat','Bird','Fish']],['🐱','Cat',['Cat','Dog','Horse','Cow']],
+['🚗','Car',['Car','Bus','Train','Bicycle']],['🏠','House',['House','School','Book','Door']],['📚','Book',['Book','Pen','Bag','Chair']],
+['☀️','Sun',['Sun','Moon','Star','Cloud']],['🐦','Bird',['Bird','Fish','Frog','Snake']],['🍌','Banana',['Banana','Apple','Mango','Melon']],
+['💧','Water',['Water','Milk','Rice','Bread']],['🐟','Fish',['Fish','Bird','Cat','Frog']],['🌸','Flower',['Flower','Tree','Leaf','Grass']]],
+2:[['🏫','School',['School','Hospital','Market','Library']],['✏️','Pencil',['Pencil','Ruler','Eraser','Bag']],
+['👩‍🏫','Teacher',['Teacher','Doctor','Farmer','Driver']],['🍞','Bread',['Bread','Rice','Cake','Egg']],
+['🚲','Bicycle',['Bicycle','Motorcycle','Car','Train']],['🌧️','Rain',['Rain','Snow','Wind','Sun']],
+['👟','Shoes',['Shoes','Hat','Shirt','Glasses']],['🍉','Watermelon',['Watermelon','Pineapple','Papaya','Grape']],
+['🐘','Elephant',['Elephant','Giraffe','Lion','Tiger']],['⏰','Clock',['Clock','Watch','Calendar','Phone']],
+['🎒','Bag',['Bag','Book','Desk','Chair']],['🏃','Run',['Run','Sleep','Eat','Read']]],
+3:[['"Good morning" artinya…','Selamat pagi',['Selamat pagi','Selamat malam','Terima kasih','Sampai jumpa']],
+['"Thank you" artinya…','Terima kasih',['Terima kasih','Maaf','Tolong','Selamat']],
+['I ___ a student.','am',['am','is','are','be']],['She ___ to school every day.','goes',['goes','go','going','gone']],
+['Lawan kata "big" adalah…','small',['small','tall','fast','happy']],['Lawan kata "hot" adalah…','cold',['cold','warm','dry','wet']],
+['"Library" adalah tempat untuk…','meminjam buku',['meminjam buku','membeli sayur','berobat','bermain bola']],
+['Yesterday I ___ football.','played',['played','play','plays','playing']],['"Happy" artinya…','senang',['senang','sedih','marah','lelah']],
+['Bentuk jamak "child" adalah…','children',['children','childs','childes','child']]]};
+var data=banks[tier()];
+if(tier()===3){quiz('english','🌍 English Words',pick(data,8).map(function(d){return{q:d[0],a:d[1],opts:d[2]}}),function(it){return '<div class="q">'+it.q+'</div>'})}
+else{quiz('english','🌍 English Words',pick(data,8).map(function(d){return{ic:d[0],a:d[1],opts:d[2]}}),function(it){return '<div class="big">'+it.ic+'</div><div class="q">What is this in English?</div>'})}}
+
+/* 9 Rakit Kalimat */
+function gameRakit(){var banks={
+1:[['Saya','membaca','buku'],['Ibu','memasak','nasi'],['Adik','bermain','bola'],['Kucing','tidur','di kasur'],
+['Ayah','pergi','ke pasar'],['Kami','belajar','di kelas'],['Burung','terbang','di langit'],['Sapi','makan','rumput'],
+['Saya','minum','susu'],['Adik','menggambar','bunga']],
+2:[['Saya','membaca','buku','di perpustakaan'],['Ibu','memasak','nasi','di dapur'],['Adik','bermain','bola','di halaman'],
+['Kami','belajar','matematika','di kelas'],['Ayah','pergi','ke pasar','pagi ini'],['Kucing','tidur','di bawah','meja'],
+['Siswa','membersihkan','kelas','bersama-sama'],['Burung','terbang','di atas','pohon'],['Petani','menanam','padi','di sawah'],
+['Dokter','memeriksa','pasien','di rumah sakit']],
+3:[['Setiap pagi','siswa','membersihkan kelas','sebelum pelajaran dimulai'],['Karena hujan deras','pertandingan bola','ditunda','hingga sore hari'],
+['Ibu guru','menjelaskan pelajaran','dengan sabar','kepada semua siswa'],['Gotong royong','membuat pekerjaan berat','menjadi ringan','dan cepat selesai'],
+['Meskipun lelah','para petani','tetap bekerja','di sawah'],['Membaca buku','setiap hari','menambah wawasan','dan kosakata kita'],
+['Sampah plastik','yang dibuang sembarangan','dapat mencemari','sungai dan laut'],['Dengan berlatih tekun','kita dapat','meraih prestasi','yang membanggakan']]};
+var data=banks[tier()],items=pick(data,6),i=0,score=0;
+function show(){if(i>=items.length)return finish('rakit',score,items.length);var sent=items[i],built=[];
+shell('🧩 Rakit Kalimat',hud(score,i+1,items.length)+'<div class="q">Susun jadi kalimat yang benar</div><div class="slots" id="slots" style="min-height:84px"></div><div class="letters">'+shuffle(sent.map(function(w,idx){return[w,idx]})).map(function(p){return '<button class="btn alt" id="W'+p[1]+'" onclick="tapW('+p[1]+')">'+p[0]+'</button>'}).join('')+'</div><div style="text-align:center"><button class="btn coral" onclick="resetR()">↩ Ulangi</button></div><div class="msg" id="msg"></div>');
+window.resetR=function(){show()};
+window.tapW=function(idx){built.push(sent[idx]);$('W'+idx).disabled=true;$('slots').innerHTML=built.map(function(w){return '<span class="tag" style="font-size:28px;padding:12px 20px">'+w+'</span>'}).join(' ');beep(560);
+if(built.length===sent.length){if(built.join(' ')===sent.join(' ')){score++;good();$('msg').textContent='✅ Kalimatmu benar!';setTimeout(function(){i++;show()},1200)}else{bad();$('msg').textContent='💪 Urutannya belum tepat, coba lagi';setTimeout(show,1500)}}}}
+show()}
+/* 10 Pancasila Hebat */
+function gamePancasila(){var sila=[['⭐','Bintang','Ketuhanan Yang Maha Esa'],['⛓️','Rantai','Kemanusiaan yang adil dan beradab'],['🌳','Pohon Beringin','Persatuan Indonesia'],['🐃','Kepala Banteng','Kerakyatan yang dipimpin oleh hikmat kebijaksanaan'],['🌾','Padi dan Kapas','Keadilan sosial bagi seluruh rakyat Indonesia']];
+var items=[];
+if(tier()===1){sila.forEach(function(x,i){items.push({q:'Lambang sila ke-'+(i+1)+' adalah…',ic:x[0],a:x[1],opts:pick(sila.map(function(y){return y[1]}).filter(function(n){return n!==x[1]}),3).concat([x[1]])})});
+items.push({q:'Dasar negara Indonesia adalah…',ic:'🇮🇩',a:'Pancasila',opts:['Pancasila','UUD','Garuda','Bhinneka']});
+items.push({q:'Burung lambang negara kita adalah…',ic:'🦅',a:'Garuda',opts:['Garuda','Elang','Merpati','Cendrawasih']});
+items.push({q:'Berdoa sebelum belajar sesuai sila ke-…',ic:'🙏',a:'Satu',opts:['Satu','Dua','Tiga','Lima']});}
+else if(tier()===2){sila.forEach(function(x,i){items.push({q:'Bunyi sila ke-'+(i+1)+' adalah…',ic:x[0],a:x[2],opts:pick(sila.map(function(y){return y[2]}).filter(function(n){return n!==x[2]}),3).concat([x[2]])})});
+items.push({q:'Musyawarah memilih ketua kelas sesuai sila ke-…',ic:'🗳️',a:'Empat',opts:['Empat','Satu','Dua','Tiga']});
+items.push({q:'Menolong teman yang jatuh sesuai sila ke-…',ic:'🤝',a:'Dua',opts:['Dua','Satu','Empat','Lima']});
+items.push({q:'Semboyan Bhinneka Tunggal Ika artinya…',ic:'🇮🇩',a:'Berbeda-beda tetapi tetap satu',opts:['Berbeda-beda tetapi tetap satu','Bersatu kita teguh','Maju tak gentar','Rajin pangkal pandai']});}
+else{sila.forEach(function(x,i){items.push({q:'Lambang "'+x[1]+'" melambangkan sila berbunyi…',ic:x[0],a:x[2],opts:pick(sila.map(function(y){return y[2]}).filter(function(n){return n!==x[2]}),3).concat([x[2]])})});
+items.push({q:'Menghormati teman yang berbeda agama adalah pengamalan sila ke-…',ic:'🕌',a:'Satu',opts:['Satu','Tiga','Empat','Lima']});
+items.push({q:'Tidak boros dan hidup sederhana sesuai sila ke-…',ic:'🌾',a:'Lima',opts:['Lima','Dua','Tiga','Satu']});
+items.push({q:'Mengutamakan kepentingan bersama di atas pribadi sesuai sila ke-…',ic:'🌳',a:'Tiga',opts:['Tiga','Satu','Dua','Lima']});
+items.push({q:'Pancasila disahkan sebagai dasar negara pada tanggal…',ic:'📜',a:'18 Agustus 1945',opts:['18 Agustus 1945','17 Agustus 1945','1 Juni 1945','10 November 1945']});}
+quiz('pancasila','🇮🇩 Pancasila Hebat',pick(items,8),function(it){return '<div class="big">'+it.ic+'</div><div class="q">'+it.q+'</div>'})}
+/* 11 Jam & Waktu */
+function clockSVG(h,m){var ha=(h%12)*30+m*.5,ma=m*6;function pt(deg,len){var r=(deg-90)*Math.PI/180;return (150+len*Math.cos(r)).toFixed(1)+' '+(150+len*Math.sin(r)).toFixed(1)}
+var ticks='';for(var i=0;i<12;i++){var a=i*30*Math.PI/180;ticks+='<text x="'+(150+118*Math.sin(a))+'" y="'+(158-118*Math.cos(a))+'" font-size="34" font-weight="900" text-anchor="middle" fill="#123a6d">'+(i===0?12:i)+'</text>'}
+return '<svg class="shape" width="300" height="300" viewBox="0 0 300 300"><circle cx="150" cy="150" r="142" fill="#fff8e1" stroke="#123a6d" stroke-width="8"/>'+ticks+'<line x1="150" y1="150" x2="'+pt(ha,78).split(' ')[0]+'" y2="'+pt(ha,78).split(' ')[1]+'" stroke="#ef476f" stroke-width="13" stroke-linecap="round"/><line x1="150" y1="150" x2="'+pt(ma,112).split(' ')[0]+'" y2="'+pt(ma,112).split(' ')[1]+'" stroke="#123a6d" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="150" r="11" fill="#123a6d"/></svg>'}
+function gameJam(){var items=[],i,h,m,ans,opts;
+for(i=0;i<8;i++){if(tier()===1){h=1+Math.floor(Math.random()*12);m=0;ans='Pukul '+h+'.00'}
+else if(tier()===2){h=1+Math.floor(Math.random()*12);m=[0,15,30,45][Math.floor(Math.random()*4)];ans='Pukul '+h+'.'+(m===0?'00':m)}
+else{var kind=Math.floor(Math.random()*3);h=1+Math.floor(Math.random()*12);m=[0,10,20,30,40,50][Math.floor(Math.random()*6)];
+if(kind===0){ans='Pukul '+h+'.'+(m<10?'0'+m:m)}
+else if(kind===1){var dur=[30,45,60,90][Math.floor(Math.random()*4)];var tot=h*60+m+dur;var hh=Math.floor(tot/60)%12;if(hh===0)hh=12;var mm=tot%60;ans='Pukul '+hh+'.'+(mm<10?'0'+mm:mm);items.push({h:h,m:m,q:'Sekarang seperti jam di atas. '+dur+' menit lagi pukul berapa?',a:ans,opts:null});continue}
+else{ans=(m===30?'Setengah jam':m===0?'Tepat satu jam':m+' menit');items.push({h:h,m:m,q:'Jarum panjang menunjuk angka '+(m/5===0?12:m/5)+', artinya lewat … dari pukul '+h,a:ans,opts:null});continue}}
+opts=[ans];while(opts.length<4){var oh=1+Math.floor(Math.random()*12);var om=tier()===1?0:[0,15,30,45][Math.floor(Math.random()*4)];var v='Pukul '+oh+'.'+(om===0?'00':om);if(opts.indexOf(v)<0)opts.push(v)}
+items.push({h:h,m:m,q:'Jam menunjukkan pukul berapa?',a:ans,opts:opts})}
+items.forEach(function(it){if(!it.opts){var pool=it.a.indexOf('Pukul')===0?['Pukul 3.00','Pukul 4.30','Pukul 5.15','Pukul 6.45','Pukul 7.20','Pukul 8.50','Pukul 9.10','Pukul 11.40']:['Setengah jam','Tepat satu jam','10 menit','20 menit','40 menit','50 menit'];it.opts=[it.a];var sh=shuffle(pool);for(var j=0;j<sh.length&&it.opts.length<4;j++)if(it.opts.indexOf(sh[j])<0)it.opts.push(sh[j])}});
+quiz('jam','🕐 Jam & Waktu',items,function(it){return clockSVG(it.h,it.m)+'<div class="q">'+it.q+'</div>'})}
+/* 12 Uang & Belanja */
+function rp(n){return 'Rp'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function coinHTML(list){var cols={100:'#cfd8dc',200:'#b0bec5',500:'#ffe082',1000:'#a5d6a7',2000:'#90caf9',5000:'#ffcc80',10000:'#ce93d8',20000:'#80cbc4',50000:'#90caf9',100000:'#ef9a9a'};
+return '<div class="money">'+list.map(function(n){return '<div class="coin" style="background:'+(cols[n]||'#fff')+'">'+rp(n)+'</div>'}).join('')+'</div>'}
+function gameUang(){var items=[],i;
+for(i=0;i<8;i++){var t=tier();
+if(t===1){var den=[100,200,500,1000];var list=[den[Math.floor(Math.random()*4)],den[Math.floor(Math.random()*4)]];var tot=list[0]+list[1];
+items.push({html:coinHTML(list),q:'Berapa jumlah uang ini?',a:rp(tot),opts:null,base:tot,step:100})}
+else if(t===2){var harga=[1500,2000,2500,3000,3500,4000,4500,6000,7500,8000][Math.floor(Math.random()*10)];var bayar=harga<=5000?5000:10000;var kembali=bayar-harga;
+items.push({html:coinHTML([bayar]),q:'Harga jajan '+rp(harga)+'. Dibayar '+rp(bayar)+'. Kembaliannya?',a:rp(kembali),opts:null,base:kembali,step:500})}
+else{var h1=[12000,15000,18000,24000,27000,32000,45000][Math.floor(Math.random()*7)];var jml=2+Math.floor(Math.random()*3);var total=h1*jml;var bayar2=total<=50000?50000:total<=100000?100000:200000;var kem=bayar2-total;
+items.push({html:coinHTML([bayar2]),q:'Buku seharga '+rp(h1)+', dibeli '+jml+' buah, dibayar '+rp(bayar2)+'. Kembaliannya?',a:rp(kem),opts:null,base:kem,step:1000})}}
+items.forEach(function(it){it.opts=[it.a];while(it.opts.length<4){var v=it.base+(Math.floor(Math.random()*7)-3)*it.step;if(v>=0&&it.opts.indexOf(rp(v))<0)it.opts.push(rp(v))}});
+quiz('uang','💰 Uang & Belanja',items,function(it){return it.html+'<div class="q">'+it.q+'</div>'})}
+/* 13 Pola & Logika */
+function gamePola(){var items=[],i;
+var shapeSets=[['🔴','🔵'],['⭐','🌙'],['🍎','🍌','🍇'],['🔺','🔷','🟩'],['🐶','🐱']];
+for(i=0;i<8;i++){var t=tier();
+if(t===1){var set=shapeSets[Math.floor(Math.random()*shapeSets.length)];var seq=[];for(var j=0;j<6;j++)seq.push(set[j%set.length]);var ans=set[6%set.length];
+items.push({q:seq.join(' ')+' ❓',a:ans,opts:shuffle(set.concat(['💜']).filter(function(v,ix,arr){return arr.indexOf(v)===ix}).slice(0,4))})}
+else if(t===2){var start=2+Math.floor(Math.random()*15);var step=[2,3,5,10][Math.floor(Math.random()*4)];var seq2=[];for(var k=0;k<5;k++)seq2.push(start+step*k);var ans2=start+step*5;
+items.push({q:seq2.join(', ')+', ❓',a:String(ans2),opts:null,base:ans2})}
+else{var kind=Math.floor(Math.random()*3);
+if(kind===0){var s0=1+Math.floor(Math.random()*6);var seq3=[];for(var m2=0;m2<5;m2++)seq3.push(s0*Math.pow(2,m2));var ans3=s0*32;items.push({q:seq3.join(', ')+', ❓',a:String(ans3),opts:null,base:ans3})}
+else if(kind===1){var d=2+Math.floor(Math.random()*8);var seq4=[d,d*d];for(var n2=2;n2<5;n2++)seq4.push(seq4[n2-1]+(n2+1)*2);var ans4=seq4[4]+12;items.push({q:seq4.join(', ')+', ❓ (selisih bertambah)',a:String(ans4),opts:null,base:ans4})}
+else{var fib=[1,1,2,3,5];var off=Math.floor(Math.random()*4);var seq5=fib.map(function(v){return v+off});var ans5=8+off*2;items.push({q:seq5.join(', ')+', ❓ (jumlah dua sebelumnya)',a:String(ans5),opts:null,base:ans5})}}}
+items.forEach(function(it){if(!it.opts){it.opts=[it.a];while(it.opts.length<4){var v=it.base+Math.floor(Math.random()*21)-10;if(v>0&&it.opts.indexOf(String(v))<0)it.opts.push(String(v))}}});
+quiz('pola','🔷 Pola & Logika',items,function(it){return '<div class="seq">'+it.q+'</div><div class="q">Apa berikutnya?</div>'})}
+
+window.render_game_to_text=function(){return JSON.stringify({screen:state.screen,game:state.game,score:state.score,round:state.round,kelas:KELAS,tier:tier(),games:GAMES.length})};
+var qg=new URLSearchParams(location.search).get('game');if(qg&&GAMES.some(function(g){return g.id===qg}))start(qg);else home();
+
+if(new URLSearchParams(location.search).get('selftest')){
+ var log=[];function ck(n,c){log.push(n+':'+(c?'OK':'FAIL'))}
+ try{
+  start('hewan');var btns=[].slice.call(document.querySelectorAll('.opt'));ck('hewan-opts',btns.length===4);
+  btns[0].click();ck('hewan-click',true);
+  start('sampah');ck('sampah-bins',document.querySelectorAll('.bin').length===3);
+  start('kata');ck('kata-letters',document.querySelectorAll('.let').length>=3);
+  start('balap');ck('balap-lanes',document.querySelectorAll('.lane').length===2);
+  start('ruang');ck('ruang-svg',!!document.querySelector('svg.shape'));
+  start('english');ck('english-opts',document.querySelectorAll('.opt').length===4);
+  start('rakit');ck('rakit-words',document.querySelectorAll('#panel .btn').length>=4);
+  
+  home();ck('home-cards',document.querySelectorAll('.card').length===13);
+  ck('kelas-btns',document.querySelectorAll('.kbtn').length===6);
+  setKelas(6);ck('kelas6',KELAS===6&&tier()===3);
+  start('pancasila');ck('pancasila-opts',document.querySelectorAll('.opt').length===4);
+  start('jam');ck('jam-svg',!!document.querySelector('svg.shape'));
+  start('uang');ck('uang-coin',document.querySelectorAll('.coin').length>=1);
+  start('pola');ck('pola-seq',!!document.querySelector('.seq'));
+  start('mtk');ck('mtk-auto',document.querySelectorAll('.opt').length===4);
+  setKelas(1);ck('kelas1',tier()===1);
+  start('kata');ck('kata-k1',document.querySelectorAll('.let').length<=6);
+  home();
+ }catch(e){log.push('ERROR:'+e.message)}
+ document.title='SELFTEST '+log.join(' ');var d=document.createElement('div');d.id='selftest';d.textContent=log.join(' ');document.body.appendChild(d);
+}
+</script></body></html>
