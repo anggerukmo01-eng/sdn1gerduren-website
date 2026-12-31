@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Teacher Planner SD — arsip administrasi guru kelas: siswa, absensi, perangkat, nilai, jurnal. Data tersimpan di perangkat guru.">
+<meta name="theme-color" content="#1e5c46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Teacher Planner SD — Arsip Administrasi Guru Kelas</title>
 <style>
 :root{--kertas:#faf6ec;--kertas2:#f3ecd9;--tinta:#22302a;--redup:#6b7a6f;--hijau:#1e5c46;--hijau2:#2a7a5c;--kuning:#e9a13b;--merah:#b3402e;--biru:#33507e;--garis:#ddd2b8;--kartu:#fffdf6;--bayang:0 10px 30px rgba(60,50,20,.12);--radius:16px}
@@ -306,9 +310,20 @@ label.isian input,label.isian select,label.isian textarea{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* Upgrade v2: mode gelap + aksesibilitas */
+html[data-tema="gelap"]{--kertas:#16211c;--kertas2:#1f2f27;--tinta:#eef3ec;--redup:#b7c4b9;--hijau:#2a7a5c;--hijau2:#3f9a76;--garis:#38503f;--kartu:#1c2a22;--bayang:0 10px 30px rgba(0,0,0,.45)}
+html[data-tema="gelap"] body{background:var(--kertas)}
+html[data-tema="gelap"] header.atas{background:rgba(22,33,28,.94)}
+html[data-tema="gelap"] .papan button,html[data-tema="gelap"] input,html[data-tema="gelap"] select,html[data-tema="gelap"] textarea{background:#24362c;color:var(--tinta)}
+.lompat{position:absolute;left:-999px;top:8px;background:var(--hijau);color:#fff;padding:10px 16px;border-radius:10px;z-index:99}
+.lompat:focus{left:8px}
+@media print{.lompat{display:none}}
 </style>
 </head>
 <body>
+<a class="lompat" href="#isi">Lewati ke isi</a>
+<script>try{if(localStorage.getItem("tp-tema")==="gelap")document.documentElement.dataset.tema="gelap"}catch(e){}</script>
 
 <section id="layar-pin">
   <div class="kartu-pin">
@@ -1113,11 +1128,16 @@ function vBackup(){
   <p>Seluruh data Teacher Planner di perangkat ini: siswa, absensi, arsip, perangkat, nilai, jurnal, agenda.</p></div>
   <div class="panel"><h3>Ekspor backup</h3>
     <p class="ket">Unduh satu berkas JSON berisi semua modul. Simpan di tempat aman; berkas ini memuat data yang Bapak/Ibu masukkan.</p>
-    <button class="tombol t-utama" id="btn-backup" type="button">⬇ Unduh backup JSON</button></div>
+    <button class="tombol t-utama" id="btn-backup" type="button">⬇ Unduh backup JSON</button>
+    <button class="tombol t-kuning" id="btn-backup-enkripsi" type="button">🔐 Unduh backup terenkripsi</button>
+    <p class="ket">Backup terenkripsi dilindungi kata sandi (AES-GCM). Impor berkas yang sama dan masukkan kata sandinya. Lupa kata sandi = backup tidak bisa dibuka.</p></div>
   <div class="panel"><h3>Impor backup</h3>
     <p class="ket">Memulihkan dari berkas backup JSON. Data sekarang akan diganti isi backup.</p>
     <label class="tombol t-kuning" style="cursor:pointer">⬆ Pilih berkas backup
       <input type="file" id="file-backup" accept=".json,application/json" hidden></label></div>
+  <div class="panel"><h3>Tampilan & aplikasi</h3>
+    <p class="ket">Mode gelap untuk malam hari. Aplikasi bisa dipasang di layar utama HP/komputer (PWA) dan tetap jalan tanpa internet sesudah kunjungan pertama.</p>
+    <button class="tombol t-garis" id="btn-tema" type="button">🌙 Ganti mode gelap/terang</button></div>
   <div class="panel"><h3>Login PIN</h3>
     <p class="ket">PIN 6 angka mengunci layar aplikasi dan terkunci otomatis sesudah 5 menit diam. PIN bukan enkripsi data; kunci layar perangkat tetap wajib. Lupa PIN = data lokal dihapus.</p>
     <button class="tombol t-garis" id="btn-kunci2" type="button">🔒 Kunci sekarang</button></div>
@@ -1133,15 +1153,40 @@ function vBackup(){
   };
   $("#file-backup").onchange=e=>{
     const f=e.target.files[0];if(!f)return;
-    f.text().then(t=>{
+    f.text().then(async t=>{
       try{
-        const d=JSON.parse(t);
-        if(!Array.isArray(d.siswa)||!d.modul)throw new Error("format");
+        let d=JSON.parse(t);
+        if(d.terenkripsi){
+          const sandi=prompt("Masukkan kata sandi backup terenkripsi ini:");
+          if(!sandi)return;
+          const ub=a=>Uint8Array.from(atob(a),c=>c.charCodeAt(0));
+          const kunciAwal=await crypto.subtle.importKey("raw",new TextEncoder().encode(sandi),"PBKDF2",false,["deriveKey"]);
+          const kunci=await crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(d.garam),iterations:210000,hash:"SHA-256"},kunciAwal,{name:"AES-GCM",length:256},false,["decrypt"]);
+          const polos=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(d.iv)},kunci,ub(d.data));
+          d=JSON.parse(new TextDecoder().decode(polos));
+        }
+        if(!Array.isArray(d.siswa)||!d.modul||typeof d.modul!=="object")throw new Error("format"); if(d.siswa.some(x=>!x||typeof x!=="object"||!("nama" in x)))throw new Error("siswa");
         if(!confirm("Impor backup ini? Data sekarang diganti isi backup."))return;
         siswa=d.siswa;M=d.modul;simpanSiswa();simpanModul();
         toast("Backup dipulihkan.");tampil("beranda");
       }catch(err){toast("Berkas backup tidak dikenali.")}
     });
+  };
+  $("#btn-tema").onclick=()=>{const g=document.documentElement.dataset.tema==="gelap";
+    if(g)delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema="gelap";
+    try{localStorage.setItem("tp-tema",g?"terang":"gelap")}catch(e){} toast(g?"Mode terang.":"Mode gelap.");};
+  $("#btn-backup-enkripsi").onclick=async()=>{
+    const sandi=prompt("Buat kata sandi backup (minimal 8 karakter). Catat baik-baik: lupa = tidak bisa dibuka.");
+    if(!sandi)return; if(sandi.length<8){toast("Kata sandi minimal 8 karakter.");return}
+    try{const isi=JSON.stringify({aplikasi:"Teacher Planner SD",versi:2,tanggal:new Date().toISOString(),siswa,modul:M});
+      const garam=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+      const kunciAwal=await crypto.subtle.importKey("raw",new TextEncoder().encode(sandi),"PBKDF2",false,["deriveKey"]);
+      const kunci=await crypto.subtle.deriveKey({name:"PBKDF2",salt:garam,iterations:210000,hash:"SHA-256"},kunciAwal,{name:"AES-GCM",length:256},false,["encrypt"]);
+      const sandiTeks=await crypto.subtle.encrypt({name:"AES-GCM",iv},kunci,new TextEncoder().encode(isi));
+      const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+      unduh("backup-teacher-planner-terenkripsi-"+hariIni()+".json",JSON.stringify({aplikasi:"Teacher Planner SD",terenkripsi:true,algoritma:"AES-GCM-256/PBKDF2-SHA256-210000",garam:b64(garam),iv:b64(iv),data:b64(sandiTeks)},null,2),"application/json");
+      toast("Backup terenkripsi diunduh.");
+    }catch(e){toast("Enkripsi gagal di peramban ini.")}
   };
   $("#btn-kunci2").onclick=kunci;
 }
@@ -4923,5 +4968,6 @@ window.__bukaCpAtp=bukaCpAtp;window.__bukaModulKatalog=bukaModulKatalog;
 window.__muatDataPerangkat=muatDataPerangkat;
 
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body>
 </html>
