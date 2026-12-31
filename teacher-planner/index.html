@@ -143,6 +143,56 @@ nav.bawah{display:none}
   .kisi{grid-template-columns:1fr}.daftar{grid-template-columns:1fr}
   .seg button{min-width:34px;padding:8px 7px}
 }
+
+/* Cetak A4 */
+#area-cetak{display:none}
+.lembar{background:#fff;color:#111;font-family:"Times New Roman",Georgia,serif;padding:26px 30px;font-size:13px;line-height:1.45}
+.lembar .kop{text-align:center;border-bottom:3px double #111;padding-bottom:8px;margin-bottom:12px}
+.lembar .kop-nama{font-size:14px;line-height:1.35}
+.lembar .kop-nama span{font-size:20px;font-weight:800;letter-spacing:.04em}
+.lembar .judul-cetak{text-align:center;font-size:17px;text-transform:uppercase;margin:10px 0 12px;font-family:inherit}
+.lembar .sub-cetak{font-size:14.5px;margin:16px 0 7px;font-family:inherit}
+.lembar table.identitas{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:13px}
+.lembar table.identitas td{padding:2px 6px 2px 0;border:none}
+.lembar .tabel-cetak{width:100%;border-collapse:collapse;font-size:12.5px}
+.lembar .tabel-cetak th,.lembar .tabel-cetak td{border:1px solid #333;padding:5px 7px;text-transform:none;letter-spacing:0;color:#111;vertical-align:top}
+.lembar .tabel-cetak th{background:#eee;font-size:12px;text-align:center}
+.lembar .tabel-cetak.hadir{font-size:10px}
+.lembar .tabel-cetak.hadir th,.lembar .tabel-cetak.hadir td{padding:3px 2px;text-align:center}
+.lembar .tabel-cetak.hadir td:nth-child(2){text-align:left;min-width:130px}
+.lembar .garis-isi{border-bottom:1px dotted #888;height:19px}
+.lembar .catatan-cetak{font-size:12px;font-style:italic;margin:8px 0}
+.lembar .ttd{display:flex;justify-content:space-between;gap:40px;margin-top:34px;font-size:13px}
+.lembar .ttd>div{min-width:220px}
+.lembar ol.tata-tertib{margin:8px 0 8px 24px;line-height:2}
+dialog#dlg-cetak{max-width:920px}
+#cetak-isi{border:1px solid var(--garis);max-height:62vh;overflow:auto}
+@media print{
+  @page{size:A4 portrait;margin:14mm 13mm}
+  @page lebar{size:A4 landscape;margin:11mm}
+  body{background:#fff}
+  #layar-pin,#app,#toast,dialog{display:none!important}
+  #area-cetak{display:block!important;color:#111;font-family:"Times New Roman",Georgia,serif;font-size:12.5pt;line-height:1.45}
+  #area-cetak.landscape{page:lebar}
+  #area-cetak .kop{text-align:center;border-bottom:3px double #111;padding-bottom:8px;margin-bottom:12px}
+  #area-cetak .kop-nama{font-size:12pt}#area-cetak .kop-nama span{font-size:17pt;font-weight:800}
+  #area-cetak .judul-cetak{text-align:center;font-size:15pt;text-transform:uppercase;margin:10px 0 12px;font-family:inherit}
+  #area-cetak .sub-cetak{font-size:13pt;margin:16px 0 7px;font-family:inherit}
+  #area-cetak table.identitas{width:100%;border-collapse:collapse;margin-bottom:12px}
+  #area-cetak table.identitas td{padding:2px 6px 2px 0;border:none}
+  #area-cetak .tabel-cetak{width:100%;border-collapse:collapse;font-size:11pt}
+  #area-cetak .tabel-cetak th,#area-cetak .tabel-cetak td{border:1px solid #333;padding:4px 6px;color:#111;text-transform:none;letter-spacing:0;vertical-align:top}
+  #area-cetak .tabel-cetak th{background:#eee;text-align:center}
+  #area-cetak .tabel-cetak thead{display:table-header-group}
+  #area-cetak .tabel-cetak tr{page-break-inside:avoid}
+  #area-cetak .tabel-cetak.hadir{font-size:8.5pt}
+  #area-cetak .tabel-cetak.hadir th,#area-cetak .tabel-cetak.hadir td{padding:2.5px 1.5px;text-align:center}
+  #area-cetak .tabel-cetak.hadir td:nth-child(2){text-align:left;min-width:120px}
+  #area-cetak .garis-isi{border-bottom:1px dotted #888;height:19px}
+  #area-cetak .catatan-cetak{font-size:10.5pt;font-style:italic;margin:8px 0}
+  #area-cetak .ttd{display:flex;justify-content:space-between;gap:40px;margin-top:30px;page-break-inside:avoid}
+  #area-cetak ol.tata-tertib{margin:8px 0 8px 24px;line-height:2}
+}
 </style>
 </head>
 <body>
@@ -261,6 +311,14 @@ nav.bawah{display:none}
   <button class="tombol t-utama" type="submit" id="impor-simpan" disabled>Simpan ke perangkat ini</button></div>
 </form></dialog>
 
+<dialog id="dlg-cetak">
+  <div class="dlg-kepala"><h2 id="cetak-judul">Pratinjau Cetak A4</h2><button class="tutup" type="button" data-tutup aria-label="Tutup">✕</button></div>
+  <div class="dlg-isi"><p class="catatan-kecil" style="margin-bottom:10px">Pratinjau berkas A4. Tombol Cetak membuka dialog cetak browser — pilih printer atau “Simpan sebagai PDF”.</p>
+  <div id="cetak-isi" class="lembar"></div></div>
+  <div class="dlg-kaki"><button class="tombol t-garis" type="button" data-tutup>Tutup</button>
+  <button class="tombol t-utama" type="button" id="btn-cetak-sekarang">🖨️ Cetak / Unduh PDF</button></div>
+</dialog>
+<div id="area-cetak" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -302,6 +360,15 @@ const KAT={W:"Wajib guru",WS:"Kewajiban sekolah",S:"Supervisi/akreditasi",B:"Pra
 const MAPEL=["Pendidikan Agama Islam dan Budi Pekerti","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Bahasa Jawa","PJOK","Seni Rupa","IPAS","Bahasa Inggris"];
 const JENIS_PERANGKAT=["CP","TP","ATP","KKTP","Prota","Promes","Modul Ajar","LKPD","Asesmen"];
 
+
+const MATERI_K1S2=[
+ {kode:"pai",emoji:"🕌",mapel:"Pendidikan Agama Islam dan Budi Pekerti",lm:["Bersyukur kepada Allah","Aku Rajin Beribadah","Huruf Hijaiyah dan Surah Pendek","Akhlak Mulia dan Kisah Nabi"]},
+ {kode:"pancasila",emoji:"🇮🇩",mapel:"Pendidikan Pancasila",lm:["Bendera dan Lagu Kebangsaan","Garuda Pancasila","Aku dan Sekolahku","Lingkunganku Bersih dan Rukun"]},
+ {kode:"bindonesia",emoji:"📖",mapel:"Bahasa Indonesia",lm:["Bunyi di Sekitarku","Awas Kuman, Aku Hidup Sehat","Keluargaku Berbeda-beda","Aku Bisa Bercerita"]},
+ {kode:"matematika",emoji:"🔢",mapel:"Matematika",lm:["Ayo Membilang sampai 20","Penjumlahan dan Pengurangan sampai 20","Mengukur Panjang Benda","Mengenal Diagram"]},
+ {kode:"bjawa",emoji:"🌾",mapel:"Bahasa Jawa",lm:["Kulawargaku","Awakku","Kewan lan Tetanduran","Dolanan lan Tembang Dolanan"]},
+ {kode:"pjok",emoji:"⚽",mapel:"PJOK",lm:["Gerak Lokomotor","Gerak Nonlokomotor dan Manipulatif","Senam dan Kebugaran Sederhana","Hidup Sehat dan Bersih"]},
+ {kode:"senirupa",emoji:"🎨",mapel:"Seni Rupa",lm:["Garis dan Bentuk","Warna-Warni Ceria","Kolase dan Tempel","Karyaku dari Benda di Sekitar"]}];
 function seedModul(){
   const perangkat=[];
   for(let k=1;k<=6;k++)["ATP","Modul Ajar","LKPD"].forEach((j,i)=>
@@ -659,21 +726,36 @@ function vArsip(){
   $("#isi").innerHTML=`
   <div class="sapaan"><h2>🗂️ Arsip Administrasi Guru</h2>
   <p>Checklist 20 dokumen guru kelas per semester. W = wajib guru, WS = kewajiban sekolah, S = lazim diminta supervisi/akreditasi, B = praktik baik.</p></div>
+  <div class="panel"><h3>⚙️ Pengaturan Cetak</h3>
+    <p class="ket">Diisi sekali, terisi otomatis di semua berkas siap cetak A4 (kop, identitas, tanda tangan).</p>
+    <form id="form-pengaturan"><div class="kisi">
+      <label class="isian">Nama guru / wali kelas<input name="namaGuru" value="${esc(pengaturan().namaGuru)}" placeholder="mis. Zaenul Kirom Anggi Pamukti, S.Pd.SD"></label>
+      <label class="isian">NIP guru<input name="nipGuru" value="${esc(pengaturan().nipGuru)}"></label>
+      <label class="isian">Wali kelas<input name="waliKelas" value="${esc(pengaturan().waliKelas)}"></label>
+      <label class="isian">Tahun ajaran<input name="tahunAjaran" value="${esc(pengaturan().tahunAjaran)}"></label>
+      <label class="isian">Kepala sekolah<input name="kepalaSekolah" value="${esc(pengaturan().kepalaSekolah)}"></label>
+      <label class="isian">NIP kepala sekolah<input name="nipKepala" value="${esc(pengaturan().nipKepala)}"></label>
+      <label class="isian">Tempat tanda tangan<input name="tempat" value="${esc(pengaturan().tempat)}"></label>
+    </div><div style="margin-top:12px"><button class="tombol t-utama t-kecil" type="submit">💾 Simpan pengaturan</button></div></form></div>
   <div class="alat">
+    <select id="cetak-kelas" aria-label="Kelas untuk cetak">${[1,2,3,4,5,6].map(k=>`<option value="${k}" ${k===cetakKelas?"selected":""}>Cetak Kelas ${k}</option>`).join("")}</select>
+    <select id="cetak-mapel" aria-label="Mapel untuk cetak">${MAPEL.map(m=>`<option ${m===cetakMapel?"selected":""}>${m}</option>`).join("")}</select>
+    <button class="tombol t-kuning" id="btn-cetak-checklist" type="button">🖨️ Cetak Checklist</button>
     <select id="arsip-semester" aria-label="Semester"><option value="1" ${arsipSemester===1?"selected":""}>Semester 1</option>
     <option value="2" ${arsipSemester===2?"selected":""}>Semester 2</option></select>
     <span class="pil"><span class="dot"></span>${selesai}/20 diajukan/diterima</span>
   </div>
   <div class="panel"><div class="bilah"><i style="width:${selesai/20*100}%"></i></div>
   <div class="bungkus-tabel" style="margin-top:16px"><table>
-  <thead><tr><th>No</th><th>Dokumen</th><th>Kategori</th><th>Status</th><th>Berkas bukti</th></tr></thead><tbody>
+  <thead><tr><th>No</th><th>Dokumen</th><th>Kategori</th><th>Status</th><th>Berkas bukti</th><th>Siap Cetak A4</th></tr></thead><tbody>
   ${DOKUMEN.map(d=>{const a=M.arsip[kunci(d)]||{};
     return `<tr><td>${d[0]}</td><td><b>${esc(d[1])}</b></td>
     <td><span class="pil-kecil kat-${d[2]}" title="${KAT[d[2]]}">${d[2]} · ${KAT[d[2]]}</span></td>
     <td><select class="status-doc" data-doc="${d[0]}" aria-label="Status ${esc(d[1])}">
       ${ST_DOC.map(([v,l])=>`<option value="${v}" ${(a.status||"belum")===v?"selected":""}>${l}</option>`).join("")}</select></td>
     <td>${a.berkas?esc(a.berkas)+"<br>":""}<label class="tombol t-garis t-kecil" style="cursor:pointer">Unggah
-      <input type="file" data-berkas="${d[0]}" hidden></label></td></tr>`}).join("")}
+      <input type="file" data-berkas="${d[0]}" hidden></label></td>
+    <td><button type="button" class="tombol t-utama t-kecil" data-cetak="${d[0]}">🖨️ Cetak</button></td></tr>`}).join("")}
   </tbody></table></div>
   <p class="catatan-kecil">Unggahan versi lokal menyimpan nama berkas sebagai bukti metadata; isi berkas tetap di perangkat guru. “Lengkap” berarti ada bukti, bukan jaminan mutu/akreditasi.</p></div>`;
   $("#arsip-semester").onchange=e=>{arsipSemester=+e.target.value;vArsip()};
@@ -689,6 +771,15 @@ function vArsip(){
       status:(M.arsip[k]||{}).status==="belum"||!(M.arsip[k]||{}).status?"draf":M.arsip[k].status};
     simpanModul();vArsip();toast("Bukti berkas dicatat: "+inp.files[0].name);
   });
+  $("#form-pengaturan").onsubmit=e=>{
+    e.preventDefault();
+    M.pengaturan={...pengaturan(),...Object.fromEntries(new FormData(e.target).entries())};
+    simpanModul();toast("Pengaturan cetak disimpan.");
+  };
+  $("#cetak-kelas").onchange=e=>cetakKelas=+e.target.value;
+  $("#cetak-mapel").onchange=e=>cetakMapel=e.target.value;
+  $("#btn-cetak-checklist").onclick=()=>pratinjauCetak(0);
+  $$("[data-cetak]").forEach(b=>b.onclick=()=>pratinjauCetak(+b.dataset.cetak));
 }
 
 /* ===== 5. Perangkat 1-6 ===== */
@@ -699,6 +790,15 @@ function vPerangkat(){
   <div class="sapaan"><h2>📚 Perangkat Pembelajaran Kelas 1–6</h2>
   <p>CP, TP, ATP, KKTP, Prota, Promes, modul ajar, LKPD, asesmen. Fase A kelas 1–2, B kelas 3–4, C kelas 5–6.</p></div>
   <nav class="kelas-tab" id="prg-tab"></nav>
+
+  <div class="panel"><h3>📖 Materi Ajar Kelas 1 Semester 2 — terhubung</h3>
+    <p class="ket">7 mapel × 4 lingkup materi (28 LM, 28 LKPD, 420+ soal) dari Ruang Kelas 1, online di situs materi. Tautan membuka jendela baru; kunci jawaban tetap di situs materi (Mode Guru), tidak disalin ke aplikasi ini.</p>
+    <div class="kisi-modul">${MATERI_K1S2.map(m=>`
+      <div class="modul-kartu"><span class="ikon">${m.emoji}</span><h3>${esc(m.mapel)}</h3>
+      <p>${m.lm.map((j,i)=>"LM"+(i+1)+" "+esc(j)).join("<br>")}</p>
+      <div class="aksi">${m.lm.map((j,i)=>`<a class="tombol t-garis t-kecil" target="_blank" rel="noopener" href="https://anggi.anggerukmo01.my.id/materi-kelas1-semester2/?mapel=${m.kode}" title="${esc(j)}">LM${i+1} ↗</a>`).join("")}</div>
+      <div class="angka">Status: terhubung · id kelas1-sem2-${m.kode}</div></div>`).join("")}</div>
+    <a class="tombol t-utama t-kecil" target="_blank" rel="noopener" href="https://anggi.anggerukmo01.my.id/materi-kelas1-semester2/">Buka semua materi Kelas 1 Semester 2 ↗</a></div>
   <div class="panel"><h3>Tambah perangkat</h3>
     <form id="form-prg"><div class="kisi">
       <label class="isian">Kelas<select name="kelas">${[1,2,3,4,5,6].map(k=>`<option value="${k}">Kelas ${k}</option>`).join("")}</select></label>
@@ -879,6 +979,177 @@ function vBackup(){
 $$("[data-tutup]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 modePin();gambarTitik();jaringan();
 
+
+/* ===== Berkas administrasi siap cetak A4 ===== */
+let cetakKelas=1,cetakMapel="Bahasa Indonesia";
+function pengaturan(){
+  if(!M.pengaturan)M.pengaturan={namaGuru:"",nipGuru:"",waliKelas:"Kelas 1",tahunAjaran:"2026/2027",
+    kepalaSekolah:"Yudhy Idapriyanto",nipKepala:"",tempat:"Gerduren"};
+  return M.pengaturan;
+}
+const ttd=()=>{const p=pengaturan();return `<div class="ttd">
+  <div>Mengetahui,<br>Kepala Sekolah<br><br><br><b><u>${esc(p.kepalaSekolah||"…………………………")}</u></b>${p.nipKepala?"<br>NIP. "+esc(p.nipKepala):""}</div>
+  <div>${esc(p.tempat||"Gerduren")}, ${fmtT(hariIni())}<br>Guru / Wali ${esc(p.waliKelas||"Kelas "+cetakKelas)}<br><br><br><b><u>${esc(p.namaGuru||"…………………………")}</u></b>${p.nipGuru?"<br>NIP. "+esc(p.nipGuru):""}</div></div>`};
+const kop=(judul,sub)=>{const p=pengaturan();return `<div class="kop">
+  <div class="kop-nama">PEMERINTAH KABUPATEN BANYUMAS<br>DINAS PENDIDIKAN<br>
+  <span>SD NEGERI 1 GERDUREN</span><br><small>Kecamatan Purwojati, Kabupaten Banyumas</small></div></div>
+  <h1 class="judul-cetak">${esc(judul)}</h1>
+  <table class="identitas"><tr><td>Kelas</td><td>: ${cetakKelas}</td><td>Tahun Ajaran</td><td>: ${esc(p.tahunAjaran)}</td></tr>
+  <tr><td>Semester</td><td>: ${arsipSemester} (${arsipSemester===1?"Ganjil":"Genap"})</td>
+  <td>Guru / Wali Kelas</td><td>: ${esc(p.namaGuru||"—")}</td></tr>
+  ${sub?`<tr><td>Mata Pelajaran</td><td colspan="3">: ${esc(sub)}</td></tr>`:""}</table>`};
+const tabelCetak=(kepala,baris,kelas="")=>`<table class="tabel-cetak ${kelas}"><thead><tr>${
+  kepala.map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>${
+  baris.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const kosongBaris=(n,kolom)=>Array.from({length:n},(_,i)=>[i+1,...Array(kolom-1).fill("&nbsp;")]);
+const siswaCetak=()=>aktifKelas(cetakKelas);
+function nilaiMapel(mapel){
+  const d=M.nilai[cetakKelas+"|"+mapel]||{kkmP:65,kkmK:65,rows:{}};
+  return d;
+}
+function isiDokumen(id){
+  const ss=siswaCetak(),p=pengaturan();
+  switch(id){
+  case 0:return kop("Checklist Kelengkapan Administrasi Guru Kelas")+
+    tabelCetak(["No","Dokumen","Kategori","Status","Berkas Bukti","Keterangan"],
+    DOKUMEN.map(d=>{const a=M.arsip[d[0]+"-s"+arsipSemester]||{};
+      return[d[0],esc(d[1]),KAT[d[2]],(ST_DOC.find(s=>s[0]===(a.status||"belum"))||[])[1]||"Belum",esc(a.berkas||"—"),""]}))+
+    `<p class="catatan-cetak">“Lengkap” berarti ada bukti dokumen, bukan jaminan mutu/akreditasi.</p>`+ttd();
+  case 1:return kop("Modul Ajar / RPP — Kerangka",cetakMapel)+
+    tabelCetak(["Bagian","Isian"],[["Identitas","Kelas "+cetakKelas+" · Semester "+arsipSemester+" · "+esc(cetakMapel)],
+    ["Capaian Pembelajaran (CP)",""],["Tujuan Pembelajaran (TP)",""],["Profil lulusan / karakter",""],
+    ["Media & sumber belajar",""],["Langkah pembelajaran — pendahuluan",""],
+    ["Langkah pembelajaran — inti",""],["Langkah pembelajaran — penutup",""],
+    ["Asesmen (formatif & sumatif)",""],["Refleksi guru",""]].map(r=>[r[0],r[1]||"<div class='garis-isi'></div><div class='garis-isi'></div>"]))+ttd();
+  case 2:{const d=nilaiMapel(cetakMapel);
+    return kop("Daftar Nilai",cetakMapel)+`<p class="catatan-cetak">KKM Pengetahuan ${d.kkmP} · KKM Keterampilan ${d.kkmK} · Predikat A–D dari KKM.</p>`+
+    tabelCetak(["No","Nama Siswa","NIS","NISN","Pengetahuan","Pred.","Keterampilan","Pred.","Keterangan"],
+    ss.map((s,i)=>{const r=d.rows[s.id]||{};
+      return[i+1,esc(s.nama),esc(s.nis||"—"),esc(s.nisn||"—"),r.p??"",predikat(r.p,d.kkmP),r.k??"",predikat(r.k,d.kkmK),""]}))+
+    ttd();}
+  case 3:return kop("Rekap Laporan Hasil Belajar (Rapor)")+
+    tabelCetak(["No","Nama Siswa","NISN","Rata-rata Pengetahuan","Rata-rata Keterampilan","Sakit","Izin","Alpa","Catatan Wali Kelas"],
+    ss.map((s,i)=>{let ps=[],ks=[];
+      MAPEL.forEach(m=>{const r=(M.nilai[cetakKelas+"|"+m]||{rows:{}}).rows[s.id]||{};
+        if(r.p!==""&&r.p!=null)ps.push(+r.p);if(r.k!==""&&r.k!=null)ks.push(+r.k)});
+      const rata=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1).replace(".",","):"—";
+      let S=0,I=0,A=0;Object.values(M.absensi).forEach(h=>{if(h[s.id]==="S")S++;if(h[s.id]==="I")I++;if(h[s.id]==="A")A++});
+      return[i+1,esc(s.nama),esc(s.nisn||"—"),rata(ps),rata(ks),S,I,A,""]}))+
+    `<p class="catatan-cetak">Rekap bantu sebelum pengisian e-Rapor resmi; nilai akhir dan deskripsi capaian mengikuti e-Rapor.</p>`+ttd();
+  case 4:return kop("Refleksi Pembelajaran",cetakMapel)+
+    tabelCetak(["No","Pertanyaan Refleksi","Jawaban / Tindak Lanjut"],
+    ["Apa tujuan pembelajaran hari ini/pekan ini?","Sejauh mana tujuan tercapai? Bukti dari asesmen?",
+     "Siswa mana yang perlu pendampingan/remedial?","Bagian mana yang berjalan baik?",
+     "Bagian mana yang perlu diubah?","Rencana perbaikan pertemuan berikutnya"]
+     .map((q,i)=>[i+1,q,"<div class='garis-isi'></div><div class='garis-isi'></div>"]))+ttd();
+  case 5:{const bulan=["Juli","Agustus","September","Oktober","November","Desember","Januari","Februari","Maret","April","Mei","Juni"];
+    return kop("Kalender Pendidikan")+
+    tabelCetak(["Bulan","Kegiatan / Hari Efektif / Libur","Keterangan"],
+    bulan.map(b=>[b,M.agenda.filter(a=>new Date(a.tanggal+"T00:00:00").toLocaleDateString("id-ID",{month:"long"})===b)
+      .map(a=>fmtT(a.tanggal)+" — "+esc(a.judul)).join("<br>")||"",""]))+ttd();}
+  case 6:return kop("Perangkat Kokurikuler — Kerangka")+
+    tabelCetak(["Bagian","Isian"],
+    ["Tema / judul kegiatan","Dimensi profil lulusan","Tujuan kegiatan","Jadwal & tahapan",
+     "Peran guru dan siswa","Produk / karya siswa","Asesmen & refleksi"]
+     .map(b=>[b,"<div class='garis-isi'></div><div class='garis-isi'></div>"]))+ttd();
+  case 7:return kop("Alur Tujuan Pembelajaran (ATP)",cetakMapel)+
+    tabelCetak(["No","Bab / Lingkup Materi","Capaian Pembelajaran","Tujuan Pembelajaran","JP","Semester"],
+    kosongBaris(10,6))+ttd();
+  case 8:return kop("Program Tahunan",cetakMapel)+
+    tabelCetak(["Semester","Bab / Lingkup Materi","Alokasi Waktu (JP)","Keterangan"],
+    [["1 (Ganjil)","","",""],["1 (Ganjil)","","",""],["1 (Ganjil)","","",""],
+     ["2 (Genap)","","",""],["2 (Genap)","","",""],["2 (Genap)","","",""]])+ttd();
+  case 9:return kop("Program Semester "+arsipSemester,cetakMapel)+
+    tabelCetak(["Bulan","Minggu","Bab / Materi","JP","Keterangan"],
+    (arsipSemester===1?["Juli","Agustus","September","Oktober","November","Desember"]
+      :["Januari","Februari","Maret","April","Mei","Juni"]).map(b=>[b,"","","",""]))+ttd();
+  case 10:{const hari=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+    return kop("Jadwal Pelajaran")+
+    tabelCetak(["Jam Ke-",...hari],
+    Array.from({length:8},(_,i)=>[i+1,...hari.map(()=>"")]),"jadwal")+ttd();}
+  case 11:{const tgl=Array.from({length:31},(_,i)=>i+1);
+    return kop("Daftar Hadir Siswa")+
+    `<p class="catatan-cetak">Bulan: …………………… &nbsp; Tanda: H hadir · S sakit · I izin · A alpa · T terlambat</p>`+
+    tabelCetak(["No","Nama Siswa","L/P",...tgl,"S","I","A"],
+    ss.map((s,i)=>[i+1,esc(s.nama),s.jk,...tgl.map(()=>""),"","",""]),"hadir")+ttd();}
+  case 12:{const j=M.jurnal.filter(x=>x.kelas===cetakKelas)
+      .sort((a,b)=>a.tanggal.localeCompare(b.tanggal));
+    return kop("Jurnal Mengajar")+
+    tabelCetak(["No","Tanggal","Mata Pelajaran","Materi","Catatan / Refleksi","Paraf"],
+    (j.length?j.map((x,i)=>[i+1,fmtT(x.tanggal),esc(x.mapel),esc(x.materi),esc(x.catatan||""),""])
+      :kosongBaris(12,6)))+ttd();}
+  case 13:return kop("Analisis Hasil Belajar")+
+    tabelCetak(["Mata Pelajaran","KKM","Rata-rata","Tuntas","Belum Tuntas","Tindak Lanjut"],
+    MAPEL.map(m=>{const d=nilaiMapel(m);let vals=[];
+      ss.forEach(s=>{const r=d.rows[s.id]||{};if(r.p!==""&&r.p!=null)vals.push(+r.p)});
+      const tuntas=vals.filter(v=>v>=d.kkmP).length;
+      return[esc(m),d.kkmP,vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1).replace(".",","):"—",
+        vals.length?tuntas+" dari "+vals.length:"—",vals.length?(vals.length-tuntas):"—",""]}))+
+    `<p class="catatan-cetak">Berdasarkan nilai Pengetahuan yang tercatat di aplikasi.</p>`+ttd();
+  case 14:{const d=nilaiMapel(cetakMapel);
+    const remedial=ss.filter(s=>{const r=d.rows[s.id]||{};
+      return (r.p!==""&&r.p!=null&&+r.p<d.kkmP)||(r.k!==""&&r.k!=null&&+r.k<d.kkmK)});
+    const pengayaan=ss.filter(s=>{const r=d.rows[s.id]||{};
+      return (r.p!==""&&r.p!=null&&+r.p>=d.kkmP+2*(100-d.kkmP)/3)});
+    const blok=(judul,daftar,ket)=>`<h2 class="sub-cetak">${judul}</h2>`+
+      tabelCetak(["No","Nama Siswa","Nilai","Materi","Jadwal","Hasil","Keterangan"],
+      daftar.length?daftar.map((s,i)=>{const r=d.rows[s.id]||{};
+        return[i+1,esc(s.nama),(r.p??"—")+" / "+(r.k??"—"),"","","",""]})
+        :[[1,ket,"","","","",""]]);
+    return kop("Program Remedial dan Pengayaan",cetakMapel)+
+      blok("Remedial (di bawah KKM)",remedial,"Tidak ada siswa di bawah KKM pada data tercatat.")+
+      blok("Pengayaan (predikat A Pengetahuan)",pengayaan,"Belum ada siswa predikat A pada data tercatat.")+ttd();}
+  case 15:return kop("Catatan Perkembangan Siswa")+
+    tabelCetak(["No","Nama Siswa","Aspek (akademik/sikap/sosial)","Catatan Perkembangan","Tindak Lanjut"],
+    ss.map((s,i)=>[i+1,esc(s.nama),"","",""]))+ttd();
+  case 16:return kop("Daftar Inventaris Kelas")+
+    tabelCetak(["No","Nama Barang","Jumlah","Sumber","Kondisi Baik","Rusak Ringan","Rusak Berat","Keterangan"],
+    kosongBaris(15,8))+ttd();
+  case 17:{const L=ss.filter(s=>s.jk==="L").length,P=ss.length-L;
+    return kop("Administrasi Wali Kelas")+
+    `<table class="identitas"><tr><td>Jumlah siswa</td><td>: ${ss.length} (L ${L} · P ${P})</td>
+     <td>Wali kelas</td><td>: ${esc(p.namaGuru||"—")}</td></tr></table>`+
+    `<h2 class="sub-cetak">Struktur Kelas</h2>`+
+    tabelCetak(["Jabatan","Nama Siswa"],
+    ["Ketua kelas","Wakil ketua","Sekretaris","Bendahara","Seksi kebersihan","Seksi keamanan"]
+      .map(j=>[j,""]))+
+    `<h2 class="sub-cetak">Jadwal Piket</h2>`+
+    tabelCetak(["Hari","Petugas Piket"],
+    ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"].map(h=>[h,""]))+ttd();}
+  case 18:return kop("Portofolio Siswa")+
+    tabelCetak(["No","Nama Siswa","Karya / Tugas","Tanggal","Nilai","Catatan Guru"],
+    ss.map((s,i)=>[i+1,esc(s.nama),"","","",""]))+ttd();
+  case 19:return kop("Buku Penghubung")+
+    tabelCetak(["No","Nama Siswa","Tanggal","Pesan untuk Orang Tua/Wali","Tanda Tangan Orang Tua","Keterangan"],
+    ss.map((s,i)=>[i+1,esc(s.nama),"","","",""]))+ttd();
+  case 20:return kop("Tata Tertib Kelas "+cetakKelas)+
+    `<ol class="tata-tertib">
+    <li>Datang ke sekolah tepat waktu dan mengikuti upacara/baris dengan tertib.</li>
+    <li>Berdoa sebelum dan sesudah belajar.</li>
+    <li>Menghormati guru, teman, dan seluruh warga sekolah.</li>
+    <li>Membawa perlengkapan belajar dan menjaga kebersihan kelas.</li>
+    <li>Mengerjakan tugas dengan jujur dan bertanggung jawab.</li>
+    <li>Tidak membawa gawai/mainan yang mengganggu pembelajaran, kecuali atas izin guru.</li>
+    <li>Meminta izin kepada guru bila meninggalkan kelas.</li>
+    <li>Menjaga sarana kelas; kerusakan dilaporkan kepada wali kelas.</li>
+    <li>……………………………………</li><li>……………………………………</li></ol>`+ttd();
+  }
+  return kop("Dokumen Administrasi")+ttd();
+}
+function pratinjauCetak(id){
+  const dok=id===0?null:DOKUMEN.find(d=>d[0]===id);
+  const judul=id===0?"Checklist Administrasi":dok[1];
+  const lebar=id===11;
+  $("#area-cetak").className=lebar?"landscape":"";
+  $("#area-cetak").innerHTML=isiDokumen(id);
+  $("#cetak-judul").textContent="🖨️ "+judul+" — Kelas "+cetakKelas;
+  $("#cetak-isi").innerHTML=$("#area-cetak").innerHTML;
+  $("#cetak-isi").className="lembar "+(lebar?"lembar-lebar":"");
+  $("#dlg-cetak").showModal();
+}
+window.__pratinjauCetak=pratinjauCetak;
+
+$("#btn-cetak-sekarang").onclick=()=>window.print();
 /* ===== Impor Dapodik (1A-2): berkas diproses di perangkat ini saja ===== */
 let hasilImpor=null;
 async function unzipXlsx(buf){
