@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-F0A0qH0yDtNqy16q9Ry+mTvwp1/rfe7EFOOuccXSjqo=' 'sha256-2T4U6eAtrKxAv6qz4JC0z8njjwoxaY7tTxZNo65ts/4=' 'sha256-3AWcvgucAcFxizuoWKTLtZSWWQ3EwivydTvc9nQSxkM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-F0A0qH0yDtNqy16q9Ry+mTvwp1/rfe7EFOOuccXSjqo=' 'sha256-xwKhSZ9XZcjDRj5sZJmpVvCff4kDTx05824sVD8eoxY=' 'sha256-3AWcvgucAcFxizuoWKTLtZSWWQ3EwivydTvc9nQSxkM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Teacher Planner SD — arsip administrasi guru kelas: siswa, absensi, perangkat, nilai, jurnal. Data tersimpan di perangkat guru.">
@@ -330,12 +330,17 @@ html[data-tema="gelap"] .papan button,html[data-tema="gelap"] input,html[data-te
   <div class="kartu-pin">
     <div class="lencana" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#f3ecd9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></div>
     <h1>Teacher Planner SD</h1>
-    <p class="sub" id="pin-sub">Buat PIN 6 angka untuk membuka Teacher Planner di perangkat ini.</p>
-    <div class="titik-pin" id="titik-pin"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <p class="galat" id="pin-galat" role="alert"></p>
-    <div class="papan" id="papan"></div>
-    <button class="tautan" id="lupa-pin" type="button">Lupa PIN?</button>
-    <p class="catatan-kecil">Arsip administrasi guru kelas: siswa, absensi, arsip, perangkat, nilai, jurnal. Data tersimpan di perangkat ini dan jalan tanpa internet. PIN mengunci layar aplikasi; kunci layar perangkat tetap wajib.</p>
+    <p class="sub" id="pin-sub">Buat frasa sandi untuk mengenkripsi Teacher Planner di perangkat ini.</p>
+    <form id="form-sandi" autocomplete="off">
+      <label class="isian" id="label-sandi-lama" hidden>PIN lama (6 angka)<input id="sandi-lama" type="password" inputmode="numeric" autocomplete="current-password"></label>
+      <label class="isian"><span id="label-sandi">Frasa sandi</span><input id="sandi" type="password" autocomplete="current-password" required></label>
+      <label class="isian" id="label-sandi-ulang" hidden>Ulangi frasa sandi<input id="sandi-ulang" type="password" autocomplete="new-password"></label>
+      <p class="catatan-kecil" id="sandi-petunjuk">Pakai frasa panjang yang mudah diingat, mis. tiga kata + angka. PIN 6 angka boleh, tetapi jauh lebih lemah.</p>
+      <p class="galat" id="pin-galat" role="alert"></p>
+      <button class="tombol t-utama" id="btn-sandi" type="submit" style="width:100%">Buat frasa sandi &amp; mulai</button>
+    </form>
+    <button class="tautan" id="lupa-pin" type="button">Lupa frasa sandi?</button>
+    <p class="catatan-kecil">🔐 Data dienkripsi AES-GCM di perangkat ini (IndexedDB) dan jalan tanpa internet. <b>Lupa frasa sandi = data tidak bisa dibuka lagi</b> — tidak ada jalan pemulihan. Catat di tempat aman dan buat backup terenkripsi berkala.</p>
   </div>
 </section>
 
@@ -470,10 +475,8 @@ const CONTOH=[
   tempatLahir:"Banyumas",tanggalLahir:"",agama:"Islam",alamat:"",namaOrtu:"",hubungan:"",hpOrtu:"",
   status:"aktif",riwayat:[{status:"aktif",tanggal:"2026-07-13",alasan:"Data contoh awal"}]}));
 
-const amankan=k=>{const r=localStorage.getItem(k);if(r){try{localStorage.setItem(k+".rusak",r)}catch(e){}alert("Data tersimpan rusak dan tidak bisa dibaca. Salinannya disimpan. Jangan lanjut mengisi; pulihkan dari backup.")}};
-let siswa; try{siswa=JSON.parse(localStorage.getItem(K_SISWA))}catch(e){amankan(K_SISWA)}
-if(!Array.isArray(siswa)){siswa=CONTOH;simpanSiswa()}
-function simpanSiswa(){localStorage.setItem(K_SISWA,JSON.stringify(siswa))}
+let siswa=JSON.parse(JSON.stringify(CONTOH));
+function simpanSiswa(){jadwalSimpanTerenkripsi()}
 
 /* ===== Checklist 20 dokumen (SPEC 2C) ===== */
 const DOKUMEN=[
@@ -509,61 +512,110 @@ function seedModul(){
     agenda:[{id:"a1",tanggal:hariIni(),judul:"Mengisi jurnal mengajar (contoh)",ket:""},
             {id:"a2",tanggal:hariIni(),judul:"Cek checklist administrasi semester (contoh)",ket:""}]};
 }
-let M; try{M=JSON.parse(localStorage.getItem(K_MOD))}catch(e){amankan(K_MOD)}
-if(!M||typeof M!=="object"){M=seedModul();simpanModul()}
-function simpanModul(){localStorage.setItem(K_MOD,JSON.stringify(M))}
+let M=seedModul();
+function simpanModul(){jadwalSimpanTerenkripsi()}
 
 function bersih(h){const d=new DOMParser().parseFromString(String(h??""),"text/html");
   d.querySelectorAll("script,iframe,frame,object,embed,link,meta,base,form").forEach(e=>e.remove());
   d.querySelectorAll("*").forEach(e=>[...e.attributes].forEach(a=>{if(/^on|^srcdoc$/i.test(a.name)||/^\s*(javascript|vbscript):/i.test(a.value))e.removeAttribute(a.name)}));
   return d.body.innerHTML}
 const siswaSah=x=>x&&typeof x.nama==="string"&&/^[^"'<>&]+$/.test(x.id)&&[1,2,3,4,5,6].includes(x.kelas)&&["L","P"].includes(x.jk)&&["aktif","pindah","lulus","keluar"].includes(x.status);
-/* ===== PIN ===== */
-let pinIsian="",pinBaru=null;
-async function hashPin(pin,garam){
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(garam+":"+pin));
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-function gambarTitik(){$$("#titik-pin span").forEach((s,i)=>s.classList.toggle("isi",i<pinIsian.length))}
-function modePin(){
-  const ada=!!localStorage.getItem(K_PIN);
-  $("#pin-sub").textContent=pinBaru!==null?"Ulangi PIN yang sama untuk memastikan."
-    :ada?"Masukkan PIN 6 angka untuk membuka Teacher Planner."
-    :"Buat PIN 6 angka untuk membuka Teacher Planner di perangkat ini.";
-  $("#lupa-pin").style.display=ada?"":"none";
-}
-async function pinPenuh(){
-  const tersimpan=localStorage.getItem(K_PIN);
-  if(!tersimpan&&pinBaru===null){pinBaru=pinIsian;pinIsian="";gambarTitik();modePin();return}
-  if(!tersimpan){
-    if(pinIsian!==pinBaru){galatPin("PIN ulangan tidak sama. Ulangi dari awal.");pinBaru=null;pinIsian="";gambarTitik();modePin();return}
-    const garam=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,"0")).join("");
-    localStorage.setItem(K_PIN,JSON.stringify({garam,hash:await hashPin(pinIsian,garam)}));
-    pinBaru=null;bukaApp("PIN dibuat. Selamat datang, Bapak/Ibu Guru.");return;
-  }
-  const {garam,hash}=JSON.parse(tersimpan);
-  if(await hashPin(pinIsian,garam)===hash)bukaApp();
-  else{galatPin("PIN salah. Coba lagi.");pinIsian="";gambarTitik()}
-}
+/* ===== Brankas terenkripsi: AES-GCM-256 + PBKDF2-SHA256 310rb, IndexedDB ===== */
+let kunciData=null,garamVault=null,modeSandi="buat",dataWarisan=null,timerSimpan=null,simpanBerjalan=null;
+const b64e=a=>{const u=new Uint8Array(a);let t="";for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t)};
+const b64d=a=>Uint8Array.from(atob(a),c=>c.charCodeAt(0));
+function idbBuka(){return new Promise((res,rej)=>{const r=indexedDB.open("teacher-planner-brankas",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("kv");
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idb(op,kunci,nilai){const db=await idbBuka();return new Promise((res,rej)=>{
+  const tx=db.transaction("kv",op==="get"?"readonly":"readwrite"),st=tx.objectStore("kv");
+  const rq=op==="get"?st.get(kunci):op==="put"?st.put(nilai,kunci):st.delete(kunci);
+  rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);tx.oncomplete=()=>db.close()})}
+async function turunKunci(sandi,garam){const awal=await crypto.subtle.importKey("raw",new TextEncoder().encode(sandi),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:garam,iterations:310000,hash:"SHA-256"},awal,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function enkripsiObjek(obj,kunci){const iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:"AES-GCM",iv},kunci,new TextEncoder().encode(JSON.stringify(obj)));
+  return{iv:b64e(iv),data:b64e(data)}}
+async function dekripsiObjek(kotak,kunci){const polos=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(kotak.iv)},kunci,b64d(kotak.data));
+  return JSON.parse(new TextDecoder().decode(polos))}
+function jadwalSimpanTerenkripsi(){if(!kunciData)return;clearTimeout(timerSimpan);
+  timerSimpan=setTimeout(()=>{simpanTerenkripsi()},250)}
+async function simpanTerenkripsi(){if(!kunciData)return;
+  if(simpanBerjalan){jadwalSimpanTerenkripsi();return}
+  simpanBerjalan=(async()=>{try{
+    const kotak=await enkripsiObjek({siswa,modul:M,diubah:new Date().toISOString()},kunciData);
+    await idb("put","vault",{v:2,algoritma:"AES-GCM-256/PBKDF2-SHA256-310000",garam:b64e(garamVault),...kotak});
+  }catch(e){const penuh=e&&(e.name==="QuotaExceededError"||/quota/i.test(e.message||""));
+    alert(penuh?"⚠️ Penyimpanan perangkat PENUH. Perubahan terakhir BELUM tersimpan. Segera unduh backup terenkripsi (menu Backup), hapus berkas lain di perangkat, lalu ubah data sekali lagi agar tersimpan."
+      :"⚠️ Data gagal disimpan terenkripsi ("+(e&&e.message||e)+"). Unduh backup terenkripsi sekarang dari menu Backup.");}
+  })();try{await simpanBerjalan}finally{simpanBerjalan=null}}
+async function hashPin(pin,garam){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(garam+":"+pin));
+  return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function gambarTitik(){}
 function galatPin(t){$("#pin-galat").textContent=t}
-(function(){const p=$("#papan");
-  [1,2,3,4,5,6,7,8,9].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>tekanPin(String(n));p.appendChild(b)});
-  p.appendChild(document.createElement("span"));
-  const nol=document.createElement("button");nol.type="button";nol.textContent="0";nol.onclick=()=>tekanPin("0");p.appendChild(nol);
-  const h=document.createElement("button");h.type="button";h.className="kecil";h.textContent="⌫ Hapus";
-  h.onclick=()=>{pinIsian=pinIsian.slice(0,-1);gambarTitik();galatPin("")};p.appendChild(h);
-})();
-function tekanPin(d){if(pinIsian.length>=6)return;pinIsian+=d;gambarTitik();galatPin("");if(pinIsian.length===6)setTimeout(pinPenuh,140)}
-document.addEventListener("keydown",e=>{
-  if($("#layar-pin").style.display==="none")return;
-  if(/^[0-9]$/.test(e.key))tekanPin(e.key);
-  if(e.key==="Backspace"){pinIsian=pinIsian.slice(0,-1);gambarTitik()}
+function modePin(){
+  const lama=modeSandi==="migrasi"&&!!localStorage.getItem(K_PIN);
+  $("#label-sandi-lama").hidden=!lama;
+  $("#label-sandi-ulang").hidden=modeSandi==="buka";
+  $("#label-sandi").textContent=modeSandi==="buka"?"Frasa sandi":"Frasa sandi baru";
+  $("#sandi").autocomplete=modeSandi==="buka"?"current-password":"new-password";
+  $("#pin-sub").textContent=modeSandi==="buka"?"Masukkan frasa sandi untuk membuka data terenkripsi di perangkat ini."
+    :modeSandi==="migrasi"?"Data lama ditemukan. Buat frasa sandi: data lama dienkripsi, salinan polosnya dihapus."
+    :"Buat frasa sandi untuk mengenkripsi Teacher Planner di perangkat ini.";
+  $("#btn-sandi").textContent=modeSandi==="buka"?"🔓 Buka":modeSandi==="migrasi"?"🔐 Enkripsi data lama & buka":"Buat frasa sandi & mulai";
+  $("#lupa-pin").style.display=modeSandi==="buat"?"none":"";
+  $("#lupa-pin").textContent="Lupa frasa sandi?";
+}
+async function siapkanSandi(){
+  try{const vault=await idb("get","vault");
+    if(vault&&vault.data){modeSandi="buka";modePin();return}
+  }catch(e){}
+  let warisanSiswa=null,warisanModul=null;
+  try{warisanSiswa=JSON.parse(localStorage.getItem(K_SISWA))}catch(e){}
+  try{warisanModul=JSON.parse(localStorage.getItem(K_MOD))}catch(e){}
+  if(Array.isArray(warisanSiswa)||(warisanModul&&typeof warisanModul==="object")||localStorage.getItem(K_PIN)){
+    dataWarisan={siswa:Array.isArray(warisanSiswa)?warisanSiswa:null,modul:warisanModul&&typeof warisanModul==="object"?warisanModul:null};
+    modeSandi="migrasi";
+  }else modeSandi="buat";
+  modePin();
+}
+$("#form-sandi").addEventListener("submit",async e=>{
+  e.preventDefault();galatPin("");
+  const sandi=$("#sandi").value;
+  try{
+    if(modeSandi==="buka"){
+      const vault=await idb("get","vault");if(!vault)throw new Error("brankas kosong");
+      garamVault=b64d(vault.garam);const kunci=await turunKunci(sandi,garamVault);
+      let isi;try{isi=await dekripsiObjek(vault,kunci)}catch(_){galatPin("Frasa sandi salah. Coba lagi.");return}
+      if(!Array.isArray(isi.siswa)||!isi.modul)throw new Error("isi brankas tidak dikenal");
+      siswa=isi.siswa;M=isi.modul;kunciData=kunci;
+      Object.values(M.dokNative||{}).forEach(x=>x.html=bersih(x.html));
+      $("#sandi").value="";bukaApp("Data terenkripsi dibuka.");return;
+    }
+    if(sandi.length<6){galatPin("Frasa sandi minimal 6 karakter — lebih panjang lebih aman.");return}
+    if(sandi!==$("#sandi-ulang").value){galatPin("Ulangan frasa sandi tidak sama.");return}
+    if(/^\d{6}$/.test(sandi)&&!confirm("PIN 6 angka jauh lebih lemah daripada frasa sandi panjang. Tetap pakai PIN ini?"))return;
+    if(modeSandi==="migrasi"){
+      const pinLama=localStorage.getItem(K_PIN);
+      if(pinLama){const{garam,hash}=JSON.parse(pinLama);
+        if(await hashPin($("#sandi-lama").value,garam)!==hash){galatPin("PIN lama salah.");return}}
+      if(dataWarisan){if(dataWarisan.siswa)siswa=dataWarisan.siswa;if(dataWarisan.modul)M=dataWarisan.modul}
+    }
+    garamVault=crypto.getRandomValues(new Uint8Array(16));
+    kunciData=await turunKunci(sandi,garamVault);
+    await simpanTerenkripsi();
+    [K_PIN,K_SISWA,K_MOD,K_SISWA+".rusak",K_MOD+".rusak"].forEach(k=>localStorage.removeItem(k));
+    dataWarisan=null;modeSandi="buka";
+    $("#sandi").value=$("#sandi-ulang").value=$("#sandi-lama").value="";
+    bukaApp(modeSandi==="buka"?"🔐 Data terenkripsi. Catat frasa sandi di tempat aman — lupa berarti data hilang.":"");
+  }catch(err){galatPin("Gagal: "+(err.message||err))}
 });
-$("#lupa-pin").onclick=()=>{
-  if(confirm("Lupa PIN berarti data lokal di perangkat ini dihapus dan aplikasi mulai lagi dari data contoh.\n\nLanjutkan?")){
-    [K_PIN,K_SISWA,K_MOD].forEach(k=>localStorage.removeItem(k));
-    siswa=CONTOH;simpanSiswa();M=seedModul();simpanModul();
-    pinIsian="";pinBaru=null;gambarTitik();modePin();galatPin("Data lokal dihapus. Buat PIN baru.");
+$("#lupa-pin").onclick=async()=>{
+  if(confirm("Lupa frasa sandi berarti data terenkripsi TIDAK BISA dibuka lagi.\n\nHapus brankas di perangkat ini dan mulai dari data contoh? Backup terenkripsi yang pernah diunduh tetap bisa dipulihkan sesudah membuat frasa baru.")){
+    try{await idb("delete","vault");await idb("delete","sebelum-restore")}catch(e){}
+    [K_PIN,K_SISWA,K_MOD,K_SISWA+".rusak",K_MOD+".rusak"].forEach(k=>localStorage.removeItem(k));
+    kunciData=null;siswa=JSON.parse(JSON.stringify(CONTOH));M=seedModul();dataWarisan=null;modeSandi="buat";
+    modePin();galatPin("Brankas dihapus. Buat frasa sandi baru.");
   }
 };
 
@@ -574,12 +626,13 @@ const MODUL=[
  ["nilai","📊","Daftar Nilai"],["rekap","🧾","Rekap Nilai"],["jurnal","📓","Jurnal & Agenda"],["backup","💾","Backup & Login"]];
 let modulAktif="beranda",timerKunci=null;
 function bukaApp(pesan){
-  pinIsian="";gambarTitik();
   $("#layar-pin").style.display="none";$("#app").style.display="block";
   gambarNav();tampil(modulAktif);aturTimerKunci();jaringan();
   if(pesan)toast(pesan);
 }
-function kunci(){$("#app").style.display="none";$("#layar-pin").style.display="flex";pinIsian="";gambarTitik();modePin()}
+async function kunci(){await simpanTerenkripsi();kunciData=null;
+  siswa=JSON.parse(JSON.stringify(CONTOH));M=seedModul();modeSandi="buka";
+  $("#app").style.display="none";$("#layar-pin").style.display="flex";$("#sandi").value="";modePin()}
 $("#btn-kunci").onclick=kunci;
 function aturTimerKunci(){clearTimeout(timerKunci);
   timerKunci=setTimeout(()=>{if($("#app").style.display!=="none"){kunci();galatPin("Terkunci otomatis sesudah 5 menit diam.")}},5*60*1000)}
@@ -639,7 +692,7 @@ function vBeranda(){
       nilai:"Pengetahuan & keterampilan, predikat dari KKM, ekspor e-Rapor.",
       rekap:"Rekap semua mapel, rata-rata, peringkat, siap cetak A4.",
       jurnal:"Jurnal mengajar harian dan agenda/kalender.",
-      backup:"Ekspor/impor backup JSON dan kunci PIN."}[m[0]]}</p>
+      backup:"Backup terenkripsi dan frasa sandi."}[m[0]]}</p>
     <div class="angka">Buka modul →</div></button>`).join("")}</div>
   <div class="panel"><h3>Agenda terdekat</h3>
     ${M.agenda.slice().sort((a,b)=>a.tanggal.localeCompare(b.tanggal)).slice(0,4)
@@ -670,6 +723,7 @@ function vSiswa(){
     <button class="tombol t-kuning" id="btn-impor" type="button">⬆ Impor Dapodik</button>
     <button class="tombol t-kuning" id="btn-ekspor" type="button">⬇ Ekspor CSV</button>
     <button class="tombol t-utama" id="btn-tambah" type="button">＋ Tambah siswa</button>
+    ${M.cadanganImpor?'<button class="tombol t-garis" id="btn-batal-impor" type="button">↩ Batalkan impor terakhir</button>':""}
   </div>
   <div class="daftar" id="daftar"></div>
   <div class="kosong" id="kosong" hidden><h3>Tidak ada siswa yang cocok</h3><p>Longgarkan pencarian/filter, atau tambahkan siswa baru.</p></div>`;
@@ -678,6 +732,9 @@ function vSiswa(){
     $("#"+id).addEventListener("input",gambarDaftarSiswa);
     $("#"+id).addEventListener("change",gambarDaftarSiswa)});
   $("#btn-tambah").onclick=()=>bukaForm(null);
+  const bb=$("#btn-batal-impor");if(bb)bb.onclick=()=>{
+    if(!confirm("Batalkan impor Dapodik terakhir? Daftar siswa kembali seperti sebelum impor ("+fmtT((M.cadanganImpor.tanggal||"").slice(0,10))+")."))return;
+    siswa=M.cadanganImpor.siswa;delete M.cadanganImpor;simpanSiswa();simpanModul();vSiswa();toast("Impor dibatalkan.");};
   $("#btn-impor").onclick=bukaImpor;
   $("#btn-ekspor").onclick=()=>{$("#ekspor-kelas").value=kelasAktif?String(kelasAktif):"";$("#dlg-ekspor").showModal()};
 }
@@ -1031,7 +1088,7 @@ function vNilaiLama(){
     <button class="tombol t-kuning" id="nil-ekspor" type="button">⬇ Ekspor CSV e-Rapor</button>
   </div>
   <div class="panel"><h3>Kelas ${nilKelas} — ${esc(nilMapel)}</h3>
-  <p class="ket">Ketik langsung di sel nilai — tersimpan otomatis, predikat berubah seketika, Enter pindah ke sel berikut. Batas predikat: C mulai KKM, B mulai KKM + (100−KKM)/3, A mulai KKM + 2×(100−KKM)/3. Nilai 0–100 bilangan bulat sesuai validasi format e-Rapor.</p>
+  <p class="ket">Ketik langsung di sel nilai — tersimpan otomatis, predikat berubah seketika, Enter pindah ke sel berikut. ⚠️ KKM bawaan 65 (C 65–76, B 77–88, A 89–100) <b>belum disahkan sekolah</b> — atur KKM per mapel sesuai keputusan sekolah. Batas predikat: C mulai KKM, B mulai KKM + (100−KKM)/3, A mulai KKM + 2×(100−KKM)/3. Nilai 0–100 bilangan bulat sesuai validasi format e-Rapor.</p>
   <div class="bungkus-tabel"><table>
   <thead><tr><th>No</th><th>Siswa</th><th>NISN</th><th>Pengetahuan</th><th>Predikat</th><th>Keterampilan</th><th>Predikat</th></tr></thead><tbody>
   ${daftar.map((s,i)=>{const r=d.rows[s.id]||{};
@@ -1134,30 +1191,25 @@ function vBackup(){
   <div class="sapaan"><h2>💾 Backup & Login</h2>
   <p>Seluruh data Teacher Planner di perangkat ini: siswa, absensi, arsip, perangkat, nilai, jurnal, agenda.</p></div>
   <div class="panel"><h3>Ekspor backup</h3>
-    <p class="ket">Unduh satu berkas JSON berisi semua modul. Simpan di tempat aman; berkas ini memuat data yang Bapak/Ibu masukkan.</p>
-    <button class="tombol t-utama" id="btn-backup" type="button">⬇ Unduh backup JSON</button>
-    <button class="tombol t-kuning" id="btn-backup-enkripsi" type="button">🔐 Unduh backup terenkripsi</button>
-    <p class="ket">Backup terenkripsi dilindungi kata sandi (AES-GCM). Impor berkas yang sama dan masukkan kata sandinya. Lupa kata sandi = backup tidak bisa dibuka.</p></div>
+    <p class="ket">Backup hanya tersedia <b>terenkripsi</b> (AES-GCM berkata sandi) — ekspor JSON polos dihapus demi keamanan data siswa.</p>
+    <button class="tombol t-utama" id="btn-backup-enkripsi" type="button">🔐 Unduh backup terenkripsi</button>
+    <p class="ket">Impor berkas yang sama dan masukkan kata sandinya. Lupa kata sandi = backup tidak bisa dibuka.</p></div>
   <div class="panel"><h3>Impor backup</h3>
-    <p class="ket">Memulihkan dari berkas backup JSON. Data sekarang akan diganti isi backup.</p>
+    <p class="ket">Memulihkan dari berkas backup terenkripsi. Sebelum diganti, data sekarang otomatis dicadangkan di perangkat ini dan bisa dikembalikan.</p>
+    <button class="tombol t-garis" id="btn-sebelum-restore" type="button" hidden>↩ Kembalikan data sebelum restore terakhir</button>
     <label class="tombol t-kuning" style="cursor:pointer">⬆ Pilih berkas backup
       <input type="file" id="file-backup" accept=".json,application/json" hidden></label></div>
   <div class="panel"><h3>Tampilan & aplikasi</h3>
     <p class="ket">Mode gelap untuk malam hari. Aplikasi bisa dipasang di layar utama HP/komputer (PWA) dan tetap jalan tanpa internet sesudah kunjungan pertama.</p>
     <button class="tombol t-garis" id="btn-tema" type="button">🌙 Ganti mode gelap/terang</button></div>
-  <div class="panel"><h3>Login PIN</h3>
-    <p class="ket">PIN 6 angka mengunci layar aplikasi dan terkunci otomatis sesudah 5 menit diam. PIN bukan enkripsi data; kunci layar perangkat tetap wajib. Lupa PIN = data lokal dihapus.</p>
+  <div class="panel"><h3>Frasa sandi & enkripsi</h3>
+    <p class="ket">Data tersimpan terenkripsi AES-GCM di IndexedDB perangkat ini, terbuka dengan frasa sandi, terkunci otomatis sesudah 5 menit diam. Lupa frasa sandi = data tidak bisa dibuka. Kunci layar perangkat tetap wajib.</p>
     <button class="tombol t-garis" id="btn-kunci2" type="button">🔒 Kunci sekarang</button></div>
   <div class="panel"><h3>Keadaan data</h3>
     <div class="profil-baris"><span>Siswa</span><b>${siswa.length} (${aktifKelas(0).length} aktif)</b></div>
     <div class="profil-baris"><span>Hari absensi tercatat</span><b>${Object.keys(M.absensi).length}</b></div>
     <div class="profil-baris"><span>Perangkat</span><b>${M.perangkat.length}</b></div>
     <div class="profil-baris"><span>Jurnal / agenda</span><b>${M.jurnal.length} / ${M.agenda.length}</b></div></div>`;
-  $("#btn-backup").onclick=()=>{
-    const isi=JSON.stringify({aplikasi:"Teacher Planner SD",versi:2,tanggal:new Date().toISOString(),siswa,modul:M},null,2);
-    unduh("backup-teacher-planner-"+hariIni()+".json",isi,"application/json");
-    toast("Backup diunduh.");
-  };
   $("#file-backup").onchange=e=>{
     const f=e.target.files[0];if(!f)return;
     f.text().then(async t=>{
@@ -1172,14 +1224,23 @@ function vBackup(){
           const polos=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(d.iv)},kunci,ub(d.data));
           d=JSON.parse(new TextDecoder().decode(polos));
         }
+        if(!d.terenkripsi)throw new Error("Backup polos tidak diterima lagi. Gunakan backup terenkripsi.");
         if(Array.isArray(d.siswa)&&!d.siswa.every(siswaSah))throw new Error("siswa");
         Object.values(d.modul?.dokNative||{}).forEach(x=>x.html=bersih(x.html));
         if(!Array.isArray(d.siswa)||!d.modul||typeof d.modul!=="object")throw new Error("format"); if(d.siswa.some(x=>!x||typeof x!=="object"||!("nama" in x)))throw new Error("siswa");
-        if(!confirm("Impor backup ini? Data sekarang diganti isi backup."))return;
-        siswa=d.siswa;M=d.modul;simpanSiswa();simpanModul();
+        if(!confirm("Impor backup ini? Data sekarang diganti isi backup (dicadangkan otomatis dulu di perangkat ini)."))return;
+        try{await idb("put","sebelum-restore",await enkripsiObjek({siswa,modul:M,tanggal:new Date().toISOString()},kunciData))}catch(e){}
+        siswa=d.siswa;M=d.modul;await simpanTerenkripsi();
         toast("Backup dipulihkan.");tampil("beranda");
-      }catch(err){toast("Berkas backup tidak dikenali.")}
+      }catch(err){toast(err.message&&err.message.includes("polos")?err.message:"Berkas backup tidak dikenali / kata sandi salah.")}
     });
+  };
+  idb("get","sebelum-restore").then(x=>{if(x)$("#btn-sebelum-restore").hidden=false}).catch(()=>{});
+  $("#btn-sebelum-restore").onclick=async()=>{
+    if(!confirm("Kembalikan data sebelum restore terakhir? Data sekarang diganti cadangan itu."))return;
+    try{const isi=await dekripsiObjek(await idb("get","sebelum-restore"),kunciData);
+      siswa=isi.siswa;M=isi.modul;await simpanTerenkripsi();toast("Data sebelum restore dikembalikan.");tampil("beranda");
+    }catch(e){toast("Cadangan sebelum restore tidak bisa dibuka.")}
   };
   $("#btn-tema").onclick=()=>{const g=document.documentElement.dataset.tema==="gelap";
     if(g)delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema="gelap";
@@ -1201,7 +1262,7 @@ function vBackup(){
 }
 
 $$("[data-tutup]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
-modePin();gambarTitik();jaringan();
+siapkanSandi();jaringan();
 
 
 /* ===== Berkas administrasi siap cetak A4 ===== */
@@ -1425,6 +1486,8 @@ async function parseDapodik(buf){
     baris[+r.getAttribute("r")-1]=sel;
   }
   const judul=(baris[4]||[]).map(x=>(x||"").toLowerCase());
+  const jmlKolom=Math.max(judul.length,...baris.slice(4,8).map(r=>(r||[]).length));
+  if(jmlKolom<66)throw new Error("Format Dapodik tidak lengkap: terbaca "+jmlKolom+" dari 66 kolom wajib. Pastikan berkas ekspor Daftar Peserta Didik utuh dari Dapodik.");
   const cari=nama=>judul.findIndex(j=>j===nama);
   const wajib={nama:cari("nama"),nisn:cari("nisn"),rombel:cari("rombel saat ini")};
   if(wajib.nama<0||wajib.nisn<0||wajib.rombel<0)
@@ -1469,7 +1532,7 @@ async function parseDapodik(buf){
   const hitung={};hasil.forEach(s=>{if(s.nisn)hitung[s.nisn]=(hitung[s.nisn]||0)+1});
   for(let i=hasil.length-1;i>=0;i--)if(hitung[hasil[i].nisn]>1){ditolak.push("NISN ganda "+hasil[i].nisn);hasil.splice(i,1)}
   const perKelas={};hasil.forEach(s=>perKelas[s.kelas]=(perKelas[s.kelas]||0)+1);
-  return{siswa:hasil,perKelas,ditolak};
+  return{siswa:hasil,perKelas,ditolak,kolom:jmlKolom};
 }
 window.__parseDapodik=parseDapodik;
 function bukaImpor(){
@@ -1486,17 +1549,23 @@ $("#impor-berkas").addEventListener("change",async e=>{
     const nisnAda=new Set(siswa.map(s=>s.nisn).filter(Boolean));
     const baru=hasilImpor.siswa.filter(s=>!s.nisn||!nisnAda.has(s.nisn)).length;
     const ubah=hasilImpor.siswa.length-baru;
+    const contohUbah=[];let berubah=0,tetap=0;
+    for(const d of hasilImpor.siswa){const lama=siswa.find(x=>d.nisn&&x.nisn===d.nisn);if(!lama)continue;
+      const beda=Object.keys(d).filter(k=>k!=="panggilan"&&String(lama[k]??"")!==String(d[k]??"")&&d[k]!=="");
+      if(beda.length){berubah++;if(contohUbah.length<8)contohUbah.push(d.nama+": "+beda.join(", "))}else tetap++}
     kotak.innerHTML=`<p><b>${hasilImpor.siswa.length} siswa</b> terbaca: `+
       [1,2,3,4,5,6].map(k=>"Kelas "+k+" = "+(hasilImpor.perKelas[k]||0)).join(" · ")+
-      `.</p><p>${baru} baru, ${ubah} sudah ada (NISN sama).`+
+      `.</p><p>Format terverifikasi ${hasilImpor.kolom}/66 kolom. <b>${baru} baru</b>, <b>${berubah} berubah</b>, ${tetap} tetap (NISN sama).</p>`+
+      (contohUbah.length?`<p class="catatan-kecil">Contoh perubahan — ${contohUbah.map(esc).join(" · ")}</p>`:"")+
       (hasilImpor.ditolak.length?" "+hasilImpor.ditolak.length+" baris ditolak (rombel/JK tidak dikenal atau NISN ganda).":"")+
-      `</p><p class="catatan-kecil">Kolom sensitif (NIK, No KK, rekening, lintang/bujur, nomor KIP/KKS) dibuang dan tidak disimpan. Berkas asli tidak disimpan aplikasi.</p>`;
+      `</p><p class="catatan-kecil">Kolom sensitif (NIK, No KK, rekening, lintang/bujur, nomor KIP/KKS, alasan PIP) dibuang. Pekerjaan orang tua & kebutuhan khusus dipertahankan terbatas di perangkat terenkripsi ini, tidak tampil di daftar/ekspor kelas. Berkas asli tidak disimpan.</p>`;
     $("#impor-simpan").disabled=false;
   }catch(err){kotak.innerHTML="<p>⚠️ "+esc(err.message)+"</p>";hasilImpor=null}
 });
 $("#form-impor").addEventListener("submit",e=>{
   e.preventDefault();if(!hasilImpor)return;
   const mode=new FormData(e.target).get("mode");
+  M.cadanganImpor={tanggal:new Date().toISOString(),siswa:JSON.parse(JSON.stringify(siswa))};
   if($("#impor-hapus-contoh").checked)siswa=siswa.filter(s=>!String(s.id).startsWith("contoh-"));
   let baru=0,ubah=0;
   for(const d of hasilImpor.siswa){
@@ -1507,15 +1576,17 @@ $("#form-impor").addEventListener("submit",e=>{
         if(mode==="timpa"&&v!=="")lama[k]=v;
         else if(mode==="gabung"&&(lama[k]===""||lama[k]==null)&&v!=="")lama[k]=v;
       }
-      if(mode==="timpa")lama.kelas=d.kelas;delete lama.alasanPip;ubah++;
+      if(mode==="timpa"&&lama.kelas!==d.kelas){lama.riwayatRombel=[...(lama.riwayatRombel||[{kelas:lama.kelas,tanggal:"",sumber:"sebelum impor"}]),{kelas:d.kelas,tanggal:hariIni(),sumber:"Impor Dapodik"}];lama.kelas=d.kelas}
+      delete lama.alasanPip;ubah++;
     }else{
       siswa.push({id:"dapodik-"+(d.nisn||d.nis||Date.now().toString(36)+baru),...d,status:"aktif",
-        riwayat:[{status:"aktif",tanggal:hariIni(),alasan:"Impor Dapodik"}]});baru++;
+        riwayat:[{status:"aktif",tanggal:hariIni(),alasan:"Impor Dapodik"}],
+        riwayatRombel:[{kelas:d.kelas,tanggal:hariIni(),sumber:"Impor Dapodik"}]});baru++;
     }
   }
-  simpanSiswa();$("#dlg-impor").close();
-  toast("Impor selesai: "+baru+" siswa baru, "+ubah+" diperbarui. Data tinggal di perangkat ini.");
-  gambarTabSiswa();gambarDaftarSiswa();
+  simpanSiswa();simpanModul();$("#dlg-impor").close();
+  toast("Impor selesai: "+baru+" baru, "+ubah+" diperbarui. Salah impor? Tombol Batalkan impor terakhir ada di Daftar Siswa.");
+  vSiswa();
 });
 
 
@@ -1532,7 +1603,7 @@ function vPerangkat(){
   const panel=document.createElement("div");
   panel.innerHTML=`
   <div class="panel"><h3>📗 Katalog Modul Ajar / RPM Kelas 1–6 (${KATALOG_MODUL.length} berkas)</h3>
-  <p class="ket">Berkas yang sudah tersedia di Drive Perangkat Pembelajaran 2026-2027: Kelas 1 dari Paket Kelas 1 SDN 1 Gerduren, Kelas 2–6 sumber DATADIKDASMEN (blog, <b>bukan resmi Kemendikdasmen — wajib adaptasi & verifikasi ke CP/regulasi resmi</b> sebelum dipakai). Klik Buka untuk membuka berkas Drive-nya (perlu login akun pemilik). Isi berkas besar tidak ditanam di halaman publik.</p>
+  <p class="ket">Berkas yang sudah tersedia di Drive Perangkat Pembelajaran 2026-2027: Kelas 1 dari Paket Kelas 1 SDN 1 Gerduren, Kelas 2–6 sumber DATADIKDASMEN (blog, <b>bukan resmi Kemendikdasmen — wajib adaptasi & verifikasi ke CP/regulasi resmi</b> sebelum dipakai). Klik Buka untuk membuka berkas Drive-nya — <b>tautan perlu login akun pemilik/berbagi</b> (sampel teruji 401 tanpa login); alamat aplikasi ini sendiri bisa dibuka siapa saja yang tahu tautannya, frasa sandi hanya melindungi data di perangkat guru. Isi berkas besar tidak ditanam di halaman publik.</p>
   <p class="ket">Jumlah per kelas: ${perKelas.map((n,i)=>"Kelas "+(i+1)+" = "+n).join(" · ")}</p>
   <div class="alat">
     <select id="kat-kelas">${[1,2,3,4,5,6].map(k=>`<option value="${k}" ${k===katKelas?"selected":""}>Kelas ${k} (${perKelas[k-1]})</option>`).join("")}</select>
