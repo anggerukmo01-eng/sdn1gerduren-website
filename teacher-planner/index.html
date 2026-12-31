@@ -243,6 +243,24 @@ nav.bawah{display:none}
   <button class="tombol t-utama" type="submit">⬇ Unduh CSV</button></div>
 </form></dialog>
 
+
+<dialog id="dlg-impor"><form method="dialog" id="form-impor">
+  <div class="dlg-kepala"><h2>Impor data Dapodik</h2><button class="tutup" type="button" data-tutup aria-label="Tutup">✕</button></div>
+  <div class="dlg-isi">
+    <p class="catatan-kecil">Pilih berkas ekspor <b>Daftar Peserta Didik</b> (.xlsx) dari Dapodik. Siswa tersortir otomatis per kelas. Berkas diproses dan data disimpan <b>di perangkat ini saja</b> — tidak diunggah ke website.</p>
+    <label class="isian">Berkas Dapodik<input type="file" id="impor-berkas" accept=".xlsx"></label>
+    <div id="impor-pratinjau" style="margin-top:12px"></div>
+    <div style="margin-top:14px">
+      <label class="centang"><input type="radio" name="mode" value="gabung" checked><span>Gabung — hanya isi yang kosong (aman)</span></label>
+      <label class="centang"><input type="radio" name="mode" value="timpa"><span>Timpa — perbarui data lama dari Dapodik</span></label>
+      <label class="centang"><input type="checkbox" id="impor-hapus-contoh"><span>Hapus 18 siswa contoh palsu</span></label>
+    </div>
+    <p class="catatan-kecil">Absensi dan nilai yang sudah ada tidak dihapus.</p>
+  </div>
+  <div class="dlg-kaki"><button class="tombol t-garis" type="button" data-tutup>Batal</button>
+  <button class="tombol t-utama" type="submit" id="impor-simpan" disabled>Simpan ke perangkat ini</button></div>
+</form></dialog>
+
 <div id="toast" role="status"></div>
 
 <script>
@@ -446,6 +464,7 @@ function vSiswa(){
     <div class="cari"><input id="cari" type="search" placeholder="Cari nama, panggilan, NIS, NISN…" aria-label="Cari siswa"></div>
     <select id="filter-jk" aria-label="Filter jenis kelamin"><option value="">Laki-laki & perempuan</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
     <select id="filter-status" aria-label="Filter status"><option value="aktif">Status aktif</option><option value="">Semua status</option><option value="pindah">Pindah</option><option value="lulus">Lulus</option><option value="keluar">Keluar</option></select>
+    <button class="tombol t-kuning" id="btn-impor" type="button">⬆ Impor Dapodik</button>
     <button class="tombol t-kuning" id="btn-ekspor" type="button">⬇ Ekspor CSV</button>
     <button class="tombol t-utama" id="btn-tambah" type="button">＋ Tambah siswa</button>
   </div>
@@ -456,6 +475,7 @@ function vSiswa(){
     $("#"+id).addEventListener("input",gambarDaftarSiswa);
     $("#"+id).addEventListener("change",gambarDaftarSiswa)});
   $("#btn-tambah").onclick=()=>bukaForm(null);
+  $("#btn-impor").onclick=bukaImpor;
   $("#btn-ekspor").onclick=()=>{$("#ekspor-kelas").value=kelasAktif?String(kelasAktif):"";$("#dlg-ekspor").showModal()};
 }
 function gambarTabSiswa(){
@@ -858,6 +878,147 @@ function vBackup(){
 
 $$("[data-tutup]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 modePin();gambarTitik();jaringan();
+
+/* ===== Impor Dapodik (1A-2): berkas diproses di perangkat ini saja ===== */
+let hasilImpor=null;
+async function unzipXlsx(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);
+  let eocd=-1;for(let i=buf.byteLength-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0)throw new Error("Berkas bukan .xlsx yang valid.");
+  const jml=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const berkas={};
+  for(let n=0;n<jml;n++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    const metode=dv.getUint16(off+10,true),ukuran=dv.getUint32(off+20,true);
+    const pNama=dv.getUint16(off+28,true),pEkstra=dv.getUint16(off+30,true),pKomen=dv.getUint16(off+32,true);
+    const offLokal=dv.getUint32(off+42,true);
+    const nama=new TextDecoder().decode(u8.slice(off+46,off+46+pNama));
+    const pNamaL=dv.getUint16(offLokal+26,true),pEkstraL=dv.getUint16(offLokal+28,true);
+    const mulai=offLokal+30+pNamaL+pEkstraL,potong=u8.slice(mulai,mulai+ukuran);
+    if(metode===0)berkas[nama]=potong;
+    else if(metode===8){
+      const ds=new DecompressionStream("deflate-raw");
+      berkas[nama]=new Uint8Array(await new Response(new Blob([potong]).stream().pipeThrough(ds)).arrayBuffer());
+    }
+    off+=46+pNama+pEkstra+pKomen;
+  }
+  return berkas;
+}
+function teksXml(bytes){return new DOMParser().parseFromString(new TextDecoder().decode(bytes),"text/xml")}
+function kolomKeIndeks(ref){let n=0;for(const c of ref){if(c>="A"&&c<="Z")n=n*26+(c.charCodeAt(0)-64);else break}return n-1}
+async function parseDapodik(buf){
+  const berkas=await unzipXlsx(buf);
+  const namaSheet=Object.keys(berkas).find(n=>/^xl\/worksheets\/sheet1\.xml$/.test(n))
+    ||Object.keys(berkas).find(n=>/^xl\/worksheets\/.+\.xml$/.test(n));
+  if(!namaSheet)throw new Error("Sheet data tidak ditemukan di berkas.");
+  let bersama=[];
+  if(berkas["xl/sharedStrings.xml"]){
+    bersama=[...teksXml(berkas["xl/sharedStrings.xml"]).getElementsByTagName("si")]
+      .map(si=>[...si.getElementsByTagName("t")].map(t=>t.textContent).join(""));
+  }
+  const doc=teksXml(berkas[namaSheet]),baris=[];
+  for(const r of doc.getElementsByTagName("row")){
+    const sel=[];
+    for(const c of r.getElementsByTagName("c")){
+      const idx=kolomKeIndeks(c.getAttribute("r")||"A"),tipe=c.getAttribute("t");
+      const v=c.getElementsByTagName("v")[0],is=c.getElementsByTagName("is")[0];
+      let nilai="";
+      if(tipe==="s"&&v)nilai=bersama[+v.textContent]??"";
+      else if(tipe==="inlineStr"&&is)nilai=[...is.getElementsByTagName("t")].map(t=>t.textContent).join("");
+      else if(v)nilai=v.textContent;
+      sel[idx]=String(nilai).trim();
+    }
+    baris[+r.getAttribute("r")-1]=sel;
+  }
+  const judul=(baris[4]||[]).map(x=>(x||"").toLowerCase());
+  const cari=nama=>judul.findIndex(j=>j===nama);
+  const wajib={nama:cari("nama"),nisn:cari("nisn"),rombel:cari("rombel saat ini")};
+  if(wajib.nama<0||wajib.nisn<0||wajib.rombel<0)
+    throw new Error("Judul kolom Dapodik tidak cocok. Pastikan berkas ekspor Daftar Peserta Didik dari Dapodik.");
+  const K={nipd:cari("nipd"),jk:cari("jk"),tempat:cari("tempat lahir"),tgl:cari("tanggal lahir"),
+    agama:cari("agama"),alamat:cari("alamat"),rt:cari("rt"),rw:cari("rw"),dusun:cari("dusun"),
+    kel:cari("kelurahan"),kec:cari("kecamatan"),pos:cari("kode pos"),hp:cari("hp"),
+    kip:cari("penerima kip"),layakPip:cari("layak pip (usulan dari sekolah)"),
+    alasanPip:cari("alasan layak pip"),khusus:cari("kebutuhan khusus")};
+  const ambil=(sel,i)=>i>=0?(sel[i]||""):"";
+  const tglIso=s=>{
+    if(!s)return"";
+    let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[0];
+    m=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+    if(m)return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
+    const n=+s;if(n>20000&&n<80000)return new Date(Date.UTC(1899,11,30)+n*864e5).toISOString().slice(0,10);
+    return"";
+  };
+  const hasil=[],ditolak=[];
+  for(let i=6;i<baris.length;i++){
+    const sel=baris[i];if(!sel||!ambil(sel,wajib.nama))continue;
+    const m=ambil(sel,wajib.rombel).match(/^Kelas\s*([1-6])$/i);
+    if(!m){ditolak.push(i+1);continue}
+    const alamat=[ambil(sel,K.alamat),
+      ambil(sel,K.rt)?"RT "+ambil(sel,K.rt):"",ambil(sel,K.rw)?"RW "+ambil(sel,K.rw):"",
+      ambil(sel,K.dusun),ambil(sel,K.kel),ambil(sel,K.kec),ambil(sel,K.pos)].filter(Boolean).join(", ");
+    const ayah=sel[24]||"",ibu=sel[30]||"",wali=sel[36]||"";
+    const namaOrtu=wali||ayah||ibu;
+    const hubungan=wali?"Wali":ayah?"Ayah":ibu?"Ibu":"";
+    const pekerjaan=wali?(sel[39]||""):ayah?(sel[27]||""):(sel[33]||"");
+    const nama=ambil(sel,wajib.nama);
+    hasil.push({nama,panggilan:nama.split(/\s+/)[0],kelas:+m[1],
+      jk:/^p/i.test(ambil(sel,K.jk))?"P":"L",
+      nis:ambil(sel,K.nipd).replace(/\.0$/,""),nisn:ambil(sel,wajib.nisn).replace(/\.0$/,""),
+      tempatLahir:ambil(sel,K.tempat),tanggalLahir:tglIso(ambil(sel,K.tgl)),
+      agama:ambil(sel,K.agama),alamat,namaOrtu,hubungan,pekerjaanOrtu:pekerjaan,
+      hpOrtu:ambil(sel,K.hp).replace(/\.0$/,""),
+      penerimaKip:ambil(sel,K.kip),layakPip:ambil(sel,K.layakPip),alasanPip:ambil(sel,K.alasanPip),
+      kebutuhanKhusus:ambil(sel,K.khusus)});
+  }
+  const perKelas={};hasil.forEach(s=>perKelas[s.kelas]=(perKelas[s.kelas]||0)+1);
+  return{siswa:hasil,perKelas,ditolak};
+}
+window.__parseDapodik=parseDapodik;
+function bukaImpor(){
+  hasilImpor=null;$("#impor-pratinjau").innerHTML="";
+  $("#impor-simpan").disabled=true;$("#impor-berkas").value="";
+  $("#impor-hapus-contoh").checked=siswa.some(s=>String(s.id).startsWith("contoh-"));
+  $("#dlg-impor").showModal();
+}
+$("#impor-berkas").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const kotak=$("#impor-pratinjau");kotak.innerHTML="<p>Membaca berkas…</p>";
+  try{
+    hasilImpor=await parseDapodik(await f.arrayBuffer());
+    const nisnAda=new Set(siswa.map(s=>s.nisn).filter(Boolean));
+    const baru=hasilImpor.siswa.filter(s=>!s.nisn||!nisnAda.has(s.nisn)).length;
+    const ubah=hasilImpor.siswa.length-baru;
+    kotak.innerHTML=`<p><b>${hasilImpor.siswa.length} siswa</b> terbaca: `+
+      [1,2,3,4,5,6].map(k=>"Kelas "+k+" = "+(hasilImpor.perKelas[k]||0)).join(" · ")+
+      `.</p><p>${baru} baru, ${ubah} sudah ada (NISN sama).`+
+      (hasilImpor.ditolak.length?" "+hasilImpor.ditolak.length+" baris ditolak (rombel tidak dikenal).":"")+
+      `</p><p class="catatan-kecil">Kolom sensitif (NIK, No KK, rekening, lintang/bujur, nomor KIP/KKS) dibuang dan tidak disimpan. Berkas asli tidak disimpan aplikasi.</p>`;
+    $("#impor-simpan").disabled=false;
+  }catch(err){kotak.innerHTML="<p>⚠️ "+esc(err.message)+"</p>";hasilImpor=null}
+});
+$("#form-impor").addEventListener("submit",e=>{
+  e.preventDefault();if(!hasilImpor)return;
+  const mode=new FormData(e.target).get("mode");
+  if($("#impor-hapus-contoh").checked)siswa=siswa.filter(s=>!String(s.id).startsWith("contoh-"));
+  let baru=0,ubah=0;
+  for(const d of hasilImpor.siswa){
+    const lama=siswa.find(s=>(d.nisn&&s.nisn===d.nisn)||(d.nis&&s.nis===d.nis));
+    if(lama){
+      for(const[k,v]of Object.entries(d)){
+        if(mode==="timpa"&&v!=="")lama[k]=v;
+        else if(mode==="gabung"&&(lama[k]===""||lama[k]==null)&&v!=="")lama[k]=v;
+      }
+      lama.kelas=d.kelas;ubah++;
+    }else{
+      siswa.push({id:"dapodik-"+(d.nisn||d.nis||Date.now().toString(36)+baru),...d,status:"aktif",
+        riwayat:[{status:"aktif",tanggal:hariIni(),alasan:"Impor Dapodik"}]});baru++;
+    }
+  }
+  simpanSiswa();$("#dlg-impor").close();
+  toast("Impor selesai: "+baru+" siswa baru, "+ubah+" diperbarui. Data tinggal di perangkat ini.");
+  gambarTabSiswa();gambarDaftarSiswa();
+});
+
 </script>
 </body>
 </html>
