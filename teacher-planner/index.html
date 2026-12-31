@@ -193,6 +193,119 @@ dialog#dlg-cetak{max-width:920px}
   #area-cetak .ttd{display:flex;justify-content:space-between;gap:40px;margin-top:30px;page-break-inside:avoid}
   #area-cetak ol.tata-tertib{margin:8px 0 8px 24px;line-height:2}
 }
+
+/* ===== REVISI TOTAL UI + EDITOR NATIVE (31 Des 2026) =====
+   Arah: hijau papan tulis + kertas bergaris buku tulis + aksen kunyit hemat.
+   Dial anti-slop: ENERGI 2 / RITME 2 / GERAK 1. */
+:root{--kertas:#eef2ee;--kertas2:#e2eae3;--tinta:#1b2a22;--redup:#43564a;--hijau:#14532d;
+--hijau2:#166534;--kuning:#b45309;--merah:#b3261e;--biru:#1d4e89;--garis:#c9d6cc;
+--kartu:#ffffff;--bayang:0 2px 10px rgba(20,60,40,.10);--radius:14px}
+body{background:
+  repeating-linear-gradient(180deg,transparent 0 31px,rgba(20,83,45,.055) 31px 32px),
+  var(--kertas)}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;letter-spacing:0}
+:focus-visible{outline:3px solid #b45309;outline-offset:2px;border-radius:6px}
+header.atas{background:#ffffff;border-bottom:3px solid var(--hijau)}
+.merek .lencana{background:var(--hijau)}
+.tombol{min-height:44px;border-radius:10px;box-shadow:none}
+.t-utama{background:var(--hijau);color:#fff}.t-utama:hover{background:var(--hijau2)}
+.t-kuning{background:#f59e0b;color:#451a03}
+.t-garis{border:1.5px solid var(--garis);background:#fff}
+nav.samping{background:var(--hijau);border-radius:0 18px 18px 0;margin-top:18px;
+  padding:18px 12px 18px 14px;box-shadow:var(--bayang)}
+nav.samping .judul-nav{color:#b7d8c2}
+nav.samping button{color:#eef7f0;min-height:46px;border-radius:10px}
+nav.samping button:hover{background:rgba(255,255,255,.13)}
+nav.samping button.aktif{background:#f59e0b;color:#451a03;box-shadow:none}
+.sapaan{border-left:6px solid var(--kuning);padding-left:16px}
+.sapaan h2{color:var(--hijau)}
+.stat{box-shadow:none}.stat::after{display:none}
+.stat b{color:var(--hijau)}
+.panel{border-radius:14px;box-shadow:var(--bayang)}
+.modul-kartu{border-radius:14px}.modul-kartu:hover{box-shadow:var(--bayang);transform:none}
+.modul-kartu .angka{color:var(--hijau2)}
+.kelas-tab button{min-height:44px}
+.aksi button{min-height:40px;padding:8px 14px}
+.seg button{min-width:44px;min-height:44px}
+input.nilai{width:84px;min-height:46px;font-size:16px;background:#fff}
+input.nilai.salah{border-color:var(--merah);background:#fdf0ef}
+.pred{min-width:26px;display:inline-block;text-align:center}
+.alat select,.alat input[type=date],.alat input[type=month]{min-height:46px}
+.cari input{min-height:46px}
+label.isian input,label.isian select,label.isian textarea{min-height:44px}
+.siswa h3[contenteditable]{border-radius:6px;padding:2px 4px;margin:-2px -4px}
+.siswa h3[contenteditable]:hover{background:var(--kertas2)}
+.siswa h3[contenteditable]:focus{background:#fff7e6;outline:2px solid var(--kuning)}
+.kosong{border-color:var(--garis)}
+.bilah i{background:var(--hijau2)}
+/* Editor dokumen native */
+.editor-kepala{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.editor-kepala h2{font-size:clamp(21px,3.4vw,28px);color:var(--hijau);margin-right:auto;line-height:1.2}
+.indikator-simpan{font-size:13.5px;font-weight:700;color:var(--hijau2);align-self:center}
+.indikator-simpan.menyimpan{color:var(--kuning)}
+.toolbar{position:sticky;top:74px;z-index:25;display:flex;flex-wrap:wrap;gap:5px;align-items:center;
+  background:#fff;border:1.5px solid var(--garis);border-radius:12px;padding:8px;margin-bottom:16px;
+  box-shadow:var(--bayang)}
+.toolbar button{min-width:42px;min-height:42px;padding:6px 10px;border:1.5px solid transparent;
+  border-radius:9px;background:#fff;font-weight:700;font-size:14.5px;color:var(--tinta)}
+.toolbar button:hover{background:var(--kertas2)}
+.toolbar button.aktif{background:#dcefe2;border-color:var(--hijau2);color:var(--hijau)}
+.toolbar .pemisah{width:1.5px;align-self:stretch;background:var(--garis);margin:2px 4px}
+.toolbar .label-grup{font-size:11.5px;font-weight:800;color:var(--redup);padding:0 4px}
+.meta-editor{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.meta-editor label{font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.meta-editor input,.meta-editor select{min-height:42px;padding:8px 11px;border:1.5px solid var(--garis);
+  border-radius:10px;background:#fff;font-weight:600}
+.meta-editor .judul-meta{flex:1 1 260px}
+.kertas-bungkus{display:flex;justify-content:center;padding:6px 0 30px}
+.kertas{background:#fff;color:#111;width:min(210mm,100%);min-height:270mm;
+  padding:16mm 15mm;font-family:"Times New Roman",Georgia,serif;font-size:13pt;line-height:1.5;
+  box-shadow:0 6px 28px rgba(20,50,35,.22);border:1px solid #d8ddd8;outline:none}
+.kertas.lebar{width:min(297mm,100%);min-height:190mm;padding:13mm}
+.kertas:focus{box-shadow:0 6px 28px rgba(20,50,35,.22),0 0 0 3px rgba(180,83,9,.45)}
+.kertas .kop{text-align:center;border-bottom:3px double #111;padding-bottom:8px;margin-bottom:12px}
+.kertas .kop-nama{font-size:13pt;line-height:1.35}
+.kertas .kop-nama span{font-size:18pt;font-weight:800;letter-spacing:.03em}
+.kertas .judul-cetak{text-align:center;font-size:15pt;text-transform:uppercase;margin:10px 0 12px;font-family:inherit}
+.kertas .sub-cetak{font-size:13.5pt;margin:16px 0 7px;font-family:inherit}
+.kertas table.identitas{width:100%;border-collapse:collapse;margin-bottom:12px}
+.kertas table.identitas td{padding:2px 6px 2px 0;border:none}
+.kertas table{border-collapse:collapse}
+.kertas .tabel-cetak{width:100%;font-size:11.5pt}
+.kertas .tabel-cetak th,.kertas .tabel-cetak td{border:1px solid #333;padding:5px 7px;
+  text-transform:none;letter-spacing:0;color:#111;vertical-align:top;min-width:34px}
+.kertas .tabel-cetak th{background:#eee;text-align:center}
+.kertas .tabel-cetak.hadir{font-size:9.5pt}
+.kertas .tabel-cetak.hadir th,.kertas .tabel-cetak.hadir td{padding:3px 2px;text-align:center;min-width:20px}
+.kertas .tabel-cetak.hadir td:nth-child(2){text-align:left;min-width:120px}
+.kertas td:hover,.kertas th:hover{background:#fff8ea}
+.kertas.pratinjau td:hover,.kertas.pratinjau th:hover{background:transparent}
+.kertas .garis-isi{border-bottom:1px dotted #888;height:20px}
+.kertas .catatan-cetak{font-size:11pt;font-style:italic;margin:8px 0}
+.kertas .ttd{display:flex;justify-content:space-between;gap:40px;margin-top:34px}
+.kertas .ttd>div{min-width:210px}
+.kertas ol.tata-tertib{margin:8px 0 8px 24px;line-height:2}
+.kertas p{margin:0 0 8px}
+.bantuan-editor{color:var(--redup);font-size:13.5px;line-height:1.6;margin-bottom:12px}
+@media(max-width:860px){
+  main{padding:18px 12px 120px}
+  .kaki{padding-bottom:130px}
+  nav.bawah{background:#fff;border-top:2px solid var(--hijau)}
+  nav.bawah button{min-height:58px;color:var(--redup)}
+  nav.bawah button.aktif{background:#dcefe2;color:var(--hijau)}
+  .toolbar{top:64px}
+  .kertas{padding:22px 16px;min-height:60vh;font-size:12pt}
+  .kertas.lebar{padding:18px 12px}
+  .editor-kepala .tombol{flex:1 1 auto;justify-content:center}
+}
+@media print{
+  #area-cetak table{border-collapse:collapse}
+  #area-cetak p{margin:0 0 8px}
+  #area-cetak ul,#area-cetak ol{margin:6px 0 10px 24px}
+  #area-cetak h1,#area-cetak h2,#area-cetak h3{font-family:inherit}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -479,7 +592,7 @@ const csvBaris=r=>r.map(selCsv).join(";");
 /* ===== 1. Beranda ===== */
 function vBeranda(){
   const aktif=aktifKelas(0);
-  const dokSelesai=DOKUMEN.filter(d=>["diajukan","diterima"].includes((M.arsip[d[0]]||{}).status)).length;
+  const dokSelesai=DOKUMEN.filter(d=>["diajukan","diterima"].includes((M.arsip[d[0]+"-s"+arsipSemester]||{}).status)).length;
   const hari=M.absensi[hariIni()]||{};
   const hadirHariIni=Object.values(hari).filter(v=>v==="H"||v==="T").length;
   const prgSiap=M.perangkat.filter(p=>p.status!=="belum").length;
@@ -502,6 +615,7 @@ function vBeranda(){
       arsip:"Checklist 20 dokumen wajib/supervisi per semester.",
       perangkat:"CP, TP, ATP, modul ajar, LKPD Kelas 1–6.",
       nilai:"Pengetahuan & keterampilan, predikat dari KKM, ekspor e-Rapor.",
+      rekap:"Rekap semua mapel, rata-rata, peringkat, siap cetak A4.",
       jurnal:"Jurnal mengajar harian dan agenda/kalender.",
       backup:"Ekspor/impor backup JSON dan kunci PIN."}[m[0]]}</p>
     <div class="angka">Buka modul →</div></button>`).join("")}</div>
@@ -561,7 +675,7 @@ function gambarDaftarSiswa(){
   $("#daftar").innerHTML=hasil.map(s=>`
    <article class="siswa ${s.status!=="aktif"?"nonaktif":""}">
     <div class="avatar ${s.jk==="P"?"av-p":"av-l"}">${esc(inisial(s.nama))}</div>
-    <div class="isi"><h3>${esc(s.nama)}</h3>
+    <div class="isi"><h3 contenteditable="true" spellcheck="false" data-nama="${s.id}" title="Klik untuk mengubah nama langsung">${esc(s.nama)}</h3>
     <p class="meta">Kelas ${s.kelas} · ${s.jk==="L"?"Laki-laki":"Perempuan"}<br>NIS ${esc(s.nis||"—")} · NISN ${esc(s.nisn||"belum ada")}</p>
     <span class="lencana-status st-${s.status}">${LABEL_STATUS[s.status]}</span>
     <div class="aksi"><button type="button" data-profil="${s.id}">Profil</button>
@@ -570,6 +684,18 @@ function gambarDaftarSiswa(){
   $$("[data-profil]").forEach(b=>b.onclick=()=>bukaProfil(b.dataset.profil));
   $$("[data-ubah]").forEach(b=>b.onclick=()=>bukaForm(b.dataset.ubah));
   $$("[data-status]").forEach(b=>b.onclick=()=>bukaStatus(b.dataset.status));
+  $$("[data-nama]").forEach(h=>{
+    const asli=h.textContent;
+    h.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){e.preventDefault();h.blur()}
+      if(e.key==="Escape"){h.textContent=asli;h.blur()}});
+    h.addEventListener("blur",()=>{
+      const baru=h.textContent.trim();
+      if(!baru){h.textContent=asli;toast("Nama tidak boleh kosong.");return}
+      if(baru!==asli){const sw=siswa.find(x=>x.id===h.dataset.nama);
+        sw.nama=baru;simpanSiswa();toast("Nama tersimpan: "+baru);}
+    });
+  });
 }
 function bukaForm(id){
   idTerpilih=id||null;const f=$("#form-siswa");f.reset();
@@ -679,7 +805,20 @@ function vAbsensi(){
     if(M.absensi[absTanggal][id]===k)delete M.absensi[absTanggal][id];
     else M.absensi[absTanggal][id]=k;
     simpanModul();vAbsensi();
+    const lagi=document.querySelector(`[data-abs="${id}:${k}"]`);if(lagi)lagi.focus();
   });
+  $$("[data-abs]").forEach(b=>b.addEventListener("keydown",e=>{
+    const huruf=e.key.toUpperCase();
+    if(["H","S","I","A","T"].includes(huruf)){
+      e.preventDefault();
+      const id=b.dataset.abs.split(":")[0];
+      const target=document.querySelector(`[data-abs="${id}:${huruf}"]`);
+      if(target)target.click();
+    }
+    if(e.key==="Enter"){e.preventDefault();
+      const semua=$$("[data-abs]");const i=semua.indexOf(b);
+      const berikut=semua[i+5];if(berikut)berikut.focus();}
+  }));
   $("#abs-semua-hadir").onclick=()=>{
     M.absensi[absTanggal]=M.absensi[absTanggal]||{};
     daftar.forEach(s=>{if(!M.absensi[absTanggal][s.id])M.absensi[absTanggal][s.id]="H"});
@@ -755,7 +894,7 @@ function vArsipLama(){
       ${ST_DOC.map(([v,l])=>`<option value="${v}" ${(a.status||"belum")===v?"selected":""}>${l}</option>`).join("")}</select></td>
     <td>${a.berkas?esc(a.berkas)+"<br>":""}<label class="tombol t-garis t-kecil" style="cursor:pointer">Unggah
       <input type="file" data-berkas="${d[0]}" hidden></label></td>
-    <td><button type="button" class="tombol t-garis t-kecil" data-edit-dok="${d[0]}">✏️ Tampil/Edit</button> <button type="button" class="tombol t-utama t-kecil" data-cetak="${d[0]}">🖨️ Cetak</button></td></tr>`}).join("")}
+    <td><button type="button" class="tombol t-garis t-kecil" data-edit-dok="${d[0]}">✏️ Edit dokumen</button> <button type="button" class="tombol t-utama t-kecil" data-cetak="${d[0]}">🖨️ Edit &amp; Cetak</button></td></tr>`}).join("")}
   </tbody></table></div>
   <p class="catatan-kecil">Unggahan versi lokal menyimpan nama berkas sebagai bukti metadata; isi berkas tetap di perangkat guru. “Lengkap” berarti ada bukti, bukan jaminan mutu/akreditasi.</p></div>`;
   $("#arsip-semester").onchange=e=>{arsipSemester=+e.target.value;vArsip()};
@@ -776,6 +915,10 @@ function vArsipLama(){
     M.pengaturan={...pengaturan(),...Object.fromEntries(new FormData(e.target).entries())};
     simpanModul();toast("Pengaturan cetak disimpan.");
   };
+  $("#form-pengaturan").addEventListener("input",e=>{
+    M.pengaturan={...pengaturan(),...Object.fromEntries(new FormData(e.currentTarget).entries())};
+    simpanModul();
+  });
   $("#cetak-kelas").onchange=e=>cetakKelas=+e.target.value;
   $("#cetak-mapel").onchange=e=>cetakMapel=e.target.value;
   $("#btn-cetak-checklist").onclick=()=>pratinjauCetak(0);
@@ -813,7 +956,8 @@ function vPerangkatLama(){
     <td><b>${esc(p.judul)}</b></td><td>${esc(p.mapel)}</td><td>${p.semester}</td>
     <td><select class="status-doc" data-prg="${p.id}" aria-label="Status ${esc(p.judul)}">
       ${[["belum","Belum diverifikasi"],["dicek","Sudah dicek"],["disetujui","Disetujui"]]
-        .map(([v,l])=>`<option value="${v}" ${p.status===v?"selected":""}>${l}</option>`).join("")}</select></td></tr>`).join("")
+        .map(([v,l])=>`<option value="${v}" ${p.status===v?"selected":""}>${l}</option>`).join("")}</select>
+    <button type="button" class="tombol t-garis t-kecil" data-edit-prg="${p.id}">✏️ Edit dokumen</button></td></tr>`).join("")
     ||'<tr><td colspan="6">Belum ada perangkat.</td></tr>'}
   </tbody></table></div>
   <p class="catatan-kecil">Perangkat dari sumber luar ditandai sumber + status verifikasi; label “Belum diverifikasi” ikut terbawa sampai dicek ke acuan resmi.</p></div>`;
@@ -832,6 +976,9 @@ function vPerangkatLama(){
     M.perangkat.find(p=>p.id===sel.dataset.prg).status=sel.value;
     simpanModul();toast("Status verifikasi diperbarui.");
   });
+  $$("[data-edit-prg]").forEach(b=>b.onclick=()=>{
+    const prg=M.perangkat.find(p=>p.id===b.dataset.editPrg);
+    if(prg)bukaEditorPerangkat(prg);});
 }
 
 /* ===== 6. Daftar Nilai ===== */
@@ -862,7 +1009,7 @@ function vNilaiLama(){
     <button class="tombol t-kuning" id="nil-ekspor" type="button">⬇ Ekspor CSV e-Rapor</button>
   </div>
   <div class="panel"><h3>Kelas ${nilKelas} — ${esc(nilMapel)}</h3>
-  <p class="ket">Batas predikat: C mulai KKM, B mulai KKM + (100−KKM)/3, A mulai KKM + 2×(100−KKM)/3. Nilai 0–100 bilangan bulat sesuai validasi format e-Rapor.</p>
+  <p class="ket">Ketik langsung di sel nilai — tersimpan otomatis, predikat berubah seketika, Enter pindah ke sel berikut. Batas predikat: C mulai KKM, B mulai KKM + (100−KKM)/3, A mulai KKM + 2×(100−KKM)/3. Nilai 0–100 bilangan bulat sesuai validasi format e-Rapor.</p>
   <div class="bungkus-tabel"><table>
   <thead><tr><th>No</th><th>Siswa</th><th>NISN</th><th>Pengetahuan</th><th>Predikat</th><th>Keterampilan</th><th>Predikat</th></tr></thead><tbody>
   ${daftar.map((s,i)=>{const r=d.rows[s.id]||{};
@@ -878,10 +1025,27 @@ function vNilaiLama(){
   $("#nil-mapel").onchange=e=>{nilMapel=e.target.value;vNilai()};
   $("#kkm-p").onchange=e=>{d.kkmP=Math.min(100,Math.max(0,+e.target.value||0));simpanModul();vNilai()};
   $("#kkm-k").onchange=e=>{d.kkmK=Math.min(100,Math.max(0,+e.target.value||0));simpanModul();vNilai()};
-  $$("[data-nilai]").forEach(inp=>inp.onchange=()=>{
-    const [id,kol]=inp.dataset.nilai.split(":");
-    let v=inp.value===""?"":Math.min(100,Math.max(0,Math.round(+inp.value)));
-    d.rows[id]={...(d.rows[id]||{}),[kol]:v};simpanModul();vNilai();
+  const selNilai=$$("[data-nilai]");
+  selNilai.forEach((inp,idx)=>{
+    inp.addEventListener("input",()=>{
+      const [id,kol]=inp.dataset.nilai.split(":");
+      const mentah=inp.value.trim();
+      const sah=mentah===""||(/^\d{1,3}$/.test(mentah)&&+mentah<=100);
+      inp.classList.toggle("salah",!sah);
+      inp.setAttribute("aria-invalid",String(!sah));
+      if(!sah)return;
+      const v=mentah===""?"":+mentah;
+      d.rows[id]={...(d.rows[id]||{}),[kol]:v};simpanModul();
+      const span=inp.closest("td").nextElementSibling.querySelector(".pred");
+      const pr=predikat(v,kol==="p"?d.kkmP:d.kkmK);
+      span.textContent=pr||"—";span.className="pred pred-"+pr;
+    });
+    inp.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){e.preventDefault();
+        const berikut=selNilai[idx+1];
+        if(berikut){berikut.focus();berikut.select();}}
+    });
+    inp.addEventListener("focus",()=>inp.select());
   });
   $("#nil-ekspor").onclick=()=>{
     const isi=[csvBaris(["No","Nama Siswa","NIS","NISN","Mata Evaluasi","Kelas","KKM Pengetahuan","Nilai Pengetahuan","Predikat Pengetahuan","KKM Keterampilan","Nilai Keterampilan","Predikat Keterampilan"])];
@@ -908,7 +1072,8 @@ function vJurnal(){
   <div class="panel"><h3>Jurnal terakhir</h3>
     ${M.jurnal.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(j=>`
       <div class="profil-baris"><span>${fmtT(j.tanggal)} · Kelas ${j.kelas}</span>
-      <b>${esc(j.mapel)} — ${esc(j.materi)}${j.catatan?"<br><small style='color:var(--redup)'>"+esc(j.catatan)+"</small>":""}</b></div>`).join("")
+      <b>${esc(j.mapel)} — ${esc(j.materi)}${j.catatan?"<br><small style='color:var(--redup)'>"+esc(j.catatan)+"</small>":""}
+      <button type="button" class="tombol t-garis t-kecil" data-edit-jurnal="${j.id}">✏️ Edit dokumen</button></b></div>`).join("")
       ||'<p class="ket">Belum ada jurnal.</p>'}</div>
   <div class="panel"><h3>Agenda / kalender</h3>
     <form id="form-agenda"><div class="kisi">
@@ -917,6 +1082,7 @@ function vJurnal(){
     </div><div style="margin-top:14px"><button class="tombol t-kuning" type="submit">＋ Tambah agenda</button></div></form>
     <div style="margin-top:16px">${M.agenda.slice().sort((a,b)=>a.tanggal.localeCompare(b.tanggal)).map(a=>`
       <div class="profil-baris"><span>${fmtT(a.tanggal)}</span><b>${esc(a.judul)}
+      <button type="button" class="tombol t-garis t-kecil" data-edit-agenda="${a.id}">✏️ Edit</button>
       <button type="button" data-hapus-agenda="${a.id}" style="border:none;background:none;color:var(--merah);font-weight:800;margin-left:8px" aria-label="Hapus agenda">✕</button></b></div>`).join("")
       ||'<p class="ket">Belum ada agenda.</p>'}</div></div>`;
   $("#form-jurnal").onsubmit=e=>{
@@ -931,6 +1097,10 @@ function vJurnal(){
     M.agenda.push({id:"a-"+Date.now().toString(36),tanggal:d.tanggal,judul:d.judul.trim(),ket:""});
     simpanModul();vJurnal();toast("Agenda ditambahkan.");
   };
+  $$("[data-edit-jurnal]").forEach(b=>b.onclick=()=>{
+    const j=M.jurnal.find(x=>x.id===b.dataset.editJurnal);if(j)bukaEditorJurnal(j);});
+  $$("[data-edit-agenda]").forEach(b=>b.onclick=()=>{
+    const a=M.agenda.find(x=>x.id===b.dataset.editAgenda);if(a)bukaEditorAgenda(a);});
   $$("[data-hapus-agenda]").forEach(b=>b.onclick=()=>{
     M.agenda=M.agenda.filter(a=>a.id!==b.dataset.hapusAgenda);simpanModul();vJurnal();
   });
@@ -1338,7 +1508,7 @@ function vPerangkat(){
     <label class="isian penuh">Refleksi guru<textarea name="refleksi" rows="2"></textarea></label>
   </div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
     <button class="tombol t-utama" type="submit">💾 Simpan modul ajar</button>
-    <button class="tombol t-kuning" type="button" id="ma-cetak-form">🖨️ Cetak A4</button>
+    <button class="tombol t-kuning" type="button" id="ma-cetak-form">✏️ Editor native &amp; cetak</button>
     <button class="tombol t-garis" type="button" id="ma-baru">＋ Modul baru</button></div></form>
   <h3 style="margin-top:20px">Modul ajar tersimpan di perangkat (${M.modulAjar.length})</h3>
   ${M.modulAjar.map(m=>`<div class="profil-baris"><span>Kelas ${m.kelas} · Sem ${m.semester} · ${esc(m.mapel)}</span>
@@ -1352,12 +1522,12 @@ function vPerangkat(){
   $("#kat-cari").onchange=e=>{katCari=e.target.value;vPerangkat()};
   const isiFormMa=m=>{const f=$("#form-ma");Object.entries(m).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});
     $("#panel-editor-ma").scrollIntoView({behavior:"smooth"})};
-  $$("[data-ma-dari]").forEach(b=>b.onclick=()=>{maEditId=null;
-    isiFormMa({judul:b.dataset.maDari,kelas:b.dataset.maKelas,semester:b.dataset.maSem,
-      mapel:MAPEL.includes(b.dataset.maMapel)?b.dataset.maMapel:MAPEL[2]});
-    toast("Judul katalog dimuat. Lengkapi isinya lalu Simpan.")});
+  $$("[data-ma-dari]").forEach(b=>b.onclick=()=>{
+    bukaEditorModulAjar({judul:b.dataset.maDari,kelas:+b.dataset.maKelas,
+      semester:+b.dataset.maSem,
+      mapel:MAPEL.includes(b.dataset.maMapel)?b.dataset.maMapel:MAPEL[2]})});
   $$("[data-ma-edit]").forEach(b=>b.onclick=()=>{const m=M.modulAjar.find(x=>x.id===b.dataset.maEdit);
-    if(m){maEditId=m.id;isiFormMa(m)}});
+    if(m)bukaEditorModulAjar(m)});
   $$("[data-ma-cetak]").forEach(b=>b.onclick=()=>{const m=M.modulAjar.find(x=>x.id===b.dataset.maCetak);
     if(m)cetakModulAjar(m)});
   $("#ma-baru").onclick=()=>{maEditId=null;$("#form-ma").reset()};
@@ -1426,7 +1596,7 @@ function vRekap(){
   <p>Rekap semua mapel per kelas: Pengetahuan & Keterampilan + predikat, rata-rata, peringkat, tanda di bawah KKM. Siap cetak A4 landscape.</p></div>
   <div class="alat">
     <select id="rekap-kelas">${[1,2,3,4,5,6].map(k=>`<option value="${k}" ${k===rekapKelas?"selected":""}>Kelas ${k}</option>`).join("")}</select>
-    <button class="tombol t-utama" id="rekap-cetak" type="button">🖨️ Cetak Rekap A4</button>
+    <button class="tombol t-utama" id="rekap-cetak" type="button">✏️ Edit &amp; Cetak Rekap A4</button>
     <span class="pil"><span class="dot"></span>${ss.length} siswa aktif</span>
   </div>
   <div class="panel"><div class="lembar" style="padding:18px;overflow:auto">${rekapHtml()}</div></div>`;
@@ -1503,6 +1673,218 @@ function editDokumen(id){
   window.scrollTo({top:0});
 }
 window.__editDokumen=editDokumen;window.__rekapHtml=rekapHtml;window.__katalog=KATALOG_MODUL;
+
+/* ===== REVISI TOTAL: EDITOR DOKUMEN NATIVE + INPUT CEPAT (31 Des 2026) ===== */
+if(!M.dokNative)M.dokNative={};
+let ED=null;
+const slugKunci=t=>String(t||"dokumen").toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,60);
+function simpanEditor(){
+  if(!ED)return;
+  const k=$("#kertas");if(!k)return;
+  M.dokNative[ED.kunci]={html:k.innerHTML,judul:ED.judul,lebar:!!ED.lebar,
+    diubah:new Date().toISOString()};
+  if(ED.saatSimpan)ED.saatSimpan(k.innerHTML);
+  simpanModul();
+  const ind=$("#indikator-simpan");
+  if(ind){ind.classList.remove("menyimpan");
+    ind.textContent="✓ Tersimpan "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});}
+}
+let timerSimpanEd=null;
+function jadwalSimpanEditor(){
+  const ind=$("#indikator-simpan");
+  if(ind){ind.classList.add("menyimpan");ind.textContent="Menyimpan…";}
+  clearTimeout(timerSimpanEd);timerSimpanEd=setTimeout(simpanEditor,600);
+}
+function selTerpilih(){
+  const s=getSelection();if(!s.rangeCount)return null;
+  let n=s.anchorNode;if(n&&n.nodeType===3)n=n.parentElement;
+  return n&&n.closest?n.closest("td,th"):null;
+}
+function bukaEditor(o){
+  const tersimpan=M.dokNative[o.kunci];
+  ED={...o,htmlAwal:o.html};
+  const html=tersimpan&&tersimpan.html?tersimpan.html:o.html;
+  const meta=o.meta?`<div class="meta-editor">
+    <label class="judul-meta">Judul modul<input id="meta-judul" value="${esc(o.meta.judul||"")}"></label>
+    <label>Kelas<select id="meta-kelas">${[1,2,3,4,5,6].map(k=>`<option value="${k}" ${k===+o.meta.kelas?"selected":""}>Kelas ${k}</option>`).join("")}</select></label>
+    <label>Semester<select id="meta-semester"><option value="1" ${+o.meta.semester===1?"selected":""}>Semester 1</option><option value="2" ${+o.meta.semester===2?"selected":""}>Semester 2</option></select></label>
+    <label>Mata pelajaran<select id="meta-mapel">${MAPEL.map(m=>`<option ${m===o.meta.mapel?"selected":""}>${m}</option>`).join("")}</select></label>
+  </div>`:"";
+  $("#isi").innerHTML=`
+  <div class="editor-kepala">
+    <button class="tombol t-garis" id="ed-kembali" type="button">← Kembali</button>
+    <h2>${esc(o.judul)}</h2>
+    <span class="indikator-simpan" id="indikator-simpan" role="status">${tersimpan?"✓ Tersimpan di perangkat":"Dokumen baru dari data aplikasi"}</span>
+    <button class="tombol t-garis" id="ed-pratinjau" type="button" aria-pressed="false">👁 Pratinjau</button>
+    <button class="tombol t-utama" id="ed-cetak" type="button">🖨️ Cetak A4 / PDF</button>
+  </div>
+  <p class="bantuan-editor">Klik langsung di kertas A4 untuk mengetik — teks, judul, dan sel tabel semua bisa diedit.
+  Isi awal terisi otomatis dari data aplikasi (siswa, nilai, absensi, pengaturan cetak); sesudah diedit, editan Bapak/Ibu yang dipakai.
+  Tersimpan otomatis di perangkat ini. Pratinjau = tampilan persis hasil cetak.</p>
+  ${meta}
+  <div class="toolbar" id="toolbar" role="toolbar" aria-label="Format dokumen">
+    <button type="button" data-cmd="undo" title="Urungkan (Ctrl+Z)">↩</button>
+    <button type="button" data-cmd="redo" title="Ulangi (Ctrl+Y)">↪</button>
+    <span class="pemisah"></span>
+    <button type="button" data-cmd="bold" title="Tebal (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Miring (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Garis bawah (Ctrl+U)"><u>U</u></button>
+    <span class="pemisah"></span>
+    <button type="button" data-blok="H1" title="Judul besar">Judul</button>
+    <button type="button" data-blok="H2" title="Subjudul">Subjudul</button>
+    <button type="button" data-blok="P" title="Paragraf biasa">Paragraf</button>
+    <span class="pemisah"></span>
+    <button type="button" data-cmd="insertUnorderedList" title="Daftar titik">• Daftar</button>
+    <button type="button" data-cmd="insertOrderedList" title="Daftar nomor">1. Nomor</button>
+    <span class="pemisah"></span>
+    <button type="button" data-cmd="justifyLeft" title="Rata kiri">⬅</button>
+    <button type="button" data-cmd="justifyCenter" title="Rata tengah">↔</button>
+    <button type="button" data-cmd="justifyRight" title="Rata kanan">➡</button>
+    <button type="button" data-cmd="justifyFull" title="Rata kiri-kanan">☰</button>
+    <span class="pemisah"></span>
+    <span class="label-grup">Tabel</span>
+    <button type="button" id="tb-sisip" title="Sisipkan tabel 3×3">＋ Tabel</button>
+    <button type="button" id="tb-baris" title="Tambah baris di bawah sel terpilih">＋ Baris</button>
+    <button type="button" id="tb-kolom" title="Tambah kolom di kanan sel terpilih">＋ Kolom</button>
+    <button type="button" id="tb-hapus-baris" title="Hapus baris sel terpilih">− Baris</button>
+    <button type="button" id="tb-hapus-kolom" title="Hapus kolom sel terpilih">− Kolom</button>
+    <span class="pemisah"></span>
+    <button type="button" id="ed-muat-ulang" title="Buang editan, isi ulang dari data aplikasi">↻ Muat ulang dari data</button>
+  </div>
+  <div class="kertas-bungkus"><div class="kertas lembar ${o.lebar?"lebar":""}" id="kertas"
+    contenteditable="true" spellcheck="false" aria-label="Kertas dokumen A4, klik untuk mengedit">${html}</div></div>`;
+  const kertas=$("#kertas");
+  kertas.addEventListener("input",jadwalSimpanEditor);
+  kertas.addEventListener("blur",()=>{clearTimeout(timerSimpanEd);simpanEditor()});
+  $$("#toolbar [data-cmd]").forEach(b=>b.onmousedown=e=>{
+    e.preventDefault();document.execCommand(b.dataset.cmd);jadwalSimpanEditor();kertas.focus();});
+  $$("#toolbar [data-blok]").forEach(b=>b.onmousedown=e=>{
+    e.preventDefault();document.execCommand("formatBlock",false,b.dataset.blok);
+    jadwalSimpanEditor();kertas.focus();});
+  $("#tb-sisip").onmousedown=e=>{e.preventDefault();
+    document.execCommand("insertHTML",false,
+      '<table class="tabel-cetak"><thead><tr><th>Kolom 1</th><th>Kolom 2</th><th>Kolom 3</th></tr></thead>'+
+      '<tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>'+
+      '<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table><p></p>');
+    jadwalSimpanEditor();kertas.focus();};
+  const operasiTabel=fn=>e=>{e.preventDefault();const sel=selTerpilih();
+    if(!sel){toast("Klik dulu sel tabel yang dimaksud.");return}
+    fn(sel);jadwalSimpanEditor();kertas.focus();};
+  $("#tb-baris").onmousedown=operasiTabel(sel=>{
+    const tr=sel.parentElement,baru=tr.cloneNode(true);
+    [...baru.cells].forEach(c=>c.innerHTML="&nbsp;");tr.after(baru);});
+  $("#tb-kolom").onmousedown=operasiTabel(sel=>{
+    const tabel=sel.closest("table"),idx=sel.cellIndex;
+    [...tabel.rows].forEach(r=>{const c=r.insertCell(idx+1);
+      if(r.parentElement.tagName==="THEAD"){const th=document.createElement("th");
+        th.innerHTML="Kolom";c.replaceWith(th)}else c.innerHTML="&nbsp;";});});
+  $("#tb-hapus-baris").onmousedown=operasiTabel(sel=>{
+    const tr=sel.parentElement;
+    if(tr.parentElement.rows.length>1)tr.remove();else toast("Baris terakhir tidak bisa dihapus.");});
+  $("#tb-hapus-kolom").onmousedown=operasiTabel(sel=>{
+    const tabel=sel.closest("table"),idx=sel.cellIndex;
+    if(tabel.rows[0].cells.length>1)[...tabel.rows].forEach(r=>r.deleteCell(idx));
+    else toast("Kolom terakhir tidak bisa dihapus.");});
+  $("#ed-muat-ulang").onclick=()=>{
+    if(!confirm("Buang editan dokumen ini dan isi ulang dari data aplikasi?"))return;
+    kertas.innerHTML=ED.htmlAwal;simpanEditor();toast("Dokumen dimuat ulang dari data aplikasi.");};
+  let modePratinjau=false;
+  $("#ed-pratinjau").onclick=()=>{
+    modePratinjau=!modePratinjau;
+    kertas.contentEditable=modePratinjau?"false":"true";
+    kertas.classList.toggle("pratinjau",modePratinjau);
+    $("#toolbar").style.display=modePratinjau?"none":"";
+    const b=$("#ed-pratinjau");
+    b.setAttribute("aria-pressed",String(modePratinjau));
+    b.textContent=modePratinjau?"✏️ Kembali mengedit":"👁 Pratinjau";
+    if(!modePratinjau)kertas.focus();
+  };
+  $("#ed-cetak").onclick=()=>{
+    clearTimeout(timerSimpanEd);simpanEditor();
+    $("#area-cetak").className=ED.lebar?"landscape":"";
+    $("#area-cetak").innerHTML=kertas.innerHTML;
+    window.print();};
+  $("#ed-kembali").onclick=()=>{
+    clearTimeout(timerSimpanEd);simpanEditor();
+    const kembali=ED.kembali;ED=null;
+    if(kembali)kembali();else tampil(modulAktif);};
+  if(o.meta){
+    ["meta-judul","meta-kelas","meta-semester","meta-mapel"].forEach(id=>{
+      $("#"+id).addEventListener("input",jadwalSimpanEditor);
+      $("#"+id).addEventListener("change",jadwalSimpanEditor);});
+  }
+  window.scrollTo({top:0});
+}
+/* Semua pratinjau cetak lama kini membuka editor native */
+function tampilCetak(html,judul,lebar,kunci){
+  bukaEditor({kunci:kunci||("cetak-"+slugKunci(judul)),judul,html,lebar:!!lebar,
+    kembali:()=>tampil(modulAktif)});
+}
+function pratinjauCetak(id){
+  const dok=id===0?null:DOKUMEN.find(d=>d[0]===id);
+  bukaEditor({kunci:id===0?"checklist-s"+arsipSemester:kunciDok(id),
+    judul:(id===0?"Checklist Administrasi":dok[1])+" — Kelas "+cetakKelas,
+    html:isiDokumen(id),lebar:id===11,kembali:()=>tampil("arsip")});
+}
+function editDokumen(id){pratinjauCetak(id)}
+/* Modul ajar: editor native dengan meta judul/kelas/semester/mapel */
+function modulAjarHtml(m){
+  cetakKelas=+m.kelas||cetakKelas;cetakMapel=m.mapel||cetakMapel;
+  arsipSemester=+m.semester||arsipSemester;
+  const baris=[["Identitas","Kelas "+m.kelas+" · Semester "+m.semester+" · "+(m.mapel||"")+" · "+(m.alokasi||"")],
+   ["Bab / lingkup materi",m.bab],["Capaian Pembelajaran (CP)",m.cp],["Tujuan Pembelajaran (TP)",m.tp],
+   ["Profil lulusan / karakter & kokurikuler",m.profil],["Media, alat, sumber belajar",m.media],
+   ["Langkah pendahuluan",m.pendahuluan],["Langkah inti",m.inti],["Langkah penutup",m.penutup],
+   ["Asesmen (formatif & sumatif)",m.asesmen],["Refleksi guru",m.refleksi]];
+  return kop("Modul Ajar — "+(m.judul||""),m.mapel)+
+    tabelCetak(["Bagian","Isian"],baris.map(r=>[r[0],escBr(r[1]||"")||"<div class='garis-isi'></div><div class='garis-isi'></div>"]))+ttd();
+}
+function bukaEditorModulAjar(m){
+  if(!M.modulAjar)M.modulAjar=[];
+  const id=m.id||("ma-"+Date.now().toString(36));
+  bukaEditor({kunci:"modulajar-"+id,judul:"Modul Ajar — "+(m.judul||"Baru"),
+    html:m.htmlNative||modulAjarHtml(m),lebar:false,
+    meta:{judul:m.judul||"",kelas:m.kelas||1,semester:m.semester||1,mapel:m.mapel||MAPEL[2]},
+    kembali:()=>tampil("perangkat"),
+    saatSimpan:html=>{
+      const meta={judul:($("#meta-judul")||{}).value||m.judul||"Modul Ajar",
+        kelas:+((($("#meta-kelas")||{}).value)||m.kelas||1),
+        semester:+((($("#meta-semester")||{}).value)||m.semester||1),
+        mapel:($("#meta-mapel")||{}).value||m.mapel||MAPEL[2]};
+      const ada=M.modulAjar.find(x=>x.id===id);
+      if(ada)Object.assign(ada,meta,{htmlNative:html});
+      else M.modulAjar.push({id,...meta,htmlNative:html});
+    }});
+}
+function cetakModulAjar(m){bukaEditorModulAjar(m)}
+/* Jurnal, agenda, perangkat: edit sebagai dokumen native */
+function bukaEditorJurnal(j){
+  bukaEditor({kunci:"jurnal-"+j.id,judul:"Jurnal Mengajar — "+fmtT(j.tanggal),
+    html:kop("Jurnal Mengajar")+tabelCetak(["Bagian","Isian"],
+      [["Tanggal",fmtT(j.tanggal)],["Kelas","Kelas "+j.kelas],["Mata pelajaran",esc(j.mapel)],
+       ["Materi",esc(j.materi)],["Catatan / refleksi",escBr(j.catatan||"")||"<div class='garis-isi'></div>"]])+ttd(),
+    lebar:false,kembali:()=>tampil("jurnal")});
+}
+function bukaEditorAgenda(a){
+  bukaEditor({kunci:"agenda-"+a.id,judul:"Agenda — "+a.judul,
+    html:kop("Agenda Sekolah")+tabelCetak(["Bagian","Isian"],
+      [["Tanggal",fmtT(a.tanggal)],["Judul agenda",esc(a.judul)],
+       ["Keterangan",escBr(a.ket||"")||"<div class='garis-isi'></div>"],
+       ["Tindak lanjut","<div class='garis-isi'></div>"]])+ttd(),
+    lebar:false,kembali:()=>tampil("jurnal")});
+}
+function bukaEditorPerangkat(p){
+  cetakKelas=p.kelas;cetakMapel=p.mapel;arsipSemester=p.semester;
+  bukaEditor({kunci:"perangkat-"+p.id,judul:p.jenis+" — "+p.judul,
+    html:kop(p.jenis+" Kelas "+p.kelas,p.mapel)+tabelCetak(["Bagian","Isian"],
+      [["Judul",esc(p.judul)],["Jenis perangkat",esc(p.jenis)],
+       ["Kelas / semester","Kelas "+p.kelas+" · Semester "+p.semester],
+       ["Mata pelajaran",esc(p.mapel)],["Status verifikasi",esc(p.status)],
+       ["Isi perangkat","<div class='garis-isi'></div><div class='garis-isi'></div><div class='garis-isi'></div>"],
+       ["Catatan adaptasi / verifikasi","<div class='garis-isi'></div>"]])+ttd(),
+    lebar:false,kembali:()=>tampil("perangkat")});
+}
+window.__bukaEditor=bukaEditor;window.__simpanEditor=simpanEditor;
 
 </script>
 </body>
