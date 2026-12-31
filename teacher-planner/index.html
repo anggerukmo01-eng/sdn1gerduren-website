@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-F0A0qH0yDtNqy16q9Ry+mTvwp1/rfe7EFOOuccXSjqo=' 'sha256-2T4U6eAtrKxAv6qz4JC0z8njjwoxaY7tTxZNo65ts/4=' 'sha256-3AWcvgucAcFxizuoWKTLtZSWWQ3EwivydTvc9nQSxkM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Teacher Planner SD — arsip administrasi guru kelas: siswa, absensi, perangkat, nilai, jurnal. Data tersimpan di perangkat guru.">
@@ -454,7 +455,7 @@ html[data-tema="gelap"] .papan button,html[data-tema="gelap"] input,html[data-te
 const K_SISWA="tplanner1a1.siswa.v1", K_PIN="tplanner1a1.pin.v1", K_MOD="tplanner.modul.v2";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const hariIni=()=>new Date().toISOString().slice(0,10);
+const hariIni=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const fmtT=t=>t?new Date(t+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"—";
 
 /* ===== Data contoh siswa PALSU ===== */
@@ -469,7 +470,8 @@ const CONTOH=[
   tempatLahir:"Banyumas",tanggalLahir:"",agama:"Islam",alamat:"",namaOrtu:"",hubungan:"",hpOrtu:"",
   status:"aktif",riwayat:[{status:"aktif",tanggal:"2026-07-13",alasan:"Data contoh awal"}]}));
 
-let siswa; try{siswa=JSON.parse(localStorage.getItem(K_SISWA))}catch(e){}
+const amankan=k=>{const r=localStorage.getItem(k);if(r){try{localStorage.setItem(k+".rusak",r)}catch(e){}alert("Data tersimpan rusak dan tidak bisa dibaca. Salinannya disimpan. Jangan lanjut mengisi; pulihkan dari backup.")}};
+let siswa; try{siswa=JSON.parse(localStorage.getItem(K_SISWA))}catch(e){amankan(K_SISWA)}
 if(!Array.isArray(siswa)){siswa=CONTOH;simpanSiswa()}
 function simpanSiswa(){localStorage.setItem(K_SISWA,JSON.stringify(siswa))}
 
@@ -507,10 +509,15 @@ function seedModul(){
     agenda:[{id:"a1",tanggal:hariIni(),judul:"Mengisi jurnal mengajar (contoh)",ket:""},
             {id:"a2",tanggal:hariIni(),judul:"Cek checklist administrasi semester (contoh)",ket:""}]};
 }
-let M; try{M=JSON.parse(localStorage.getItem(K_MOD))}catch(e){}
+let M; try{M=JSON.parse(localStorage.getItem(K_MOD))}catch(e){amankan(K_MOD)}
 if(!M||typeof M!=="object"){M=seedModul();simpanModul()}
 function simpanModul(){localStorage.setItem(K_MOD,JSON.stringify(M))}
 
+function bersih(h){const d=new DOMParser().parseFromString(String(h??""),"text/html");
+  d.querySelectorAll("script,iframe,frame,object,embed,link,meta,base,form").forEach(e=>e.remove());
+  d.querySelectorAll("*").forEach(e=>[...e.attributes].forEach(a=>{if(/^on|^srcdoc$/i.test(a.name)||/^\s*(javascript|vbscript):/i.test(a.value))e.removeAttribute(a.name)}));
+  return d.body.innerHTML}
+const siswaSah=x=>x&&typeof x.nama==="string"&&/^[^"'<>&]+$/.test(x.id)&&[1,2,3,4,5,6].includes(x.kelas)&&["L","P"].includes(x.jk)&&["aktif","pindah","lulus","keluar"].includes(x.status);
 /* ===== PIN ===== */
 let pinIsian="",pinBaru=null;
 async function hashPin(pin,garam){
@@ -1165,6 +1172,8 @@ function vBackup(){
           const polos=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(d.iv)},kunci,ub(d.data));
           d=JSON.parse(new TextDecoder().decode(polos));
         }
+        if(Array.isArray(d.siswa)&&!d.siswa.every(siswaSah))throw new Error("siswa");
+        Object.values(d.modul?.dokNative||{}).forEach(x=>x.html=bersih(x.html));
         if(!Array.isArray(d.siswa)||!d.modul||typeof d.modul!=="object")throw new Error("format"); if(d.siswa.some(x=>!x||typeof x!=="object"||!("nama" in x)))throw new Error("siswa");
         if(!confirm("Impor backup ini? Data sekarang diganti isi backup."))return;
         siswa=d.siswa;M=d.modul;simpanSiswa();simpanModul();
@@ -1183,7 +1192,7 @@ function vBackup(){
       const kunciAwal=await crypto.subtle.importKey("raw",new TextEncoder().encode(sandi),"PBKDF2",false,["deriveKey"]);
       const kunci=await crypto.subtle.deriveKey({name:"PBKDF2",salt:garam,iterations:210000,hash:"SHA-256"},kunciAwal,{name:"AES-GCM",length:256},false,["encrypt"]);
       const sandiTeks=await crypto.subtle.encrypt({name:"AES-GCM",iv},kunci,new TextEncoder().encode(isi));
-      const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+      const b64=a=>{const u=new Uint8Array(a);let t="";for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t)};
       unduh("backup-teacher-planner-terenkripsi-"+hariIni()+".json",JSON.stringify({aplikasi:"Teacher Planner SD",terenkripsi:true,algoritma:"AES-GCM-256/PBKDF2-SHA256-210000",garam:b64(garam),iv:b64(iv),data:b64(sandiTeks)},null,2),"application/json");
       toast("Backup terenkripsi diunduh.");
     }catch(e){toast("Enkripsi gagal di peramban ini.")}
@@ -1423,7 +1432,7 @@ async function parseDapodik(buf){
   const K={nipd:cari("nipd"),jk:cari("jk"),tempat:cari("tempat lahir"),tgl:cari("tanggal lahir"),
     agama:cari("agama"),alamat:cari("alamat"),rt:cari("rt"),rw:cari("rw"),dusun:cari("dusun"),
     kel:cari("kelurahan"),kec:cari("kecamatan"),pos:cari("kode pos"),hp:cari("hp"),
-    kip:cari("penerima kip"),layakPip:cari("layak pip (usulan dari sekolah)"),
+    kip:cari("penerima kip"),layakPip:judul.findIndex(j=>!!j&&j.startsWith("layak pip")),
     alasanPip:cari("alasan layak pip"),khusus:cari("kebutuhan khusus")};
   const ambil=(sel,i)=>i>=0?(sel[i]||""):"";
   const tglIso=s=>{
@@ -1447,15 +1456,18 @@ async function parseDapodik(buf){
     const hubungan=wali?"Wali":ayah?"Ayah":ibu?"Ibu":"";
     const pekerjaan=wali?(sel[39]||""):ayah?(sel[27]||""):(sel[33]||"");
     const nama=ambil(sel,wajib.nama);
+    if(!/^[lp]/i.test(ambil(sel,K.jk))){ditolak.push(i+1);continue}
     hasil.push({nama,panggilan:nama.split(/\s+/)[0],kelas:+m[1],
       jk:/^p/i.test(ambil(sel,K.jk))?"P":"L",
       nis:ambil(sel,K.nipd).replace(/\.0$/,""),nisn:ambil(sel,wajib.nisn).replace(/\.0$/,""),
       tempatLahir:ambil(sel,K.tempat),tanggalLahir:tglIso(ambil(sel,K.tgl)),
       agama:ambil(sel,K.agama),alamat,namaOrtu,hubungan,pekerjaanOrtu:pekerjaan,
       hpOrtu:ambil(sel,K.hp).replace(/\.0$/,""),
-      penerimaKip:ambil(sel,K.kip),layakPip:ambil(sel,K.layakPip),alasanPip:ambil(sel,K.alasanPip),
+      penerimaKip:ambil(sel,K.kip),layakPip:ambil(sel,K.layakPip),
       kebutuhanKhusus:ambil(sel,K.khusus)});
   }
+  const hitung={};hasil.forEach(s=>{if(s.nisn)hitung[s.nisn]=(hitung[s.nisn]||0)+1});
+  for(let i=hasil.length-1;i>=0;i--)if(hitung[hasil[i].nisn]>1){ditolak.push("NISN ganda "+hasil[i].nisn);hasil.splice(i,1)}
   const perKelas={};hasil.forEach(s=>perKelas[s.kelas]=(perKelas[s.kelas]||0)+1);
   return{siswa:hasil,perKelas,ditolak};
 }
@@ -1477,7 +1489,7 @@ $("#impor-berkas").addEventListener("change",async e=>{
     kotak.innerHTML=`<p><b>${hasilImpor.siswa.length} siswa</b> terbaca: `+
       [1,2,3,4,5,6].map(k=>"Kelas "+k+" = "+(hasilImpor.perKelas[k]||0)).join(" · ")+
       `.</p><p>${baru} baru, ${ubah} sudah ada (NISN sama).`+
-      (hasilImpor.ditolak.length?" "+hasilImpor.ditolak.length+" baris ditolak (rombel tidak dikenal).":"")+
+      (hasilImpor.ditolak.length?" "+hasilImpor.ditolak.length+" baris ditolak (rombel/JK tidak dikenal atau NISN ganda).":"")+
       `</p><p class="catatan-kecil">Kolom sensitif (NIK, No KK, rekening, lintang/bujur, nomor KIP/KKS) dibuang dan tidak disimpan. Berkas asli tidak disimpan aplikasi.</p>`;
     $("#impor-simpan").disabled=false;
   }catch(err){kotak.innerHTML="<p>⚠️ "+esc(err.message)+"</p>";hasilImpor=null}
@@ -1488,13 +1500,14 @@ $("#form-impor").addEventListener("submit",e=>{
   if($("#impor-hapus-contoh").checked)siswa=siswa.filter(s=>!String(s.id).startsWith("contoh-"));
   let baru=0,ubah=0;
   for(const d of hasilImpor.siswa){
-    const lama=siswa.find(s=>(d.nisn&&s.nisn===d.nisn)||(d.nis&&s.nis===d.nis));
+    const lama=siswa.find(s=>(d.nisn&&s.nisn===d.nisn)||(d.nis&&s.nis===d.nis&&(!d.nisn||!s.nisn)));
     if(lama){
       for(const[k,v]of Object.entries(d)){
+        if(k==="panggilan"||k==="kelas")continue;
         if(mode==="timpa"&&v!=="")lama[k]=v;
         else if(mode==="gabung"&&(lama[k]===""||lama[k]==null)&&v!=="")lama[k]=v;
       }
-      lama.kelas=d.kelas;ubah++;
+      if(mode==="timpa")lama.kelas=d.kelas;delete lama.alasanPip;ubah++;
     }else{
       siswa.push({id:"dapodik-"+(d.nisn||d.nis||Date.now().toString(36)+baru),...d,status:"aktif",
         riwayat:[{status:"aktif",tanggal:hariIni(),alasan:"Impor Dapodik"}]});baru++;
@@ -1748,7 +1761,7 @@ function selTerpilih(){
 function bukaEditor(o){
   const tersimpan=M.dokNative[o.kunci];
   ED={...o,htmlAwal:o.html};
-  const html=tersimpan&&tersimpan.html?tersimpan.html:o.html;
+  const html=tersimpan&&tersimpan.html?bersih(tersimpan.html):o.html;
   const meta=o.meta?`<div class="meta-editor">
     <label class="judul-meta">Judul modul<input id="meta-judul" value="${esc(o.meta.judul||"")}"></label>
     <label>Kelas<select id="meta-kelas">${[1,2,3,4,5,6].map(k=>`<option value="${k}" ${k===+o.meta.kelas?"selected":""}>Kelas ${k}</option>`).join("")}</select></label>
